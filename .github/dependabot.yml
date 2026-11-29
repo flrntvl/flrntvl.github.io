@@ -21,6 +21,12 @@ updates:
     # which are enabled separately in the repository settings.
     cooldown:
       default-days: 7
+    # TypeScript 7 breaks "npm run check": @astrojs/check only supports TypeScript 5 and 6.
+    # Minor and patch updates of TypeScript 6 are still proposed.
+    # Remove this rule when migrating to TypeScript 7.1 (issue #18).
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     # Assign each pull request to the owner, so that GitHub sends a notification
     assignees: ["flrntvl"]
     # Bundle all npm updates into a single pull request instead of one per package
