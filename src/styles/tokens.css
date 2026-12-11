@@ -4,14 +4,13 @@
  * Valeurs reprises de docs/prototype.html.
  */
 
-/* ---------- Typographie et formes ---------- */
+/* ---------- Typographie ---------- */
 
 :root {
   --ui: var(--font-geist);
   --body: var(--font-geist);
   --code: var(--font-geist-mono);
   --serif: var(--font-instrument-serif);
-  --radius: 12px;
 }
 
 /* ---------- Couleurs ---------- */
