@@ -19,6 +19,7 @@ const { entry } = Astro.props;
 const { lang, title, description, stack, status, year, role, hosting, repo, url, cover, coverAlt, translationKey } =
   entry.data;
 const t = useTranslations(lang);
+const otherLang = lang === 'fr' ? 'en' : 'fr';
 
 const { Content } = await render(entry);
 
@@ -52,6 +53,13 @@ const facts = [
       {repo && <a href={repo} class="btn btn-primary">{t('project.source')}</a>}
       {url && <a href={url} class="btn">{t('project.site')}</a>}
       <span class="status code"><span class="dot" aria-hidden="true"></span>{status}</span>
+      {
+        translated && (
+          <a href={alternatePath} hreflang={otherLang} lang={otherLang} class="read-other muted link-underline">
+            {t('common.readOther')}
+          </a>
+        )
+      }
     </div>
 
     <figure class="cover">
@@ -130,6 +138,11 @@ const facts = [
     gap: 8px;
     margin-left: 8px;
     font-size: 13px;
+  }
+
+  .read-other {
+    margin-left: auto;
+    font-size: 14px;
   }
 
   .dot {
