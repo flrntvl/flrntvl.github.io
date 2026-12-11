@@ -106,3 +106,12 @@
 .prose img {
   height: auto;
 }
+
+/* Videos embedded in content: full column width, framed like the project cover. */
+.prose video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 20px;
+  border: 1px solid var(--line);
+}
