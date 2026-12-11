@@ -59,7 +59,6 @@
 .prose :not(pre) > code {
   padding: 2px 5px;
   background: var(--surface);
-  border-radius: 4px;
   font-family: var(--code);
   font-size: 0.85em;
 }
@@ -106,5 +105,4 @@
 
 .prose img {
   height: auto;
-  border-radius: calc(var(--radius) - 2px);
 }
