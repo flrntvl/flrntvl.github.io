@@ -16,7 +16,7 @@ coverAlt: 'The top of the Agent Pets site: the title "Tiny pixel art companions 
 
 ## The idea
 
-Orca, a development environment for coding agents, can show a small animated companion in a corner of the screen. The companion follows the session: it gets busy while the agent works, waits when the agent needs you, and celebrates when the task is done. It is described in the `.codex-pet` format, the same as Codex.
+[Orca](https://orca.dev/), a development environment for coding agents, can show a small animated companion in a corner of the screen. The companion follows the session: it gets busy while the agent works, waits when the agent needs you, and celebrates when the task is done. It is described in the `.codex-pet` format, the same as [Codex](https://openai.com/codex/).
 
 Agent Pets is an evening side project: a collection of 11 original companions, and a site to show them, try them and download them.
 
