@@ -210,6 +210,14 @@ no shadow, `--scrim` behind dialogs, closed with Escape.
 One page for both languages (GitHub Pages serves a single `404.html`): French by default, the
 English text shown under `/en/`. "Back to home" (primary button) and "Search".
 
+### Favicon
+
+The initials FV in light geometric capitals (`#ededeb`) on a dark square (`#18181b`), the same
+in both themes so it stands out on light and dark tab bars. No accent: blue means "reacts to
+you". Drawn on a 16-unit grid with straight edges on whole or half units, so it is sharp at
+32 px (retina tabs) and nearly so at 16 px. `public/favicon.svg` is the source;
+`favicon.ico` (16 and 32 px) and `apple-touch-icon.png` (180 px) are rendered from it.
+
 ## Motion
 
 - Short transitions only (0.15 s): underline color, arrow nudge.
