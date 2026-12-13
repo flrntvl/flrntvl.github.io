@@ -75,7 +75,7 @@
 
 /* Lignes surlignées : ```yaml {7-11} */
 .cb .line.hl {
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
 }
 
 /* Phones: a little less room around the code */
@@ -95,7 +95,7 @@
 
 /* « $ » des commandes : visible, jamais copié ni sélectionné */
 .cb .prompt {
-  color: var(--accent);
+  color: var(--muted);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -110,7 +110,7 @@
 .prose a[data-footnote-ref] {
   margin-left: 1px;
   padding: 0 2px;
-  color: var(--accent);
+  color: var(--fg);
   font-family: var(--code);
   font-size: 0.75em;
   text-decoration: none;
@@ -146,7 +146,7 @@
 }
 
 .prose .footnotes li::marker {
-  color: var(--accent);
+  color: var(--muted);
   font-family: var(--code);
 }
 
@@ -157,7 +157,7 @@
 /* Lien retour ↩ */
 .prose a[data-footnote-backref] {
   margin-left: 4px;
-  color: var(--accent);
+  color: var(--muted);
   text-decoration: none;
 }
 
@@ -168,7 +168,7 @@
 
 .prose .footnotes li:target,
 .prose sup:has(> a:target) {
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
 }
 
 /* ---------- Schémas Mermaid ---------- */

@@ -29,6 +29,8 @@
   --muted: #5f5f66;
   --line: #e6e5e1;
   --surface: #f1f0ec;
+  /* Accent: only for what reacts to the visitor (hover, keyboard focus, typing).
+     Where the visitor is (current page, current section) uses --fg. */
   --accent: #2b54c9;
   --scrim: rgba(24, 24, 26, 0.28);
   /* Soulignement épais des liens dans un texte (intro de l'accueil) */
@@ -37,6 +39,7 @@
   /* communs au thème clair */
   --c-str: #0e7a3e;
   --c-num: #6e40c9;
+  --c-kw: #8f5200;
   --warn: #b42318;
 }
 
@@ -54,6 +57,7 @@
   /* communs au thème sombre */
   --c-str: #7ee2a8;
   --c-num: #c4b5fd;
+  --c-kw: #e8b26a;
   --warn: #ff8a7a;
 }
 
@@ -72,6 +76,7 @@
     --underline: color-mix(in srgb, var(--fg) 28%, transparent);
     --c-str: #7ee2a8;
     --c-num: #c4b5fd;
+    --c-kw: #e8b26a;
     --warn: #ff8a7a;
   }
 }

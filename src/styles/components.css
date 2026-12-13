@@ -289,7 +289,7 @@
 }
 
 .lvl i.on {
-  background: var(--accent);
+  background: var(--fg);
 }
 
 /* ---------- Boutons ---------- */
@@ -360,7 +360,7 @@
   bottom: 0.15em;
   left: -12px;
   width: 2px;
-  background: var(--accent);
+  background: var(--fg);
 }
 
 /* ---------- Faits (projet, à propos) ---------- */

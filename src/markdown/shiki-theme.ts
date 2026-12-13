@@ -45,7 +45,7 @@ export const siteTheme: ThemeRegistration = {
         'support.type.primitive',
         'keyword.type',
       ],
-      settings: { foreground: 'var(--accent)' },
+      settings: { foreground: 'var(--c-kw)' },
     },
     {
       // Shell : commandes et arguments en couleur de texte (pas en « chaîne »).
