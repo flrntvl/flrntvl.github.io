@@ -1,85 +1,93 @@
 ---
+import Arrow from '../components/icons/Arrow.astro';
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
-import ProjectCard from '../components/content/ProjectCard.astro';
+import ProjectRow from '../components/content/ProjectRow.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import DateText from '../components/ui/DateText.astro';
-import { languages } from '../i18n/ui';
+import TocMobile from '../components/ui/TocMobile.astro';
 import { getPath, useTranslations } from '../i18n/utils';
 import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
-import { getAlternate, getAvailableLangs, getEntryPath, getProjects } from '../lib/content';
-import { fill, formatList, readingTime } from '../lib/format';
+import { getAlternate, getProjects } from '../lib/content';
+import { fill, readingTime } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
 }
 
 const { entry } = Astro.props;
-const {
-  lang,
-  title,
-  description,
-  stack,
-  status,
-  year,
-  date,
-  updated,
-  role,
-  hosting,
-  repo,
-  url,
-  cover,
-  coverAlt,
-  translationKey,
-} = entry.data;
+// `status` is not shown: a listed project is expected to be online, and "Voir le site" already says so.
+const { lang, title, description, stack, year, date, updated, role, hosting, repo, url, cover, coverAlt } = entry.data;
 const t = useTranslations(lang);
-const otherLang = lang === 'fr' ? 'en' : 'fr';
 
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 
 const { path: alternatePath, translated } = await getAlternate('projects', entry);
+const others = (await getProjects(lang)).filter((p) => p.id !== entry.id).slice(0, 2);
 
-// Langue de la page en premier : « Français et anglais ».
-const availableLangs = (await getAvailableLangs('projects', translationKey)).sort((a) => (a === lang ? -1 : 1));
-const langNames = availableLangs.map((l) =>
-  new Intl.DisplayNames([lang], { type: 'language' }).of(l) ?? languages[l],
-);
-const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
-const others =(await getProjects(lang)).filter((p) => p.id !== entry.id).slice(0, 2);
-
-const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = [
+// Who made it and with what, between the buttons and the cover.
+const facts = [
   { label: t('project.role'), value: role },
   { label: t('project.stack'), value: stack.join(' · '), code: true },
   { label: t('project.hosting'), value: hosting },
-  { label: t('project.languages'), value: capitalize(formatList(langNames, lang)) },
-  { label: t('project.year'), value: String(year), code: true },
-  { label: t('project.published'), date, code: true },
-  { label: t('project.updated'), date: updated, code: true },
-  { label: t('project.readingTime'), value: fill(t('project.minutes'), { n: readingTime(entry.body) }), code: true },
-].filter((fact) => fact.value || fact.date);
+].filter((fact) => fact.value);
 ---
 
 <Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
-  <div class="container page project" data-pagefind-body>
+  <div class="reading project" data-pagefind-body>
     <SearchMeta type="project" title={title} sub={description} meta={stack[0] ?? ''} />
     <Breadcrumb lang={lang} items={[{ label: t('projects.title'), href: getPath('projects', lang) }, { label: title }]} />
     <h1 class="title">{title}</h1>
     <p class="body muted lead">{description}</p>
 
-    <div class="actions" data-pagefind-ignore>
-      {repo && <a href={repo} class="btn btn-primary">{t('project.source')}</a>}
-      {url && <a href={url} class="btn">{t('project.site')}</a>}
-      <span class="status code"><span class="dot" aria-hidden="true"></span>{status}</span>
+    <div class="meta muted small" data-pagefind-ignore>
       {
-        translated && (
-          <a href={alternatePath} hreflang={otherLang} lang={otherLang} class="read-other muted link-underline">
-            {t('common.readOther')}
-          </a>
+        date ? (
+          <span>
+            {t('project.publishedOn')} <DateText date={date} lang={lang} />
+          </span>
+        ) : (
+          <span>{year}</span>
         )
       }
+      {
+        updated && (
+          <>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>
+              {t('common.updated')} <DateText date={updated} lang={lang} />
+            </span>
+          </>
+        )
+      }
+      <span class="sep" aria-hidden="true">·</span>
+      <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
     </div>
+
+    {
+      (repo || url) && (
+        <div class="actions" data-pagefind-ignore>
+          {repo && <a href={repo} class="btn btn-primary">{t('project.source')}<Arrow dir="external" /></a>}
+          {url && <a href={url} class="btn">{t('project.site')}<Arrow dir="external" /></a>}
+        </div>
+      )
+    }
+
+    {
+      facts.length > 0 && (
+        <dl class="facts">
+          {facts.map((fact) => (
+            <div class="stack">
+              <dt>{fact.label}</dt>
+              <dd class:list={{ code: fact.code }}>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
 
     <figure class="cover">
       {
@@ -91,29 +99,32 @@ const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = 
       }
     </figure>
 
-    <div class="columns">
-      <div class="prose body-col">
-        <Content />
-      </div>
-      <dl class="facts">
-        {
-          facts.map((fact) => (
-            <div class="fact">
-              <dt>{fact.label}</dt>
-              <dd class:list={{ code: fact.code }}>{fact.date ? <DateText date={fact.date} lang={lang} /> : fact.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
+    <TocMobile lang={lang} items={toc.map((h) => ({ href: `#${h.slug}`, label: h.text }))} />
+
+    <div class="prose body-col">
+      <Content />
     </div>
+
+    {
+      toc.length > 0 && (
+        <aside class="side reading-side">
+          <nav class="toc" aria-label={t('common.toc')}>
+            <span class="toc-title">{t('common.toc')}</span>
+            {toc.map((h) => (
+              <a href={`#${h.slug}`}>{h.text}</a>
+            ))}
+          </nav>
+        </aside>
+      )
+    }
 
     {
       others.length > 0 && (
         <section class="others" data-pagefind-ignore>
           <h2 class="sh">{t('project.others')}</h2>
-          <div class="cards">
+          <div class="cs-box">
             {others.map((other) => (
-              <ProjectCard entry={other} showStatus />
+              <ProjectRow entry={other} />
             ))}
           </div>
         </section>
@@ -124,8 +135,9 @@ const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = 
 </Base>
 
 <style>
+  /* Centered column, table of contents in the right margin: .reading (global.css). */
   .project {
-    padding-top: 72px;
+    padding-block: 72px 104px;
   }
 
   .title {
@@ -143,6 +155,14 @@ const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = 
     line-height: 1.55;
   }
 
+  .meta {
+    margin-top: 20px;
+  }
+
+  .small {
+    font-size: 13px;
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -151,26 +171,21 @@ const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = 
     margin-top: 32px;
   }
 
-  .status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: 8px;
-    font-size: 13px;
+  .facts {
+    margin: 40px 0 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .read-other {
-    margin-left: auto;
-    font-size: 14px;
+  /* Role and hosting are sentences: text font; the stack stays in the mono font. */
+  .facts dd:not(.code) {
+    font-family: var(--body);
   }
 
-  .dot {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-  }
-
+  /* The cover is wider than the text column. */
   .cover {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(1056px, 100%);
     margin: 56px 0 0;
   }
 
@@ -184,43 +199,41 @@ const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = 
     aspect-ratio: 16 / 8;
   }
 
-  .columns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px 80px;
-    align-items: flex-start;
-    margin-top: 64px;
+  .project :global(details.toc-mobile) {
+    margin-top: 40px;
   }
 
   .body-col {
-    flex: 999 1 560px;
-    min-width: 0;
-    max-width: 700px;
+    margin-top: 40px;
   }
 
-  .facts {
-    flex: 1 1 240px;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    border-bottom: 1px solid var(--line);
+  @media (min-width: 1410px) {
+    .body-col {
+      margin-top: 64px;
+    }
+
+    /* 16 + 48 px: the table of contents starts level with the text, 48 px from the top once stuck. */
+    .side {
+      margin-top: 16px;
+      padding-top: 48px;
+    }
   }
 
   .others {
     margin-top: 80px;
   }
 
-  .others .cards {
-    margin-top: 20px;
+  .others .cs-box {
+    margin-top: 8px;
   }
 
   @media (max-width: 600px) {
-    .title {
-      font-size: 38px;
+    .project {
+      padding-block: 48px 72px;
     }
 
-    .project {
-      padding-top: 48px;
+    .title {
+      font-size: 38px;
     }
   }
 </style>

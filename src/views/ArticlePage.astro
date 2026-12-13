@@ -20,7 +20,6 @@ interface Props {
 const { entry } = Astro.props;
 const { lang, title, description, date, updated, tags, level, prerequisites, history } = entry.data;
 const t = useTranslations(lang);
-const otherLang = lang === 'fr' ? 'en' : 'fr';
 
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
@@ -38,7 +37,7 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
 ---
 
 <Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
-  <div class="layout">
+  <div class="reading layout">
     <article class="article" data-pagefind-body>
       <SearchMeta type="article" title={title} sub={description} meta={formatDate(date, lang)} />
       <Breadcrumb
@@ -69,13 +68,6 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
                 <Tags tags={tags} />
               </span>
             </>
-          )
-        }
-        {
-          translated && (
-            <a href={alternatePath} hreflang={otherLang} lang={otherLang} class="muted link-underline">
-              {t('common.readOther')}
-            </a>
           )
         }
       </div>
@@ -129,8 +121,8 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
       }
 
       <div class="links muted" data-pagefind-ignore>
-        <a href={editUrl} class="muted">{t('article.edit')}</a>
-        <a href={reportUrl} class="muted">{t('article.report')}</a>
+        <a href={editUrl} class="muted link-underline">{t('article.edit')}</a>
+        <a href={reportUrl} class="muted link-underline">{t('article.report')}</a>
       </div>
 
       <Pager
@@ -142,7 +134,7 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
 
     {
       toc.length > 0 && (
-        <aside class="side">
+        <aside class="side reading-side">
           <nav class="toc" aria-label={t('common.toc')}>
             <span class="toc-title">{t('common.toc')}</span>
             {toc.map((h) => (
@@ -158,32 +150,19 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
 </Base>
 
 <style>
+  /* Centered column, table of contents in the right margin: .reading (global.css). */
   .layout {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 72px 32px 104px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px 56px;
-    align-items: flex-start;
+    padding-block: 72px 104px;
   }
 
-  .article {
-    flex: 999 1 600px;
-    min-width: 0;
-  }
-
-  .side {
-    flex: 0 0 180px;
-    order: -1;
-    padding-top: 160px;
-    position: sticky;
-    top: 0;
+  @media (min-width: 1410px) {
+    .side {
+      padding-top: 48px;
+    }
   }
 
   .title {
     margin: 20px 0 0;
-    max-width: 780px;
     font-size: 46px;
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -198,7 +177,6 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
     display: flex;
     flex-wrap: wrap;
     gap: 14px 40px;
-    max-width: 650px;
     margin-top: 28px;
     padding: 16px 20px;
     border: 1px solid var(--line);
@@ -228,7 +206,6 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
   }
 
   .article-body {
-    max-width: 650px;
     margin-top: 40px;
   }
 
@@ -238,7 +215,6 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
   }
 
   .history {
-    max-width: 650px;
     margin-top: 56px;
   }
 
@@ -281,27 +257,15 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px;
-    max-width: 650px;
     margin-top: 48px;
     padding-top: 24px;
     border-top: 1px solid var(--line);
     font-size: 14px;
   }
 
-  .article :global(.pager) {
-    max-width: 650px;
-  }
-
-  /* Écran étroit : le sommaire passe au-dessus, en bloc repliable (TocMobile) */
-  @media (max-width: 900px) {
-    .side {
-      display: none;
-    }
-  }
-
   @media (max-width: 600px) {
     .layout {
-      padding: 48px 16px 72px;
+      padding-block: 48px 72px;
     }
 
     .title {

@@ -1,9 +1,10 @@
 ---
 import ArticleRow from '../components/content/ArticleRow.astro';
+import LinkedText from '../components/ui/LinkedText.astro';
 import ListHeader from '../components/ui/ListHeader.astro';
 import { rssPath } from '../config';
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
+import { getPath, useTranslations } from '../i18n/utils';
 import Base from '../layouts/Base.astro';
 import { getArticles } from '../lib/content';
 
@@ -27,7 +28,7 @@ const years = [...new Set(articles.map((a) => a.data.date.getUTCFullYear()))];
 <Base title={t('articles.title')}>
   <div class="container-narrow page">
     <ListHeader title={t('articles.title')} intro={t('articles.intro')}>
-      <a slot="aside" href={rssPath[lang]} class="muted code rss">{t('common.rss')}</a>
+      <a slot="aside" href={rssPath[lang]} class="muted code rss link-underline">{t('common.rss')}</a>
     </ListHeader>
 
     {
@@ -45,7 +46,19 @@ const years = [...new Set(articles.map((a) => a.data.date.getUTCFullYear()))];
       )
     }
 
-    {articles.length === 0 && <p class="muted empty">{t('articles.empty')}</p>}
+    {
+      articles.length === 0 && (
+        <p class="muted empty">
+          <LinkedText
+            text={t('articles.empty')}
+            links={{
+              projects: { href: getPath('projects', lang), label: t('home.intro.projects') },
+              cheatsheets: { href: getPath('cheatsheets', lang), label: t('home.intro.cheatsheets') },
+            }}
+          />
+        </p>
+      )
+    }
 
     {
       years.map((year) => (

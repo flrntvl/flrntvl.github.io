@@ -1,5 +1,6 @@
 ---
 /* Liens précédent / suivant en bas d'un article ou d'une fiche. */
+import Arrow from '../icons/Arrow.astro';
 import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 
@@ -24,13 +25,13 @@ const t = useTranslations(lang);
     <nav data-pagefind-ignore class="pager" aria-label={`${t('common.prev')} / ${t('common.next')}`}>
       {prev && (
         <a href={prev.href} rel="prev">
-          <span class="pager-label">← {t('common.prev')}</span>
+          <span class="pager-label"><Arrow dir="left" />{t('common.prev')}</span>
           <span class={titleClass}>{prev.title}</span>
         </a>
       )}
       {next && (
         <a href={next.href} rel="next" class="next">
-          <span class="pager-label">{t('common.next')} →</span>
+          <span class="pager-label">{t('common.next')}<Arrow /></span>
           <span class={titleClass}>{next.title}</span>
         </a>
       )}

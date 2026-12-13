@@ -1,0 +1,31 @@
+---
+/*
+ * A sentence whose {placeholders} become links, so translations keep the links where
+ * they fit in each language. Example:
+ *   text="Des {articles}, les {projects}…"  links={{ articles: { href, label }, … }}
+ * A placeholder with no link is left out.
+ */
+interface Props {
+  text: string;
+  links: Record<string, { href: string; label: string }>;
+}
+
+const { text, links } = Astro.props;
+// Splitting on a capture group: text at even indices, placeholder names at odd ones.
+const parts = text.split(/\{(\w+)\}/);
+---
+
+{
+  parts.map((part, i) => {
+    if (i % 2 === 0) return part;
+    const link = links[part];
+    return link && <a href={link.href} class="text-link">{link.label}</a>;
+  })
+}
+
+<style>
+  /* A link never breaks at the end of a line: the underline stays in one piece. */
+  a {
+    white-space: nowrap;
+  }
+</style>

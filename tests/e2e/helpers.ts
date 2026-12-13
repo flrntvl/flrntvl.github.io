@@ -45,6 +45,12 @@ export function cheatsheets(lang: Lang): SitemapEntry[] {
   return sitemap().filter((e) => e.path.startsWith(prefix) && e.path !== prefix);
 }
 
+/** Project pages published in a given language. */
+export function projects(lang: Lang): SitemapEntry[] {
+  const prefix = lang === 'en' ? '/en/projects/' : '/projets/';
+  return sitemap().filter((e) => e.path.startsWith(prefix) && e.path !== prefix);
+}
+
 /** Title (h1) of a built page, read from dist/. */
 export function titleOf(path: string): string {
   const html = readFileSync(`dist${path}index.html`, 'utf8');

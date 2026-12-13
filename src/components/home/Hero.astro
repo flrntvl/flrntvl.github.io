@@ -1,7 +1,7 @@
 ---
-import { rssPath, social } from "../../config";
+import LinkedText from "../ui/LinkedText.astro";
 import type { Lang } from "../../i18n/ui";
-import { useTranslations } from "../../i18n/utils";
+import { getPath, useTranslations } from "../../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -10,34 +10,25 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const links = [
-  { label: social.github.label, href: social.github.href },
-  { label: social.linkedin.label, href: social.linkedin.href },
-  { label: social.x.label, href: social.x.href },
-  { label: "RSS", href: rssPath[lang] },
-];
+// L'intro contient {articles}, {projects} et {cheatsheets} : chacun devient un lien vers sa rubrique.
+const links = {
+  articles: { href: getPath("articles", lang), label: t("home.intro.articles") },
+  projects: { href: getPath("projects", lang), label: t("home.intro.projects") },
+  cheatsheets: { href: getPath("cheatsheets", lang), label: t("home.intro.cheatsheets") },
+};
 ---
 
 <section class="hero">
-  <p class="code muted kicker">{t("home.kicker")}</p>
   <h1 class="title">
     {t("home.title")}{" "}
     <span class="serif">{t("home.title.accent")}</span>
   </h1>
-  <p class="body muted intro">{t("home.intro")}</p>
-  <div class="links">
-    {links.map((link) => <a href={link.href}>{link.label} ↗︎</a>)}
-  </div>
+  <p class="body muted intro"><LinkedText text={t("home.intro")} links={links} /></p>
 </section>
 
 <style>
   .hero {
     padding: 104px 0 88px;
-  }
-
-  .kicker {
-    margin: 0 0 24px;
-    font-size: 13px;
   }
 
   .title {
@@ -48,8 +39,10 @@ const links = [
     font-weight: 500;
   }
 
+  /* La partie en italique commence toujours sur sa propre ligne. */
   .title .serif {
-    letter-spacing: -0.01em;
+    display: block;
+    letter-spacing: -0.02em;
   }
 
   .intro {
@@ -57,21 +50,6 @@ const links = [
     max-width: 580px;
     font-size: 18px;
     line-height: 1.6;
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-top: 32px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 
   @media (max-width: 600px) {

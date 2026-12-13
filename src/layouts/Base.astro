@@ -25,7 +25,7 @@ const lang = getLangFromUrl(Astro.url);
 const otherLang = lang === 'fr' ? 'en' : 'fr';
 const t = useTranslations(lang);
 const { title, description = t('site.description'), alternatePath, translated = true, noindex = false } = Astro.props;
-// Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Ingénieur développeur web ».
+// Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Software engineer ».
 const pageTitle = title ? `${title} — ${t('site.name')}` : `${fullName} — ${t('site.role')}`;
 const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLang);
 const isHome = ['/', '/en/'].includes(Astro.url.pathname);
@@ -75,9 +75,9 @@ const alternates = translated
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Seules les graisses du texte et des titres sont préchargées ;
-         Instrument Serif ne sert qu'au titre de l'accueil. -->
-    <Font cssVariable="--font-geist" preload={[{ weight: 400 }, { weight: 500 }]} />
-    <Font cssVariable="--font-instrument-serif" preload={isHome} />
+         Newsreader ne sert qu'au titre de l'accueil. -->
+    <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 500 }]} />
+    <Font cssVariable="--font-newsreader" preload={isHome} />
     <Font cssVariable="--font-geist-mono" />
   </head>
   <body>

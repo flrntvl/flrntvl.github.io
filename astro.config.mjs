@@ -30,8 +30,8 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: 'Geist',
-      cssVariable: '--font-geist',
+      name: 'Inter',
+      cssVariable: '--font-inter',
       weights: [400, 500, 600],
       styles: ['normal'],
       subsets: ['latin'],
@@ -48,8 +48,8 @@ export default defineConfig({
     },
     {
       provider: fontProviders.fontsource(),
-      name: 'Instrument Serif',
-      cssVariable: '--font-instrument-serif',
+      name: 'Newsreader',
+      cssVariable: '--font-newsreader',
       weights: [400],
       styles: ['italic'],
       subsets: ['latin'],

@@ -17,11 +17,6 @@ export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** « Ubuntu 24.04, Debian 12 et macOS 15 ». */
-export function formatList(items: string[], lang: Lang): string {
-  return new Intl.ListFormat(locales[lang], { style: 'long', type: 'conjunction' }).format(items);
-}
-
 /** Morceaux d'une liste (éléments et séparateurs), pour mettre les éléments en forme. */
 export function listParts(items: string[], lang: Lang) {
   return new Intl.ListFormat(locales[lang], { style: 'long', type: 'conjunction' }).formatToParts(items);

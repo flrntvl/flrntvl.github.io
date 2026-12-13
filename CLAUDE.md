@@ -79,6 +79,7 @@ bilingual: French at the root, English under `/en/`, with translated URLs where 
   colors. Every change must work in both light and dark themes.
 - Square style (`src/styles/global.css`): no rounded corners (no `border-radius`), 1 px
   borders instead of shadows, buttons, chips and small labels in the mono font (`--code`).
+  One exception: the About page photo is round.
 - Content must stay readable without JavaScript; scripts in `src/scripts/` only enhance it.
 - Keep it accessible: keyboard navigation, visible focus, ARIA on interactive widgets,
   sufficient contrast.

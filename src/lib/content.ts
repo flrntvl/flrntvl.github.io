@@ -5,6 +5,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { cheatsheetCategories } from '../content.config';
 import type { Lang, RouteKey } from '../i18n/ui';
 import { getPath } from '../i18n/utils';
+import { sortRecent, type RecentItem } from './recent';
 
 export type Collection = 'articles' | 'projects' | 'cheatsheets';
 
@@ -48,6 +49,29 @@ export async function getCheatsheets(lang: Lang): Promise<CollectionEntry<'cheat
   const entries = await getEntries('cheatsheets', lang);
   const rank = (e: CollectionEntry<'cheatsheets'>) => cheatsheetCategories.indexOf(e.data.category);
   return entries.sort((a, b) => rank(a) - rank(b) || a.data.title.localeCompare(b.data.title, lang));
+}
+
+export type RecentEntry =
+  | RecentItem<CollectionEntry<'articles'>> & { kind: 'article' }
+  | RecentItem<CollectionEntry<'projects'>> & { kind: 'project' }
+  | RecentItem<CollectionEntry<'cheatsheets'>> & { kind: 'cheatsheet' };
+
+/** Latest changes across articles, projects and cheatsheets (home page), most recent first. */
+export async function getRecent(lang: Lang, limit: number): Promise<RecentEntry[]> {
+  const [articles, projects, cheatsheets] = await Promise.all([
+    getEntries('articles', lang),
+    getEntries('projects', lang),
+    getEntries('cheatsheets', lang),
+  ]);
+  return sortRecent<CollectionEntry<Collection>>(
+    [
+      ...articles.map((entry) => ({ kind: 'article' as const, entry, dates: entry.data })),
+      ...projects.map((entry) => ({ kind: 'project' as const, entry, dates: entry.data })),
+      // A cheatsheet has no publication date: the last check of its commands is its last change.
+      ...cheatsheets.map((entry) => ({ kind: 'cheatsheet' as const, entry, dates: { updated: entry.data.verifiedAt } })),
+    ],
+    limit,
+  ) as RecentEntry[];
 }
 
 /** URL d'une entrée : /articles/mon-article/, /en/projects/this-site/… */
@@ -103,15 +127,6 @@ export async function getAlternate<C extends Collection>(
   const taken = (await getEntries(collection, target)).some((e) => getSlug(e) === getSlug(entry));
   const list = getPath(sectionOf[collection], target);
   return { path: taken ? list : `${list}${getSlug(entry)}/`, translated: false };
-}
-
-/** Langues dans lesquelles une entrée existe (elle-même comprise). */
-export async function getAvailableLangs(collection: Collection, translationKey: string): Promise<Lang[]> {
-  const entries = await getCollection(
-    collection,
-    (e) => isPublished(e) && e.data.translationKey === translationKey,
-  );
-  return [...new Set(entries.map((e) => e.data.lang as Lang))];
 }
 
 /** Traduction d'une entrée dans une autre langue (même translationKey), si elle existe. */

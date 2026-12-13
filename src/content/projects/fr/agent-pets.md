@@ -3,7 +3,7 @@ title: Agent Pets
 description: Des petits compagnons animés en pixel art qui réagissent à ce que font vos agents de code, pour Orca, Codex et tout outil qui lit le format .codex-pet.
 lang: fr
 translationKey: agent-pets
-stack: ['Hugo', 'Python', 'Pillow', 'Web Components', 'GitHub Actions', 'Claude Code']
+stack: ['Hugo', 'Python', 'Pillow', 'Web Components', 'GitHub Actions']
 status: En ligne
 year: 2026
 date: 2026-12-11

@@ -1,5 +1,6 @@
 /*
- * Cheatsheets: "copy" button, commands with variables, table of contents that follows the reader.
+ * Cheatsheets: "copy" button, commands with variables.
+ * The table of contents is tested in toc.spec.ts.
  * Tested on the first published cheatsheet in each language.
  */
 import type { Page } from '@playwright/test';
@@ -64,28 +65,5 @@ test.describe('commands with variables', () => {
     // Empty field: the variable placeholder comes back
     await field.fill('');
     await expect(slot).toHaveText(`<${name}>`);
-  });
-});
-
-test.describe('"On this page" table of contents', () => {
-  test('highlights the section being read', async ({ page }) => {
-    await page.goto(sheetFr.path);
-    const links = page.locator('.side .toc a[href^="#"]');
-    const count = await links.count();
-    expect(count).toBeGreaterThan(1);
-
-    // Clicking an entry in the middle highlights it, and only it
-    const middle = links.nth(Math.floor(count / 2));
-    await middle.click();
-    await expect(middle).toHaveAttribute('aria-current', 'location');
-    await expect(page.locator('.side .toc a[aria-current="location"]')).toHaveCount(1);
-
-    // At the bottom of the page, the last section is highlighted
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(links.last()).toHaveAttribute('aria-current', 'location');
-
-    // At the top of the page, before the first section, nothing is highlighted
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.locator('.side .toc a[aria-current="location"]')).toHaveCount(0);
   });
 });

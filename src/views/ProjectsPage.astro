@@ -1,5 +1,5 @@
 ---
-import ProjectCard from '../components/content/ProjectCard.astro';
+import ProjectRow from '../components/content/ProjectRow.astro';
 import ListHeader from '../components/ui/ListHeader.astro';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -16,16 +16,16 @@ const projects = await getProjects(lang);
 ---
 
 <Base title={t('projects.title')}>
-  <div class="container page">
+  <div class="container-narrow page">
     <ListHeader title={t('projects.title')} intro={t('projects.intro')} />
 
     {projects.length === 0 && <p class="muted empty">{t('projects.empty')}</p>}
 
     {
       projects.length > 0 && (
-        <div class="cards grid">
+        <div class="cs-box list">
           {projects.map((entry) => (
-            <ProjectCard entry={entry} showStatus />
+            <ProjectRow entry={entry} />
           ))}
         </div>
       )
@@ -34,8 +34,12 @@ const projects = await getProjects(lang);
 </Base>
 
 <style>
-  .grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  .list {
     margin-top: 48px;
+  }
+
+  /* No line above the first project: there is nothing to separate it from. */
+  .list > :global(.cs-row:first-child) {
+    border-top: 0;
   }
 </style>

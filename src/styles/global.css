@@ -7,7 +7,8 @@
 
 /*
  * Square style (inspired by shadcn/ui "Lyra"): no rounded corners
- * anywhere, 1 px borders instead of shadows, buttons and small labels in the mono font.
+ * anywhere (except the About page photo), 1 px borders instead of shadows, buttons and small
+ * labels in the mono font.
  */
 *,
 *::before,
@@ -149,6 +150,40 @@ svg {
   }
 }
 
+/* Arrows after (or before) a link label: components/icons/Arrow.astro */
+.icon-arrow {
+  display: inline-block;
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.08em;
+  transition: transform 0.15s ease;
+}
+
+.icon-arrow-right,
+.icon-arrow-external {
+  margin-inline-start: 0.25em;
+}
+
+.icon-arrow-left {
+  margin-inline-end: 0.25em;
+}
+
+a:hover .icon-arrow-right,
+a:focus-visible .icon-arrow-right {
+  transform: translateX(2px);
+}
+
+a:hover .icon-arrow-left,
+a:focus-visible .icon-arrow-left {
+  transform: translateX(-2px);
+}
+
+a:hover .icon-arrow-external,
+a:focus-visible .icon-arrow-external {
+  transform: translate(1.5px, -1.5px);
+}
+
 /* Raccourci clavier selon le système (data-os posé par le script anti-flash) */
 :root:not([data-os='other']) .kbd-other,
 :root[data-os='other'] .kbd-apple {
@@ -198,14 +233,57 @@ kbd {
 }
 
 .container-narrow {
-  max-width: 760px;
+  max-width: calc(var(--column) + 64px);
   margin: 0 auto;
   padding-inline: 32px;
 }
 
+/*
+ * Reading pages (article, cheatsheet, project): the text sits in the same centered column
+ * as the home page and the lists. The table of contents goes in the right margin when there
+ * is room for it: from 1410 px, (1410 - 64 - 800) / 2 = 273 px, for 48 px of gap and 220 px.
+ * Below, it folds above the text (TocMobile).
+ */
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(var(--column), 100%) minmax(0, 1fr);
+  align-items: start;
+  padding-inline: 32px;
+}
+
+.reading > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.reading-side {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.reading-side > nav.toc {
+  display: none;
+}
+
+@media (min-width: 1410px) {
+  .reading > .reading-side {
+    grid-column: 3;
+    position: sticky;
+    top: 0;
+    max-width: 220px;
+    margin-left: 48px;
+  }
+
+  .reading-side > nav.toc {
+    display: flex;
+  }
+}
+
 @media (max-width: 600px) {
   .container,
-  .container-narrow {
+  .container-narrow,
+  .reading {
     padding-inline: 16px;
   }
 }

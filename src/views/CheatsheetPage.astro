@@ -20,7 +20,6 @@ interface Props {
 const { entry } = Astro.props;
 const { lang, title, command, description, category, os, testedOn, verifiedAt, destructive, seeAlso } = entry.data;
 const t = useTranslations(lang);
-const otherLang = lang === 'fr' ? 'en' : 'fr';
 
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
@@ -42,7 +41,7 @@ const systems = [
 ---
 
 <Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
-  <div class="layout">
+  <div class="reading layout">
     <article class="sheet" data-pagefind-body>
       <SearchMeta type="cheatsheet" title={title} sub={command ?? description} meta={category} />
       <Breadcrumb
@@ -81,20 +80,14 @@ const systems = [
         <span class="sep" aria-hidden="true">·</span>
         <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
         {
-          verifiedAt && (
+          /* La date de vérification est déjà dans l'encadré « Testé sur » quand il existe. */
+          verifiedAt && testedOn.length === 0 && (
             <>
               <span class="sep" aria-hidden="true">·</span>
               <span>
                 {t('common.updated')} <DateText date={verifiedAt} lang={lang} />
               </span>
             </>
-          )
-        }
-        {
-          translated && (
-            <a href={alternatePath} hreflang={otherLang} lang={otherLang} class="muted link-underline">
-              {t('common.readOther')}
-            </a>
           )
         }
       </div>
@@ -132,7 +125,7 @@ const systems = [
       />
     </article>
 
-    <aside class="side">
+    <aside class="side reading-side">
       {
         toc.length > 0 && (
           <nav class="toc" aria-label={t('common.toc')}>
@@ -161,30 +154,24 @@ const systems = [
 </Base>
 
 <style>
+  /* Centered column and right margin: .reading (global.css). */
   .layout {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 72px 32px 104px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px 80px;
-    align-items: flex-start;
+    padding-block: 72px 104px;
   }
 
-  .sheet {
-    flex: 999 1 560px;
-    min-width: 0;
-    max-width: 720px;
+  /* "See also" comes after the cheatsheet when the margin is too narrow. */
+  .see-also {
+    margin-top: 48px;
   }
 
-  .side {
-    flex: 1 1 200px;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    padding-top: 48px;
-    position: sticky;
-    top: 0;
+  @media (min-width: 1410px) {
+    .side {
+      padding-top: 48px;
+    }
+
+    .see-also {
+      margin-top: 0;
+    }
   }
 
   .title {
@@ -249,21 +236,9 @@ const systems = [
     margin-top: 40px;
   }
 
-  /* Écran étroit : sommaire repliable au-dessus (TocMobile), « Voir aussi » après la fiche */
-  @media (max-width: 900px) {
-    .side {
-      position: static;
-      padding-top: 0;
-    }
-
-    .side > nav.toc {
-      display: none;
-    }
-  }
-
   @media (max-width: 600px) {
     .layout {
-      padding: 48px 16px 72px;
+      padding-block: 48px 72px;
     }
 
     .title {

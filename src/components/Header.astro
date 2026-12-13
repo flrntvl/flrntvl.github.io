@@ -132,9 +132,21 @@ const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLan
     color: var(--fg);
   }
 
+  /* Current page: a 2 px line laid on the header's bottom border. */
   .nav a[aria-current='page'] {
+    position: relative;
     color: var(--fg);
     font-weight: 500;
+  }
+
+  .nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -17px;
+    height: 2px;
+    background: var(--fg);
   }
 
   .tools {
@@ -144,13 +156,17 @@ const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLan
     gap: 12px;
   }
 
+  /* Same inner spacing and font as the "Filter commands" field (cheatsheet list). */
   .search {
-    width: 180px;
+    width: 220px;
+    gap: 10px;
+    padding-left: 12px;
   }
 
   .search-label {
     flex: 1;
     text-align: left;
+    font-family: var(--ui);
   }
 
   .langs {

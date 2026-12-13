@@ -61,13 +61,13 @@ test.describe('hreflang and canonical tags', () => {
   });
 });
 
-test.describe('"read in …" link on content pages', () => {
+test.describe('header language switch on content pages', () => {
   const contents = translated.filter((e) => /\/(articles|projets|projects|cheatsheets)\/[^/]+\/$/.test(e.path));
 
   for (const { path, lang, alternates } of contents) {
     test(`${path} → ${alternates[other(lang)]}`, async ({ page }) => {
       await page.goto(path);
-      await page.locator(`main a[hreflang="${other(lang)}"]`).first().click();
+      await page.locator(`header a[hreflang="${other(lang)}"]`).first().click();
       await expect(page).toHaveURL(alternates[other(lang)]!);
       await expect(page.locator('html')).toHaveAttribute('lang', other(lang));
     });

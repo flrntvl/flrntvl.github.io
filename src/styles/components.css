@@ -8,6 +8,31 @@
   padding-block: 88px 104px;
 }
 
+/*
+ * Link inside running text (home intro, Markdown content): text color, thick and
+ * discreet underline (--underline), accent color on hover and focus.
+ */
+.text-link {
+  color: var(--fg);
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--fg);
+  text-decoration-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-link {
+    transition: none;
+  }
+}
+
 .page-title {
   margin: 0;
   font-size: 48px;
@@ -66,9 +91,19 @@
   }
 }
 
+/* Discreet underline for links without an arrow or a button: a thin line in a faded
+   tone of the link color, full color on hover and focus. */
 .link-underline {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 .empty {
@@ -124,48 +159,7 @@
   font-size: 12px;
 }
 
-/* ---------- Cartes projets ---------- */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 16px;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.card:hover .row-title {
-  color: var(--accent);
-}
-
-.card-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 22px 22px 24px;
-}
-
-.card-body .row-title {
-  font-size: 17px;
-}
-
-.card-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 10px;
-  font-size: 12px;
-}
-
-/* ---------- Fiches (cheatsheets) ---------- */
+/* ---------- Compact rows (cheatsheets, projects) ---------- */
 
 .cs-box {
   display: flex;
@@ -191,6 +185,34 @@
 
 .cs-row .row-title {
   font-size: 15px;
+  font-weight: 500;
+}
+
+/* Stacked row: title (and warning badge), the description, then the details, like an article row. */
+.cs-row.stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.cs-row.stacked .cs-meta {
+  margin-top: 2px;
+}
+
+.cs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.cs-meta {
+  font-family: var(--code);
+  font-size: 12px;
+}
+
+.cs-desc {
+  font-size: 14px;
 }
 
 /* ---------- Pastilles, badges ---------- */
@@ -234,6 +256,18 @@
   font-weight: 500;
 }
 
+/* Neutral badge (a project's status), same shape as .warn. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 11px;
+  font-weight: 500;
+}
+
 .os {
   padding: 3px 9px;
   border: 1px solid var(--line);
@@ -267,16 +301,24 @@
 
 /* ---------- Boutons ---------- */
 
+/* 36 px high, like the header buttons; the click area stays 44 px high (::after). */
 .btn {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 16px;
+  height: 36px;
+  padding: 0 14px;
   border: 1px solid var(--line);
   font-family: var(--code);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
 }
 
 .btn-primary {
