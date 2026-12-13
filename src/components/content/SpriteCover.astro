@@ -1,0 +1,110 @@
+---
+/*
+ * Animated pixel-art cover of a project, drawn from sprite sheets in the .codex-pet format
+ * (8 columns × 9 rows of 192 × 208 px cells): each sprite plays one row in a loop, with a
+ * caption under it. Pure CSS: without JavaScript it still plays, and it stays on the first
+ * frame when the visitor asks for reduced motion. The whole cover is one image for screen
+ * readers, described by `alt`.
+ */
+import type { ImageMetadata } from 'astro';
+
+interface Sprite {
+  sheet: ImageMetadata;
+  /** Row of the sheet to play (0 = idle). */
+  row: number;
+  frames: number;
+  /** Length of one loop, in milliseconds. */
+  duration: number;
+  caption: string;
+}
+
+interface Props {
+  sprites: Sprite[];
+  alt: string;
+}
+
+const { sprites, alt } = Astro.props;
+---
+
+<div class="sprites" role="img" aria-label={alt}>
+  {
+    sprites.map((s) => (
+      <div class="pet">
+        <span
+          class="sprite"
+          style={`--sheet: url(${s.sheet.src}); --row: ${s.row}; --frames: ${s.frames}; --dur: ${s.duration}ms`}
+        />
+        <span class="caption">{s.caption}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .sprites {
+    --scale: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px 56px;
+    padding: 56px 24px 44px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .pet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* One cell of the sheet, scaled with whole pixels kept sharp; the animation slides along its row. */
+  .sprite {
+    --w: calc(192px * var(--scale));
+    --h: calc(208px * var(--scale));
+    width: var(--w);
+    height: var(--h);
+    background-image: var(--sheet);
+    background-repeat: no-repeat;
+    background-size: calc(var(--w) * 8) calc(var(--h) * 9);
+    background-position: 0 calc(var(--h) * var(--row) * -1);
+    image-rendering: pixelated;
+    animation: sprite-row var(--dur) steps(var(--frames)) infinite;
+  }
+
+  @keyframes sprite-row {
+    to {
+      background-position-x: calc(var(--w) * var(--frames) * -1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sprite {
+      animation: none;
+    }
+  }
+
+  .caption {
+    color: var(--muted);
+    font-family: var(--code);
+    font-size: 13px;
+  }
+
+  /* Phones: two sprites per row, smaller */
+  @media (max-width: 700px) {
+    .sprites {
+      --scale: 0.6;
+      gap: 28px 24px;
+      padding: 32px 12px 28px;
+    }
+
+    .pet {
+      width: calc(50% - 12px);
+    }
+
+    .caption {
+      font-size: 12px;
+    }
+  }
+</style>

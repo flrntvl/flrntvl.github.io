@@ -3,6 +3,7 @@ import Arrow from '../components/icons/Arrow.astro';
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import ProjectRow from '../components/content/ProjectRow.astro';
+import SpriteCover from '../components/content/SpriteCover.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import DateText from '../components/ui/DateText.astro';
 import DotList from '../components/ui/DotList.astro';
@@ -20,7 +21,7 @@ interface Props {
 
 const { entry } = Astro.props;
 // `status` is not shown: a listed project is expected to be online, and "Voir le site" already says so.
-const { lang, title, description, stack, year, date, updated, role, hosting, repo, url, cover, coverAlt } = entry.data;
+const { lang, title, description, stack, year, date, updated, role, hosting, repo, url, cover, coverSprites, coverAlt } = entry.data;
 const t = useTranslations(lang);
 
 const { Content, headings } = await render(entry);
@@ -92,7 +93,9 @@ const facts: { label: string; value?: string; items?: string[]; code?: boolean }
 
     <figure class="cover">
       {
-        cover ? (
+        coverSprites ? (
+          <SpriteCover sprites={coverSprites} alt={coverAlt ?? ''} />
+        ) : cover ? (
           <Image src={cover} alt={coverAlt ?? ''} widths={[640, 1056, 1600]} sizes="(max-width: 1120px) 100vw, 1056px" />
         ) : (
           <div class="placeholder cover-placeholder">{t('project.cover')}</div>

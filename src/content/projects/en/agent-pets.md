@@ -12,8 +12,12 @@ role: Design, art direction and development, with Claude Code
 hosting: GitHub Pages
 repo: https://github.com/flrntvl/agent-pets
 url: https://pets.flrntvl.dev/en/
-cover: ../../../assets/projects/agent-pets/cover.gif
-coverAlt: 'The top of the Agent Pets site: the title "Tiny pixel art companions for your agents" and three animated companions, a purple dragon, a tabby cat and a panda in a kimono.'
+coverSprites:
+  - { sheet: ../../../assets/projects/agent-pets/pets/bloup.webp, row: 0, frames: 6, duration: 1600, caption: Idle }
+  - { sheet: ../../../assets/projects/agent-pets/pets/braise.webp, row: 7, frames: 6, duration: 900, caption: Working }
+  - { sheet: ../../../assets/projects/agent-pets/pets/timini.webp, row: 6, frames: 6, duration: 1100, caption: Waiting for you }
+  - { sheet: ../../../assets/projects/agent-pets/pets/bambou.webp, row: 8, frames: 6, duration: 1100, caption: Done }
+coverAlt: 'Four Agent Pets companions, each in one state of the agent: an axolotl at rest, a dragon working, a cat waiting for you and a panda celebrating a finished task.'
 ---
 
 ## The idea
