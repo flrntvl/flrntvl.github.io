@@ -29,7 +29,7 @@ const destructive = item.kind === 'cheatsheet' && item.entry.data.destructive;
     <span class="row-title body">{title}</span>
     <span class="row-sub body muted">{description}</span>
     <span class="row-meta code muted">
-      {t(`kind.${item.kind}`)}{item.isUpdate && ` · ${t('home.updated')}`}
+      {t(`kind.${item.kind}`)}
       {
         /* What it is first, then the risk; same red text as on the cheatsheet page. */
         destructive && (

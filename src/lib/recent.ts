@@ -16,8 +16,6 @@ export interface RecentItem<T> {
   entry: T;
   /** Date shown and sorted on: the last change, or the publication. */
   date: Date;
-  /** True when `date` is a change after the first publication. */
-  isUpdate: boolean;
 }
 
 /**
@@ -29,8 +27,7 @@ export function sortRecent<T>(items: { kind: Kind; entry: T; dates: Dated }[], l
     .flatMap(({ kind, entry, dates }) => {
       const date = dates.updated ?? dates.date;
       if (!date) return [];
-      const isUpdate = Boolean(dates.updated && dates.date && dates.updated.valueOf() > dates.date.valueOf());
-      return [{ kind, entry, date, isUpdate }];
+      return [{ kind, entry, date }];
     })
     .sort((a, b) => b.date.valueOf() - a.date.valueOf())
     .slice(0, limit);
