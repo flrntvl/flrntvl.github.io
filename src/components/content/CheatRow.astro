@@ -4,6 +4,7 @@ import { useTranslations } from '../../i18n/utils';
 import { getEntryPath } from '../../lib/content';
 import { fill, readingTime } from '../../lib/format';
 import WarnIcon from '../icons/Warn.astro';
+import DotList from '../ui/DotList.astro';
 
 interface Props {
   entry: CollectionEntry<'cheatsheets'>;
@@ -52,12 +53,11 @@ const systems = [
           systems.length > 0 && (
             <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
               <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>
-              {systems.join(' · ')}
+              <DotList items={systems} />
             </span>
           )
         }
-        {systems.length > 0 && <span aria-hidden="true"> · </span>}
-        <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
+        <DotList items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]} continues={systems.length > 0} />
       </span>
     )
   }

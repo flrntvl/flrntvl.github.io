@@ -5,6 +5,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import ProjectRow from '../components/content/ProjectRow.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import DateText from '../components/ui/DateText.astro';
+import DotList from '../components/ui/DotList.astro';
 import TocMobile from '../components/ui/TocMobile.astro';
 import { getPath, useTranslations } from '../i18n/utils';
 import ProseScripts from '../components/ProseScripts.astro';
@@ -29,11 +30,11 @@ const { path: alternatePath, translated } = await getAlternate('projects', entry
 const others = (await getProjects(lang)).filter((p) => p.id !== entry.id).slice(0, 2);
 
 // Who made it and with what, between the buttons and the cover.
-const facts = [
+const facts: { label: string; value?: string; items?: string[]; code?: boolean }[] = [
   { label: t('project.role'), value: role },
-  { label: t('project.stack'), value: stack.join(' · '), code: true },
+  { label: t('project.stack'), items: stack, code: true },
   { label: t('project.hosting'), value: hosting },
-].filter((fact) => fact.value);
+].filter((fact) => fact.value || fact.items?.length);
 ---
 
 <Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
@@ -82,7 +83,7 @@ const facts = [
           {facts.map((fact) => (
             <div class="stack">
               <dt>{fact.label}</dt>
-              <dd class:list={{ code: fact.code }}>{fact.value}</dd>
+              <dd class:list={{ code: fact.code }}>{fact.items ? <DotList items={fact.items} /> : fact.value}</dd>
             </div>
           ))}
         </dl>
