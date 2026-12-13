@@ -70,9 +70,11 @@ const alternates = translated
     }
     {websiteJsonLd && <script type="application/ld+json" set:html={websiteJsonLd} />}
     <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={rssPath[lang]} />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Browsers keep favicons in their own long-lived cache: bump ?v= whenever the icon
+         changes, so returning visitors get the new one (DESIGN.md, Favicon). -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 
     <!-- Seules les graisses du texte et des titres sont préchargées ;
          Newsreader ne sert qu'au titre de l'accueil. -->

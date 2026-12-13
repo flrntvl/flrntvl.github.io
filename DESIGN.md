@@ -217,6 +217,8 @@ in both themes so it stands out on light and dark tab bars. No accent: blue mean
 you". Drawn on a 16-unit grid with straight edges on whole or half units, so it is sharp at
 32 px (retina tabs) and nearly so at 16 px. `public/favicon.svg` is the source;
 `favicon.ico` (16 and 32 px) and `apple-touch-icon.png` (180 px) are rendered from it.
+Browsers cache favicons for a long time, apart from the page: when the icon changes, bump the
+`?v=` of the three links in `src/layouts/Base.astro`.
 
 ## Motion
 
