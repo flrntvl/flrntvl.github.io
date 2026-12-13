@@ -24,7 +24,7 @@ Agent Pets est un side project du soir : une collection de +13 compagnons origin
 
 ## Des pets dessinés en code
 
-Les pets de la collection sont dessinés par un script Python avec Pillow, sans logiciel de dessin : une toile de 48 × 52 pixels, un calque par partie du corps avec un contour automatique, puis un agrandissement ×4 sans lissage pour garder les pixels nets.
+Les pets de la collection sont dessinés par un script Python avec [Pillow](https://github.com/python-pillow/Pillow), sans logiciel de dessin : une toile de 48 × 52 pixels, un calque par partie du corps avec un contour automatique, puis un agrandissement ×4 sans lissage pour garder les pixels nets.
 
 Ce code est publié avec chaque pet : son fichier `draw.py` décrit le personnage et ses 9 animations, en s’appuyant sur une petite boîte à outils commune : toile, contours, couleurs et effets partagés (bulle, cœurs, étincelles, feux d’artifice…). Une pose n’est qu’un dictionnaire : la forme des yeux, la position des bras, les effets à afficher. Un script assemble ensuite toutes les poses en une planche. Une variante de couleur tient en quelques lignes : elle reprend le dessin d’un autre pet et ne change que sa palette.
 
@@ -54,7 +54,7 @@ Une galerie permet de chercher les pets et de les filtrer par espèce. Chaque pa
 
 Pour installer un pet, on dézippe son fichier. Dans Orca, on ouvre le menu Pet de la barre d’état, « Import .codex-pet bundle… », et on choisit le dossier. Dans Codex, on copie le dossier dans son dossier de pets, puis Réglages, Pets, Refresh.
 
-Le site est construit avec Hugo, en français et en anglais, sans framework JavaScript : quelques Web Components (aperçu, galerie…) et du CSS pur pour les animations.
+Le site est construit avec [Hugo](https://github.com/gohugoio/hugo), en français et en anglais, sans framework JavaScript : quelques [Web Components](https://developer.mozilla.org/fr/docs/Web/API/Web_components) (aperçu, galerie…) et du CSS pur pour les animations.
 
 ## Créer son compagnon
 

@@ -24,7 +24,7 @@ Agent Pets is an evening side project: a collection of 13+ original companions, 
 
 ## Pets drawn with code
 
-The pets in the collection are drawn by a Python script with Pillow, without any drawing software: a 48 × 52 pixel canvas, one layer per body part with an automatic outline, then a ×4 upscale without smoothing to keep the pixels sharp.
+The pets in the collection are drawn by a Python script with [Pillow](https://github.com/python-pillow/Pillow), without any drawing software: a 48 × 52 pixel canvas, one layer per body part with an automatic outline, then a ×4 upscale without smoothing to keep the pixels sharp.
 
 That code ships with every pet: its `draw.py` file describes the character and its 9 animations, on top of a small shared toolkit: canvas, outlines, colours and shared effects (speech bubble, hearts, sparks, fireworks…). A pose is just a dictionary: the shape of the eyes, where the arms are, which effects to show. A script then puts all the poses together into a sheet. A colour variant takes a few lines: it reuses another pet’s drawing and only changes its palette.
 
@@ -54,7 +54,7 @@ A gallery lets you search the pets and filter them by kind. Each page shows when
 
 To install a pet, unzip its file. In Orca, open the Pet menu in the status bar, choose “Import .codex-pet bundle…” and select the folder. In Codex, copy the folder into your pets folder, then go to Settings, Pets, Refresh.
 
-The site is built with Hugo, in English and French, without a JavaScript framework: a few Web Components (preview, gallery…) and plain CSS for the animations.
+The site is built with [Hugo](https://github.com/gohugoio/hugo), in English and French, without a JavaScript framework: a few [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) (preview, gallery…) and plain CSS for the animations.
 
 ## Making your own pet
 
