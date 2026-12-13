@@ -1,0 +1,31 @@
+---
+/*
+ * Arrow drawn in SVG rather than typed as a character: the latin subset of the fonts
+ * loaded by the site covers neither "→" (U+2192) nor "↗" (U+2197), so the browser took
+ * them from a system font, mismatched in size and baseline. Decorative only: the link
+ * text says where it goes. Sizes and spacing are in global.css (.icon-arrow).
+ */
+interface Props {
+  dir?: 'right' | 'left' | 'external';
+}
+
+const { dir = 'right' } = Astro.props;
+
+const paths = {
+  right: 'M2.5 8h10M9 4.5 12.5 8 9 11.5',
+  left: 'M13.5 8h-10M7 4.5 3.5 8 7 11.5',
+  external: 'M4.5 11.5 11 5M6 4.5h5.5V10',
+};
+---
+
+<svg
+  class={`icon-arrow icon-arrow-${dir}`}
+  width="16"
+  height="16"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="square"
+  aria-hidden="true"
+  focusable="false"><path d={paths[dir]}></path></svg>

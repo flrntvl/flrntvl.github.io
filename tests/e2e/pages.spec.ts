@@ -26,11 +26,33 @@ test.describe('404 page', () => {
   test('an unknown address shows the "not found" page', async ({ page }) => {
     const response = await page.goto('/cette-page-n-existe-pas/');
     expect(response?.status()).toBe(404);
-    await expect(page.locator('h1')).toHaveText(ui.fr['notFound.title']);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ui.fr['notFound.title']);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 
     await page.getByRole('link', { name: ui.fr['notFound.back'] }).click();
     await expect(page).toHaveURL('/');
+  });
+
+  test('the "Search" button opens the search', async ({ page }) => {
+    await page.goto('/cette-page-n-existe-pas/');
+    await page.locator('main').getByRole('button', { name: ui.fr['search.open'] }).click();
+    await expect(page.locator('[data-search-dialog]')).toBeVisible();
+  });
+
+  // GitHub Pages serves the same 404.html everywhere: the page switches to English under /en/.
+  test('an unknown /en/ address shows the page in English', async ({ page }) => {
+    const response = await page.goto('/en/this-page-does-not-exist/');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(ui.en['notFound.title']);
+    await expect(page.locator('[data-not-found="en"]')).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveTitle(new RegExp(`^${ui.en['notFound.title']}`));
+
+    await page.locator('main').getByRole('button', { name: ui.en['search.open'] }).click();
+    await expect(page.locator('[data-search-dialog]')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await page.getByRole('link', { name: ui.en['notFound.back'] }).click();
+    await expect(page).toHaveURL('/en/');
   });
 });
 

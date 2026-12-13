@@ -2,7 +2,7 @@
  * Keyboard shortcuts: g then a letter (navigation), t (theme), ? (help).
  * They must never fire while the user is typing.
  */
-import { cheatsheets, expect, test } from './helpers';
+import { cheatsheets, expect, test, ui } from './helpers';
 
 test.describe('keyboard shortcuts', () => {
   for (const [key, fr, en] of [
@@ -54,9 +54,11 @@ test.describe('keyboard shortcuts', () => {
     await expect(help).toBeHidden();
   });
 
-  test('the footer "Keyboard shortcuts" link opens the help', async ({ page }) => {
+  test('the footer "Shortcuts" button opens the help', async ({ page }) => {
     await page.goto('/');
-    await page.locator('[data-shortcuts-open]').first().click();
+    const button = page.locator('footer').getByRole('button', { name: ui.fr['footer.shortcuts'] });
+    await expect(button).toContainText(ui.fr['footer.shortcutsLabel']);
+    await button.click();
     await expect(page.locator('[data-shortcuts-dialog]')).toBeVisible();
     await page.locator('[data-shortcuts-close]').click();
     await expect(page.locator('[data-shortcuts-dialog]')).toBeHidden();
@@ -64,9 +66,9 @@ test.describe('keyboard shortcuts', () => {
 
   test('do not fire while typing in a field', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
-    // Cheatsheets with variables have input fields in the page.
+    // Cheatsheets with variables have input fields in their commands.
     await page.goto(cheatsheets('fr')[0].path);
-    const field = page.locator('.vars input').first();
+    const field = page.locator('.cb .v-input').first();
     await field.click();
     await page.keyboard.type('gat?/');
     await expect(field).toHaveValue('gat?/');

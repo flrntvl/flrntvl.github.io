@@ -47,6 +47,19 @@ const projects = defineCollection({
       repo: z.url().optional(),
       url: z.url().optional(),
       cover: image().optional(),
+      // Animated cover drawn from .codex-pet sprite sheets (src/components/content/SpriteCover.astro),
+      // shown instead of `cover`. `coverAlt` describes it.
+      coverSprites: z
+        .array(
+          z.object({
+            sheet: image(),
+            row: z.number().int().min(0).max(8),
+            frames: z.number().int().min(1).max(8),
+            duration: z.number().positive(), // one loop, in ms
+            caption: z.string(),
+          }),
+        )
+        .optional(),
       coverAlt: z.string().optional(),
       order: z.number().default(100),
       draft: z.boolean().default(false),
@@ -69,8 +82,10 @@ const cheatsheets = defineCollection({
       macos: z.boolean(),
       windows: z.boolean(),
     }),
+    date: z.coerce.date(), // first publication
+    updated: z.coerce.date().optional(), // last change of the content
     testedOn: z.array(z.string()).default([]),
-    verifiedAt: z.coerce.date().optional(),
+    verifiedAt: z.coerce.date().optional(), // when the commands were last tested
     destructive: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
     seeAlso: z.array(z.string()).default([]), // translationKey d'autres fiches

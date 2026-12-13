@@ -12,14 +12,15 @@
   font-family: var(--body);
 }
 
+/* Thin header: label (language, "terminal" or file name) on the left, "copy" on the
+   right, same background as the code, one line under it. */
 .cb-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 40px;
+  min-height: 32px;
   padding: 0 4px 0 16px;
-  background: var(--surface);
   border-bottom: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--code);
@@ -34,7 +35,7 @@
 
 .copy {
   flex: none;
-  height: 40px;
+  height: 32px;
   padding: 0 12px;
   color: var(--muted);
   font-family: var(--code);
@@ -51,7 +52,7 @@
 
 .cb pre {
   margin: 0;
-  padding: 18px 0;
+  padding: 12px 0;
   overflow-x: auto;
   background: none;
   font-family: var(--code);
@@ -74,12 +75,27 @@
 
 /* Lignes surlignées : ```yaml {7-11} */
 .cb .line.hl {
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+/* Phones: a little less room around the code */
+@media (max-width: 600px) {
+  .cb-bar {
+    padding-left: 12px;
+  }
+
+  .cb pre {
+    padding: 10px 0;
+  }
+
+  .cb .line {
+    padding: 0 12px;
+  }
 }
 
 /* « $ » des commandes : visible, jamais copié ni sélectionné */
 .cb .prompt {
-  color: var(--accent);
+  color: var(--muted);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -94,7 +110,7 @@
 .prose a[data-footnote-ref] {
   margin-left: 1px;
   padding: 0 2px;
-  color: var(--accent);
+  color: var(--fg);
   font-family: var(--code);
   font-size: 0.75em;
   text-decoration: none;
@@ -130,7 +146,7 @@
 }
 
 .prose .footnotes li::marker {
-  color: var(--accent);
+  color: var(--muted);
   font-family: var(--code);
 }
 
@@ -141,7 +157,7 @@
 /* Lien retour ↩ */
 .prose a[data-footnote-backref] {
   margin-left: 4px;
-  color: var(--accent);
+  color: var(--muted);
   text-decoration: none;
 }
 
@@ -152,7 +168,7 @@
 
 .prose .footnotes li:target,
 .prose sup:has(> a:target) {
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
 }
 
 /* ---------- Schémas Mermaid ---------- */
@@ -222,51 +238,55 @@
 
 /* ---------- Commandes avec variables (cheatsheets) ---------- */
 
-.vars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-
-.vfield {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+/* Without JavaScript: <name> in grey, dashed underline */
+.cb pre .v {
   color: var(--muted);
-  font-family: var(--code);
-  font-size: 11px;
+  border-bottom: 1px dashed var(--muted);
 }
 
-.vfield input {
-  width: 160px;
-  height: 36px;
-  padding: 0 10px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  color: var(--fg);
-  font-family: var(--code);
-  font-size: 13px;
+/* With JavaScript, each <name> becomes a field typed in the command itself: a light tint
+   shows it can be filled in, the value is shown in the accent color. */
+.cb .v-input {
+  display: inline;
+  height: auto;
+  margin: 0;
+  padding: 0 2px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-bottom: 1px dashed var(--accent);
+  color: var(--accent);
+  line-height: normal;
+  vertical-align: baseline;
+  cursor: text;
 }
 
-.vfield input[type='number'] {
-  width: 120px;
+.cb .v-input:placeholder-shown {
+  border-bottom-color: var(--muted);
 }
 
-.vfield input:focus {
-  border-color: var(--accent);
+.cb .v-input:hover,
+.cb .v-input:focus {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.cb .v-input:focus {
+  border-bottom-style: solid;
+  border-bottom-color: var(--accent);
   outline: none;
 }
 
-/* Valeur saisie : accent, soulignée en pointillés ; champ vide : <nom> en gris */
-.cb pre .v {
-  color: var(--accent);
-  border-bottom: 1px dashed var(--accent);
+/* Tooltip of the fields, fixed to the page so the block's scroll area does not cut it */
+.v-tip {
+  position: fixed;
+  z-index: 50;
+  padding: 5px 8px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--code);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.cb pre .v.empty {
-  color: var(--muted);
-  border-bottom-color: var(--muted);
+.v-tip[hidden] {
+  display: none;
 }

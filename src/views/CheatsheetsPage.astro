@@ -21,7 +21,7 @@ const groups = cheatsheetCategories
 ---
 
 <Base title={t('cheatsheets.title')}>
-  <div class="container page">
+  <div class="container-narrow page">
     <ListHeader title={t('cheatsheets.title')} intro={t('cheatsheets.intro')} />
 
     {
@@ -79,15 +79,23 @@ const groups = cheatsheetCategories
     margin-top: 32px;
   }
 
+  /* 36 px high, like the header search; the click area stays 44 px high (::after). */
   .filter {
+    position: relative;
     flex: 0 1 340px;
     display: flex;
     align-items: center;
     gap: 10px;
-    height: 44px;
+    height: 36px;
     padding: 0 12px;
     border: 1px solid var(--line);
     color: var(--muted);
+  }
+
+  .filter::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
   }
 
   .filter:focus-within {
@@ -97,8 +105,8 @@ const groups = cheatsheetCategories
   .filter input {
     flex: 1;
     min-width: 0;
-    height: 40px;
-    font-size: 14px;
+    height: 32px;
+    font-size: 13px;
     color: var(--fg);
     outline: none;
   }

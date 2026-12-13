@@ -3,7 +3,7 @@ title: Agent Pets
 description: Tiny animated pixel art companions reacting to what your coding agents are doing, for Orca, Codex and any tool that reads the .codex-pet format.
 lang: en
 translationKey: agent-pets
-stack: ['Hugo', 'Python', 'Pillow', 'Web Components', 'GitHub Actions', 'Claude Code']
+stack: ['Hugo', 'Python', 'Pillow', 'Web Components', 'GitHub Actions']
 status: Live
 year: 2026
 date: 2026-12-11
@@ -12,8 +12,12 @@ role: Design, art direction and development, with Claude Code
 hosting: GitHub Pages
 repo: https://github.com/flrntvl/agent-pets
 url: https://pets.flrntvl.dev/en/
-cover: ../../../assets/projects/agent-pets/cover.gif
-coverAlt: 'The top of the Agent Pets site: the title "Tiny pixel art companions for your agents" and three animated companions, a purple dragon, a tabby cat and a panda in a kimono.'
+coverSprites:
+  - { sheet: ../../../assets/projects/agent-pets/pets/bloup.webp, row: 0, frames: 6, duration: 1600, caption: Idle }
+  - { sheet: ../../../assets/projects/agent-pets/pets/braise.webp, row: 7, frames: 6, duration: 900, caption: Working }
+  - { sheet: ../../../assets/projects/agent-pets/pets/timini.webp, row: 6, frames: 6, duration: 1100, caption: Waiting for you }
+  - { sheet: ../../../assets/projects/agent-pets/pets/bambou.webp, row: 8, frames: 6, duration: 1100, caption: Done }
+coverAlt: 'Four Agent Pets companions, each in one state of the agent: an axolotl at rest, a dragon working, a cat waiting for you and a panda celebrating a finished task.'
 ---
 
 ## The idea
@@ -24,7 +28,7 @@ Agent Pets is an evening side project: a collection of 13+ original companions, 
 
 ## Pets drawn with code
 
-The pets in the collection are drawn by a Python script with Pillow, without any drawing software: a 48 × 52 pixel canvas, one layer per body part with an automatic outline, then a ×4 upscale without smoothing to keep the pixels sharp.
+The pets in the collection are drawn by a Python script with [Pillow](https://github.com/python-pillow/Pillow), without any drawing software: a 48 × 52 pixel canvas, one layer per body part with an automatic outline, then a ×4 upscale without smoothing to keep the pixels sharp.
 
 That code ships with every pet: its `draw.py` file describes the character and its 9 animations, on top of a small shared toolkit: canvas, outlines, colours and shared effects (speech bubble, hearts, sparks, fireworks…). A pose is just a dictionary: the shape of the eyes, where the arms are, which effects to show. A script then puts all the poses together into a sheet. A colour variant takes a few lines: it reuses another pet’s drawing and only changes its palette.
 
@@ -54,7 +58,7 @@ A gallery lets you search the pets and filter them by kind. Each page shows when
 
 To install a pet, unzip its file. In Orca, open the Pet menu in the status bar, choose “Import .codex-pet bundle…” and select the folder. In Codex, copy the folder into your pets folder, then go to Settings, Pets, Refresh.
 
-The site is built with Hugo, in English and French, without a JavaScript framework: a few Web Components (preview, gallery…) and plain CSS for the animations.
+The site is built with [Hugo](https://github.com/gohugoio/hugo), in English and French, without a JavaScript framework: a few [Web Components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components) (preview, gallery…) and plain CSS for the animations.
 
 ## Making your own pet
 

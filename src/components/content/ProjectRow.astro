@@ -1,0 +1,27 @@
+---
+/*
+ * One project in a list: the title, the description, then the reading time.
+ * Same layout as a cheatsheet row. The stack is on the project page; the status is not shown
+ * (a listed project is expected to be online).
+ */
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations } from '../../i18n/utils';
+import { getEntryPath } from '../../lib/content';
+import { fill, readingTime } from '../../lib/format';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+
+const { entry } = Astro.props;
+const { lang, title, description } = entry.data;
+const t = useTranslations(lang);
+---
+
+<a href={getEntryPath('projects', entry)} class="cs-row stacked">
+  <span class="cs-head">
+    <span class="row-title">{title}</span>
+  </span>
+  <span class="cs-desc muted">{description}</span>
+  <span class="cs-meta muted">{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
+</a>

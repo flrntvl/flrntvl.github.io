@@ -72,7 +72,7 @@ const contacts = [
           contacts.map((item) => (
             <a href={item.href} class="contact">
               <span>{item.label}</span>
-              <span class="muted code handle">{item.value} ↗︎</span>
+              <span class="muted code handle link-underline">{item.value}</span>
             </a>
           ))
         }
@@ -94,6 +94,8 @@ const contacts = [
     width: 112px;
     height: 112px;
     object-fit: cover;
+    /* The only rounded element of the site: a portrait reads as a person, not as a tile. */
+    border-radius: 50%;
     border: 1px solid var(--line);
     background: var(--surface);
   }
@@ -114,7 +116,7 @@ const contacts = [
   }
 
   .bio p {
-    margin: 0 0 20px;
+    margin: 0 0 28px;
   }
 
   .block {

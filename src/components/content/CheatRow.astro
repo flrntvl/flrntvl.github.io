@@ -4,11 +4,13 @@ import { useTranslations } from '../../i18n/utils';
 import { getEntryPath } from '../../lib/content';
 import { fill, readingTime } from '../../lib/format';
 import WarnIcon from '../icons/Warn.astro';
+import DotItem from '../ui/DotItem.astro';
+import DotList from '../ui/DotList.astro';
 
 interface Props {
   entry: CollectionEntry<'cheatsheets'>;
   /**
-   * Liste des fiches : titre, commande et description sur trois lignes, avec les OS.
+   * Liste des fiches : titre, commande, description, puis les OS et le temps de lecture.
    * Sinon (accueil) : titre et commande sur une ligne.
    */
   stacked?: boolean;
@@ -32,61 +34,60 @@ const systems = [
   class:list={['cs-row', { stacked }]}
   data-search={search}
 >
-  <span class="head">
+  <span class="cs-head">
     <span class="row-title">{title}</span>
     {
-      destructive && (
+      /* In the list, the warning is the first item of the details line instead. */
+      destructive && !stacked && (
         <span class="warn" title={t('cheatsheet.destructiveTitle')}>
           <WarnIcon />
           {t('cheatsheet.destructive')}
         </span>
       )
     }
-    {
-      stacked && (
-        <span class="systems muted">
-          {
-            systems.length > 0 && (
-              <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
-                <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>
-                {systems.join(' · ')}
-              </span>
-            )
-          }
-          {systems.length > 0 && <span aria-hidden="true"> · </span>}
-          <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
-        </span>
-      )
-    }
   </span>
   {command && <code class="row-cmd code">{command}</code>}
-  {stacked && <span class="muted desc">{description}</span>}
+  {stacked && <span class="cs-desc muted">{description}</span>}
+  {
+    stacked && (
+      <span class="cs-meta muted">
+        {
+          destructive && (
+            <DotItem first>
+              <span class="warn-text" title={t('cheatsheet.destructiveTitle')}>
+                {t('cheatsheet.destructive')}
+              </span>
+            </DotItem>
+          )
+        }
+        {
+          systems.length > 0 && (
+            <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
+              {systems.map((system, i) => (
+                <DotItem first={i === 0 && !destructive}>
+                  {i === 0 && <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>}
+                  {system}
+                </DotItem>
+              ))}
+            </span>
+          )
+        }
+        <DotList
+          items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]}
+          continues={destructive || systems.length > 0}
+        />
+      </span>
+    )
+  }
 </a>
 
 <style>
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-  }
-
-  .cs-row:not(.stacked) .head {
+  .cs-row:not(.stacked) .cs-head {
     flex: 1 1 auto;
   }
 
   .cs-row:not(.stacked) .row-cmd {
     margin-left: auto;
-  }
-
-  .stacked {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-  }
-
-  .row-title {
-    font-weight: 500;
   }
 
   .row-cmd {
@@ -97,14 +98,4 @@ const systems = [
   .stacked .row-cmd {
     color: var(--fg);
   }
-
-  .desc {
-    font-size: 14px;
-  }
-
-  .systems {
-    font-family: var(--code);
-    font-size: 12px;
-  }
-
 </style>

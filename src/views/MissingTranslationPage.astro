@@ -3,6 +3,7 @@
  * Page « disponible seulement en … » : servie à l'adresse qu'aurait la traduction,
  * quand un contenu n'existe que dans l'autre langue. Non indexée (noindex, pas de hreflang).
  */
+import Arrow from '../components/icons/Arrow.astro';
 import type { CollectionEntry } from 'astro:content';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import type { Lang } from '../i18n/ui';
@@ -45,7 +46,7 @@ const sectionTitle = {
     <h1 class="title" lang={entry.data.lang}>{entry.data.title}</h1>
     <p class="body muted page-intro">{message}</p>
     <div class="links">
-      <a href={original} hreflang={entry.data.lang} class="btn btn-primary">{t('missing.read')}</a>
+      <a href={original} hreflang={entry.data.lang} class="btn btn-primary">{t('missing.read')}<Arrow /></a>
       <a href={getPath(section, lang)} class="btn">{listLabel}</a>
     </div>
   </div>

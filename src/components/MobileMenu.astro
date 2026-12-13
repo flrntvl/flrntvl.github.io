@@ -3,6 +3,7 @@
  * Menu plein écran (écran étroit) : navigation en grands liens, Thème, Style, Langue,
  * liens sociaux. Ouvert par le bouton ☰ de l'en-tête ; fermé par ✕, Échap ou un lien.
  */
+import Arrow from './icons/Arrow.astro';
 import { rssPath, social } from '../config';
 import { languages, type Lang, type RouteKey, type UiKey } from '../i18n/ui';
 import { getPath, useTranslations } from '../i18n/utils';
@@ -52,7 +53,7 @@ const socials = [
             <span class="t">
               {t(item.label)}
             </span>
-            <span class="muted arrow" aria-hidden="true">→</span>
+            <span class="muted arrow"><Arrow /></span>
           </a>
         ))
       }
@@ -82,8 +83,8 @@ const socials = [
     <div class="socials muted">
       {
         socials.map((link) => (
-          <a href={link.href} class="muted">
-            {link.label} ↗︎
+          <a href={link.href} class="muted link-underline">
+            {link.label}
           </a>
         ))
       }
@@ -157,8 +158,19 @@ const socials = [
     letter-spacing: -0.015em;
   }
 
-  .mnav a[aria-current='page'] .t {
-    color: var(--accent);
+  /* Current page: the same 2 px line as in the header, on the left. */
+  .mnav a[aria-current='page'] {
+    position: relative;
+  }
+
+  .mnav a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: -12px;
+    width: 2px;
+    background: var(--fg);
   }
 
   .arrow {

@@ -1,5 +1,5 @@
 ---
-/* Sommaire repliable affiché au-dessus du contenu sur écran étroit (≤ 900 px). */
+/* Sommaire repliable affiché au-dessus du contenu quand la marge est trop étroite (< 1410 px, voir .reading). */
 import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 
@@ -66,7 +66,7 @@ const t = useTranslations(lang);
     padding: 6px 0;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1409px) {
     .toc-mobile {
       display: block;
     }

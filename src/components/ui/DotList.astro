@@ -1,0 +1,18 @@
+---
+/*
+ * Short inline list separated by "·" (a project's stack, a cheatsheet's systems).
+ * Each item is a DotItem: it never breaks inside ("Web Components", "4 min de lecture"),
+ * and its "·" is glued to it.
+ */
+import DotItem from './DotItem.astro';
+
+interface Props {
+  items: string[];
+  /** The list carries on from text just before it: the first item gets a "·" too. */
+  continues?: boolean;
+}
+
+const { items, continues = false } = Astro.props;
+---
+
+{items.map((item, i) => <DotItem first={i === 0 && !continues}>{item}</DotItem>)}

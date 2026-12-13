@@ -64,8 +64,8 @@ function extractPrompt(line: Element): void {
  * Commandes avec variables (cheatsheets) :
  *   ```bash vars="utilisateur=deploy; serveur=mon-serveur.fr; lignes=5"
  *   $ ssh <utilisateur>@<serveur> "last -n <lignes> reboot"
- * Chaque <nom> devient un span.v[data-var] ; src/scripts/prose.ts ajoute les champs.
- * La valeur après « = » sert d'exemple (placeholder du champ).
+ * Chaque <nom> devient un span.v[data-var] ; src/scripts/prose.ts le remplace par un champ.
+ * La valeur après « = » sert d'exemple (affiché dans l'infobulle du champ).
  */
 interface CommandVar {
   name: string;
