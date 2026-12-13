@@ -1,0 +1,225 @@
+# Design
+
+The design system of flrntvl.dev as it stands: principles, tokens, layout, components and the
+decisions behind them. The source of truth is the code (`src/styles/`, `src/components/`); this
+file explains it and records what was decided. Update it with any change to the look of the site.
+
+## Principles
+
+- **Quiet and square.** Black and white, no rounded corners, 1 px borders instead of shadows.
+  The content (commands, projects) carries the personality, not decoration.
+- **One centered reading column** on every page, 800 px wide. Only a project cover and the
+  table of contents go beyond it.
+- **Every visual device means something.** Colors, lines and labels each have one role
+  (see [Color](#color)); nothing is there only to decorate.
+- **Same rule on every screen.** A component looks the same on a phone and a desktop, only
+  tighter; it does not switch to another layout.
+- **Readable without JavaScript.** Scripts in `src/scripts/` only enhance the page.
+- **Accessible**: keyboard navigation, visible focus, ARIA on widgets, contrast of at least
+  4.5:1 for text, reduced motion respected.
+
+## Color
+
+Tokens in `src/styles/tokens.css`. Never hard-code a color: use a token, or `color-mix()` of a
+token. Every change must work in both themes.
+
+| Token | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `--bg` | `#fafaf8` | `#0e0e10` | Page background |
+| `--fg` | `#18181a` | `#ededeb` | Text; **where the visitor is** (current page, current section, checked option); primary button |
+| `--muted` | `#5f5f66` | `#a0a0a8` | Secondary text, labels, details, the `$` of commands, footnote markers |
+| `--line` | `#e6e5e1` | `#26262b` | Every border and separator |
+| `--surface` | `#f1f0ec` | `#18181b` | Inline code, the project cover frame, hovered icon buttons |
+| `--accent` | `#2b54c9` | `#8ea9ff` | **What reacts to the visitor**, only (see below) |
+| `--underline` | `--fg` at 18 % | `--fg` at 28 % | Resting underline of links in running text |
+| `--warn` | `#b42318` | `#ff8a7a` | Risk: "Irreversible" in lists, the "Warning" row of a cheatsheet |
+| `--c-str` | `#0e7a3e` | `#7ee2a8` | Code: strings, flags |
+| `--c-num` | `#6e40c9` | `#c4b5fd` | Code: numbers, constants |
+| `--c-kw` | `#8f5200` | `#e8b26a` | Code: keywords |
+| `--scrim` | black 28 % | black 62 % | Behind dialogs |
+
+The theme is `data-theme="light|dark"` on `<html>`, set before the first paint; without
+JavaScript, the theme follows the device (`prefers-color-scheme`).
+
+### The accent rule
+
+Blue means one thing: **this reacts to you**. It appears only during an action:
+
+- hover: links, list rows (title), the underline of a text link;
+- keyboard focus: the 2 px outline of `:focus-visible`;
+- the result selected with the keyboard in the search dialog;
+- typing: fill-in fields in commands, the caret, the text selection, the focused filter.
+
+**Where the visitor is uses `--fg`**, not the accent: the current page in the header (a 2 px
+line), the current section in the table of contents (a 2 px line), the checked option of the
+appearance menu. Decoration never uses the accent: code keywords have `--c-kw`, the prompt and
+footnote markers are `--muted`, highlighted code lines are a light `--fg` tint.
+
+## Typography
+
+Fonts are self-hosted at build time from Fontsource (`astro.config.mjs`).
+
+| Variable | Font | Weights | Use |
+| --- | --- | --- | --- |
+| `--ui`, `--body` | Inter | 400, 500, 600 | Interface and running text |
+| `--code` | Geist Mono | 400, 500 | Code, and every button, chip, badge, breadcrumb, small label and date |
+| `--serif` | Newsreader italic | 400 | The second line of the home title only |
+
+| Element | Size / line height | Weight |
+| --- | --- | --- |
+| Home title | 56 px / 1.04 (40 px on phones), −0.035em | 500 |
+| Page title (`.page-title`, content `h1`) | 48 px / 1.05, −0.035em | 500 |
+| Page intro (`.page-intro`) | 18 px / 1.6, max 600 px | 400 |
+| Running text (`.prose`) | 17 px / 1.75, paragraphs 28 px apart | 400 |
+| `h2` in content | 22 px / 1.25, −0.015em | 500 |
+| `h3` in content | 18 px | 500 |
+| List row title | 18 px (articles, home feed), 15 px (cheatsheets, projects) | 500 |
+| Code blocks | 13.5 px / 1.7 | 400 |
+| Buttons, chips | 13 px mono | 500 |
+| Details lines, dates | 12–13 px mono | 400 |
+
+- Sentence case everywhere; no all-caps labels.
+- Headings use `text-wrap: balance`, paragraphs and list items `text-wrap: pretty`.
+- French content gets non-breaking spaces before `: ; ! ? »` and after `«` automatically
+  (`src/markdown/french-spacing.ts`).
+
+## Layout
+
+- **Column**: `--column: 800px`, centered. `.container-narrow` (lists, home, 404) and
+  `.reading` (articles, cheatsheets, projects) both use it; `.container` (header, footer) is
+  1120 px wide.
+- **Side padding**: 32 px, 16 px on phones.
+- **Reading pages** (`.reading`): a three-column grid with the text in the middle. From
+  1410 px wide, the table of contents sits in the right margin (220 px, 48 px from the text,
+  sticky); below, it folds above the text (`TocMobile`).
+- **Project cover**: the only element wider than the column, up to 1056 px.
+- **Vertical rhythm**: pages have 88 px above and 104 px below their content.
+
+### Breakpoints
+
+| Width | What changes |
+| --- | --- |
+| ≤ 600 px | Phone: 16 px padding, smaller titles, label / value rows keep a 96 px label column, code blocks have less padding |
+| ≤ 700 px | Project sprite cover: two pets per row, smaller |
+| ≤ 1080 px | Header: navigation and tools move into the mobile menu |
+| ≥ 1410 px | Table of contents in the right margin |
+
+## Shape and lines
+
+- `border-radius: 0` everywhere (set globally), with one exception: the About page photo is
+  round.
+- No shadows. Separation is a 1 px `--line` border, or a change to `--surface`.
+- Lists are rows separated by a top border, closed by a bottom border.
+
+## Components
+
+### Header and footer
+
+- **Header**: logo, navigation (14 px, `--muted`; the current page in `--fg`, 500, with a 2 px
+  line on the header's bottom border), search button (220 px, opens the search dialog),
+  FR / EN switch, appearance menu (Device / Light / Dark). Below 1080 px: search and menu icons.
+- **Footer**: © and legal notice on the left; GitHub · LinkedIn · X (Twitter) · RSS, then a
+  "Shortcuts" button (`?`) on the right. The shortcuts button is hidden on touch screens.
+
+### Buttons
+
+- `.btn`: 36 px high, 1 px border, mono 13 px / 500; its click area is extended to 44 px.
+- `.btn-primary`: filled with `--fg`, text in `--bg`; slightly transparent on hover.
+- Header buttons (`.hdr-btn`) and icon buttons follow the same 36 / 44 px rule.
+
+### Links
+
+| Kind | Look | Where |
+| --- | --- | --- |
+| Text link (`.text-link`, `.prose a`) | `--fg`, 3 px underline in `--underline`, accent underline on hover | Running text, home intro |
+| Discreet link (`.link-underline`) | 1 px underline at 40 % of the text color | Small links in details |
+| Plain link | No underline, accent on hover | Navigation, footer, rows |
+| Arrow link | `Arrow.astro` after the label (→, ↗ external, ←), nudged on hover | "See all", buttons to other sites |
+
+### Lists
+
+- **Row** (`.row`): date on the left (104 px, mono), then title, description and a details
+  line. Articles and the home feed ("Latest updates").
+- **Compact row** (`.cs-row.stacked`): title, description, details line. Cheatsheets and
+  projects.
+- **Details line**: mono 12 px, items joined by "·" with `DotList` / `DotItem`: an item never
+  breaks, and the "·" stays with the next item when a line wraps. A risk is written in
+  `.warn-text` ("Irreversible"), not framed.
+
+### Label / value rows
+
+`.stack` inside a `<dl>`: label in `--muted` (140 px column, 96 px on phones), value on the
+right; rows separated by a top border. Used for a cheatsheet's details (Warning, Systems,
+Tested on, Published, Updated, Reading time) and a project's details (Role, Stack, Hosting).
+The "Warning" row is in `--warn`, 600.
+
+### Code blocks
+
+`src/markdown/code-blocks.ts`, `src/styles/code.css`, `src/scripts/prose.ts`.
+
+- **One layout on every screen**: a thin header (32 px) with the label on the left (language,
+  `terminal`, or a file name) and "copy" on the right, on the same background as the code, a
+  1 px line under it. No grey bar.
+- The leading `$ ` of a command is shown in `--muted` and never copied. `terminal` blocks (sample
+  output) have no copy button.
+- **Fill-in values** (`vars="name=example"`): each `<name>` in the command is an input typed in
+  place, tinted with the accent, dashed underline; fields of the same name stay in sync; the copy
+  button copies the filled-in command. A tooltip ("Click to type your value (e.g. 498)") shows on
+  hover and keyboard focus. Without JavaScript, `<name>` stays readable.
+- Highlighted lines (`{2-4}`): a light `--fg` tint.
+
+### Table of contents
+
+"On this page": section links in `--muted`; the section being read in `--fg` with a 2 px
+`--fg` line on its left. In the margin from 1410 px, folded above the text below.
+
+### Footnotes
+
+The call (¹) is a mono superscript in `--fg`, accent on hover; notes are listed under a
+"Notes" heading in 14 px `--muted`, with `--muted` numbers and a ↩ back link. The targeted note
+gets a light `--fg` tint.
+
+### Project cover
+
+Either an image (`cover`), framed with a 1 px border, or an animated pixel-art cover
+(`coverSprites`, `SpriteCover.astro`): pets from `.codex-pet` sprite sheets, each playing one
+row with a mono caption, on `--surface`, pixel-sharp (`image-rendering: pixelated`). The whole
+cover is one image for screen readers (`coverAlt`).
+
+### Dialogs
+
+Search (Pagefind, up to 660 px wide), keyboard shortcuts and the appearance menu: 1 px border,
+no shadow, `--scrim` behind dialogs, closed with Escape.
+
+### 404
+
+One page for both languages (GitHub Pages serves a single `404.html`): French by default, the
+English text shown under `/en/`. "Back to home" (primary button) and "Search".
+
+## Motion
+
+- Short transitions only (0.15 s): underline color, arrow nudge.
+- Animations: the project sprite cover only.
+- `prefers-reduced-motion: reduce` stops transitions and animations globally; the sprite
+  cover stands on its first frame.
+
+## Accessibility
+
+- Visible focus: 2 px accent outline, 2 px offset, on every focusable element.
+- Click targets of at least 44 px (buttons extend their area with `::after`).
+- A "Skip to content" link, visible on focus.
+- Lists of items joined by "·" give screen readers a ", " instead.
+- Fill-in fields have a label (`aria-label`) and the tooltip as description.
+- Content readable without JavaScript, including code blocks, the 404 and the sprite cover.
+
+## Decided against
+
+Ideas tried as mockups and rejected, so they are not proposed again without a new reason:
+
+- **A left-aligned grid layout**: the site keeps one centered column.
+- **A "signature" element** (terminal prompt as breadcrumb, blinking cursor, shell-style 404;
+  or italic serif for every intro): judged unattractive. The site stays quiet.
+- **Thumbnails in the project list**: not useful with a single project.
+- **Code block label in a column on the right** (desktop only): replaced by the same thin
+  header on every screen, for consistency.
+- **Form-style fields above fill-in commands**: replaced by fields typed in the command.
