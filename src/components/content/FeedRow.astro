@@ -3,7 +3,6 @@
  * One line of the home feed: the date on the left; title, description and kind on the right.
  * Same layout as an article row, for every kind of content.
  */
-import WarnIcon from '../icons/Warn.astro';
 import DateText from '../ui/DateText.astro';
 import { useTranslations } from '../../i18n/utils';
 import { getEntryPath, type RecentEntry } from '../../lib/content';
@@ -27,29 +26,21 @@ const destructive = item.kind === 'cheatsheet' && item.entry.data.destructive;
 <a href={href} class="row">
   <DateText date={item.date} lang={lang} class="code muted row-date" />
   <span class="row-main">
-    <span class="title">
-      <span class="row-title body">{title}</span>
-      {
-        destructive && (
-          <span class="warn" title={t('cheatsheet.destructiveTitle')}>
-            <WarnIcon />
-            {t('cheatsheet.destructive')}
-          </span>
-        )
-      }
-    </span>
+    <span class="row-title body">{title}</span>
     <span class="row-sub body muted">{description}</span>
     <span class="row-meta code muted">
       {t(`kind.${item.kind}`)}{item.isUpdate && ` · ${t('home.updated')}`}
+      {
+        /* What it is first, then the risk; same red text as on the cheatsheet page. */
+        destructive && (
+          <>
+            {' · '}
+            <span class="warn-text" title={t('cheatsheet.destructiveTitle')}>
+              {t('cheatsheet.destructive')}
+            </span>
+          </>
+        )
+      }
     </span>
   </span>
 </a>
-
-<style>
-  .title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-  }
-</style>

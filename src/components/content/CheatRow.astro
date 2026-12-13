@@ -4,6 +4,7 @@ import { useTranslations } from '../../i18n/utils';
 import { getEntryPath } from '../../lib/content';
 import { fill, readingTime } from '../../lib/format';
 import WarnIcon from '../icons/Warn.astro';
+import DotItem from '../ui/DotItem.astro';
 import DotList from '../ui/DotList.astro';
 
 interface Props {
@@ -36,7 +37,8 @@ const systems = [
   <span class="cs-head">
     <span class="row-title">{title}</span>
     {
-      destructive && (
+      /* In the list, the warning is the first item of the details line instead. */
+      destructive && !stacked && (
         <span class="warn" title={t('cheatsheet.destructiveTitle')}>
           <WarnIcon />
           {t('cheatsheet.destructive')}
@@ -50,14 +52,30 @@ const systems = [
     stacked && (
       <span class="cs-meta muted">
         {
+          destructive && (
+            <DotItem first>
+              <span class="warn-text" title={t('cheatsheet.destructiveTitle')}>
+                {t('cheatsheet.destructive')}
+              </span>
+            </DotItem>
+          )
+        }
+        {
           systems.length > 0 && (
             <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
-              <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>
-              <DotList items={systems} />
+              {systems.map((system, i) => (
+                <DotItem first={i === 0 && !destructive}>
+                  {i === 0 && <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>}
+                  {system}
+                </DotItem>
+              ))}
             </span>
           )
         }
-        <DotList items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]} continues={systems.length > 0} />
+        <DotList
+          items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]}
+          continues={destructive || systems.length > 0}
+        />
       </span>
     )
   }

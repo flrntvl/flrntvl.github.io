@@ -256,6 +256,12 @@
   font-weight: 500;
 }
 
+/* A risk spelled out in a list's details line ("irréversible"), without a frame. */
+.warn-text {
+  color: var(--warn);
+  font-weight: 500;
+}
+
 /* Neutral badge (a project's status), same shape as .warn. */
 .badge {
   display: inline-flex;
