@@ -107,7 +107,8 @@
   height: auto;
 }
 
-/* Videos embedded in content: full column width, framed like the project cover. */
+/* Images and videos embedded in content: full column width, framed like the project cover. */
+.prose p > img,
 .prose video {
   display: block;
   width: 100%;
