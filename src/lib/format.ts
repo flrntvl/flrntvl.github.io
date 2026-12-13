@@ -29,9 +29,14 @@ export function listParts(items: string[], lang: Lang) {
 
 /** Temps de lecture en minutes (≈ 220 mots par minute, blocs de code comptés à part). */
 export function readingTime(markdown = ''): number {
-  const withoutCode = markdown.replace(/```[\s\S]*?```/g, ' ');
-  const codeLines = (markdown.match(/```[\s\S]*?```/g) ?? []).join('\n').split('\n').length;
-  const words = withoutCode.split(/\s+/).filter(Boolean).length;
+  const codeBlocks = markdown.match(/```[\s\S]*?```/g) ?? [];
+  const codeLines = codeBlocks.reduce((lines, block) => lines + block.split('\n').length, 0);
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    // Images and HTML tags (videos…) are not read: their alt texts and attributes are not words to count.
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  const words = text.split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220 + codeLines / 40));
 }
 

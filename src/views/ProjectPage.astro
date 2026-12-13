@@ -9,7 +9,7 @@ import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getAvailableLangs, getEntryPath, getProjects } from '../lib/content';
-import { formatList } from '../lib/format';
+import { fill, formatList, readingTime } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -39,6 +39,7 @@ const facts = [
   { label: t('project.hosting'), value: hosting },
   { label: t('project.languages'), value: capitalize(formatList(langNames, lang)) },
   { label: t('project.year'), value: String(year), code: true },
+  { label: t('project.readingTime'), value: fill(t('project.minutes'), { n: readingTime(entry.body) }), code: true },
 ].filter((fact) => fact.value);
 ---
 

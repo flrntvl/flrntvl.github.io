@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations } from '../../i18n/utils';
 import { getEntryPath } from '../../lib/content';
+import { fill, readingTime } from '../../lib/format';
 import DateText from '../ui/DateText.astro';
 import Tags from '../ui/Tags.astro';
 
@@ -25,6 +26,8 @@ const t = useTranslations(lang);
       detailed && (
         <span class="row-meta code muted">
           <span>{t(`level.${level}`)}</span>
+          {' · '}
+          <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
           {tags.length > 0 && ' · '}
           <Tags tags={tags} />
         </span>

@@ -11,7 +11,7 @@ import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getCheatsheets, getEntryPath, getNeighbours } from '../lib/content';
-import { fill, listParts } from '../lib/format';
+import { fill, listParts, readingTime } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'cheatsheets'>;
@@ -78,6 +78,8 @@ const systems = [
             )
           }
         </span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
         {
           verifiedAt && (
             <>
