@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import ProjectCard from '../components/content/ProjectCard.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import DateText from '../components/ui/DateText.astro';
 import { languages } from '../i18n/ui';
 import { getPath, useTranslations } from '../i18n/utils';
 import ProseScripts from '../components/ProseScripts.astro';
@@ -16,8 +17,23 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { lang, title, description, stack, status, year, role, hosting, repo, url, cover, coverAlt, translationKey } =
-  entry.data;
+const {
+  lang,
+  title,
+  description,
+  stack,
+  status,
+  year,
+  date,
+  updated,
+  role,
+  hosting,
+  repo,
+  url,
+  cover,
+  coverAlt,
+  translationKey,
+} = entry.data;
 const t = useTranslations(lang);
 const otherLang = lang === 'fr' ? 'en' : 'fr';
 
@@ -33,14 +49,16 @@ const langNames = availableLangs.map((l) =>
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
 const others =(await getProjects(lang)).filter((p) => p.id !== entry.id).slice(0, 2);
 
-const facts = [
+const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = [
   { label: t('project.role'), value: role },
   { label: t('project.stack'), value: stack.join(' · '), code: true },
   { label: t('project.hosting'), value: hosting },
   { label: t('project.languages'), value: capitalize(formatList(langNames, lang)) },
   { label: t('project.year'), value: String(year), code: true },
+  { label: t('project.published'), date, code: true },
+  { label: t('project.updated'), date: updated, code: true },
   { label: t('project.readingTime'), value: fill(t('project.minutes'), { n: readingTime(entry.body) }), code: true },
-].filter((fact) => fact.value);
+].filter((fact) => fact.value || fact.date);
 ---
 
 <Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
@@ -82,7 +100,7 @@ const facts = [
           facts.map((fact) => (
             <div class="fact">
               <dt>{fact.label}</dt>
-              <dd class:list={{ code: fact.code }}>{fact.value}</dd>
+              <dd class:list={{ code: fact.code }}>{fact.date ? <DateText date={fact.date} lang={lang} /> : fact.value}</dd>
             </div>
           ))
         }

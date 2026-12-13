@@ -6,6 +6,8 @@ translationKey: agent-pets
 stack: ['Hugo', 'Python', 'Pillow', 'Web Components', 'GitHub Actions', 'Claude Code']
 status: En ligne
 year: 2026
+date: 2026-12-11
+updated: 2026-12-13
 role: Conception, direction artistique et développement, avec Claude Code
 hosting: GitHub Pages
 repo: https://github.com/flrntvl/agent-pets
