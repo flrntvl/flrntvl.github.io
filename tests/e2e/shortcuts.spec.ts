@@ -66,9 +66,9 @@ test.describe('keyboard shortcuts', () => {
 
   test('do not fire while typing in a field', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
-    // Cheatsheets with variables have input fields in the page.
+    // Cheatsheets with variables have input fields in their commands.
     await page.goto(cheatsheets('fr')[0].path);
-    const field = page.locator('.vars input').first();
+    const field = page.locator('.cb .v-input').first();
     await field.click();
     await page.keyboard.type('gat?/');
     await expect(field).toHaveValue('gat?/');

@@ -1,6 +1,6 @@
 /*
  * Améliorations du contenu Markdown, côté client :
- * - commandes avec variables (cheatsheets) : champs au-dessus du bloc, mise à jour en direct ;
+ * - commandes avec variables (cheatsheets) : chaque <nom> devient un champ dans la commande ;
  * - boutons « copier » des blocs de code (la commande complétée pour les blocs à variables) ;
  * - schémas Mermaid, chargés seulement si la page en contient,
  *   aux couleurs du site et redessinés quand le thème change.
@@ -12,14 +12,16 @@ const labels = {
     done: 'copié ✓',
     aria: 'Copier le code',
     ariaVars: 'Copier la commande avec vos valeurs',
-    vars: 'Valeurs de la commande',
+    tip: 'Clique pour saisir ta valeur',
+    example: 'ex.',
   },
   en: {
     copy: 'copy',
     done: 'copied ✓',
     aria: 'Copy code',
     ariaVars: 'Copy the command with your values',
-    vars: 'Command values',
+    tip: 'Click to type your value',
+    example: 'e.g.',
   },
 };
 const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
@@ -27,42 +29,80 @@ const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
 /* ---------- Commandes avec variables ---------- */
 
 function setupVariables(): void {
-  document.querySelectorAll<HTMLElement>('.cb[data-vars]').forEach((block, blockIndex) => {
+  const blocks = document.querySelectorAll<HTMLElement>('.cb[data-vars]');
+  if (blocks.length === 0) return;
+
+  // One tooltip for the page, shown on hover and on keyboard focus.
+  const tip = document.createElement('div');
+  tip.className = 'v-tip';
+  tip.id = 'v-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.textContent = labels[lang].tip;
+  tip.hidden = true;
+  document.body.append(tip);
+
+  const showTip = (field: HTMLInputElement) => {
+    tip.textContent = `${labels[lang].tip} (${labels[lang].example} ${field.dataset.example})`;
+    tip.hidden = false;
+    const box = field.getBoundingClientRect();
+    const left = box.left + box.width / 2 - tip.offsetWidth / 2;
+    tip.style.left = `${Math.max(8, Math.min(left, innerWidth - tip.offsetWidth - 8))}px`;
+    tip.style.top = `${box.top - tip.offsetHeight - 8}px`;
+  };
+  const hideTip = () => {
+    tip.hidden = true;
+  };
+  addEventListener('scroll', hideTip, { passive: true });
+  addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hideTip();
+  });
+
+  blocks.forEach((block) => {
     const vars: { name: string; placeholder: string }[] = JSON.parse(block.dataset.vars ?? '[]');
-    const fields = document.createElement('div');
-    fields.className = 'vars';
-    fields.setAttribute('role', 'group');
-    fields.setAttribute('aria-label', labels[lang].vars);
 
-    vars.forEach((v, i) => {
-      const id = `var-${blockIndex}-${i}`;
-      const label = document.createElement('label');
-      label.className = 'vfield';
-      label.htmlFor = id;
-      label.textContent = v.name;
+    vars.forEach((v) => {
+      // Every <name> of the command becomes a field; fields of the same name stay in sync.
+      const fields = [...block.querySelectorAll<HTMLElement>(`.v[data-var="${CSS.escape(v.name)}"]`)].map((slot) => {
+        const field = document.createElement('input');
+        field.type = 'text';
+        field.className = 'v-input';
+        field.dataset.var = v.name;
+        field.dataset.example = v.placeholder;
+        field.placeholder = `<${v.name}>`;
+        if (/^\d+$/.test(v.placeholder)) field.inputMode = 'numeric';
+        field.autocomplete = 'off';
+        field.spellcheck = false;
+        field.setAttribute('aria-label', v.name);
+        field.setAttribute('aria-describedby', tip.id);
+        slot.replaceWith(field);
+        return field;
+      });
 
-      const input = document.createElement('input');
-      input.id = id;
-      input.type = /^\d+$/.test(v.placeholder) ? 'number' : 'text';
-      if (input.type === 'number') input.min = '1';
-      input.placeholder = v.placeholder;
-      input.autocomplete = 'off';
-      input.spellcheck = false;
-      label.append(input);
-      fields.append(label);
+      // Field width follows its content, in characters of the code font.
+      const resize = (field: HTMLInputElement) => {
+        field.style.width = `calc(${field.value.length || v.name.length + 2}ch + 4px)`;
+      };
 
-      // Chaque occurrence de <nom> dans la commande suit la valeur saisie.
-      const spans = block.querySelectorAll<HTMLElement>(`.v[data-var="${CSS.escape(v.name)}"]`);
-      input.addEventListener('input', () => {
-        const value = input.value.trim();
-        spans.forEach((span) => {
-          span.textContent = value || `<${v.name}>`;
-          span.classList.toggle('empty', !value);
+      fields.forEach((field) => {
+        resize(field);
+        field.addEventListener('input', () => {
+          hideTip();
+          fields.forEach((other) => {
+            if (other !== field) other.value = field.value;
+            resize(other);
+          });
         });
+        field.addEventListener('mouseenter', () => {
+          if (document.activeElement !== field) showTip(field);
+        });
+        field.addEventListener('mouseleave', hideTip);
+        field.addEventListener('focus', () => {
+          if (!field.value && field.matches(':focus-visible')) showTip(field);
+        });
+        field.addEventListener('blur', hideTip);
       });
     });
 
-    block.prepend(fields);
     block.querySelector('[data-copy]')?.setAttribute('data-copy-label', labels[lang].ariaVars);
   });
 }
@@ -84,6 +124,11 @@ function setupCopyButtons(): void {
       // Le « $ » des commandes n'est pas copié.
       const clone = code.cloneNode(true) as HTMLElement;
       clone.querySelectorAll('.prompt').forEach((el) => el.remove());
+      // Fields: their value, or <name> while empty.
+      clone.querySelectorAll<HTMLInputElement>('.v-input').forEach((el) => {
+        const field = code.querySelector<HTMLInputElement>(`.v-input[data-var="${CSS.escape(el.dataset.var ?? '')}"]`);
+        el.replaceWith(field?.value.trim() || `<${el.dataset.var}>`);
+      });
       try {
         await navigator.clipboard.writeText(clone.textContent ?? '');
       } catch {
