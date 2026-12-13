@@ -76,7 +76,8 @@ Fonts are self-hosted at build time from Fontsource (`astro.config.mjs`).
 | List row title | 18 px (articles, home feed), 15 px (cheatsheets, projects) | 500 |
 | Code blocks | 13.5 px / 1.7 | 400 |
 | Buttons, chips | 13 px mono | 500 |
-| Details lines, dates | 12–13 px mono | 400 |
+| Details lines in lists, dates in lists | 12–13 px mono | 400 |
+| Dates line of a content page | 13 px | 400 |
 
 - Sentence case everywhere; no all-caps labels.
 - Headings use `text-wrap: balance`, paragraphs and list items `text-wrap: pretty`.
@@ -146,12 +147,25 @@ Fonts are self-hosted at build time from Fontsource (`astro.config.mjs`).
   breaks, and the "·" stays with the next item when a line wraps. A risk is written in
   `.warn-text` ("Irreversible"), not framed.
 
+### Content page header
+
+Every content page (article, cheatsheet, project) opens the same way: breadcrumb, title, the
+description (cheatsheets and projects), then **one dates line** (`PageMeta.astro`) in 13 px
+`--muted`: "Published on 15 Nov 2026 · Updated on … · 4 min read". "Updated" only appears when
+the content has an update date; an article adds its tags at the end. On phones the "·" are
+hidden and the items wrap.
+
+Publication and update dates and the reading time always live in this line, never in the
+label / value rows below: the rows describe the content (what it runs on, how it was built),
+the line says when it was written. The date a cheatsheet was tested stays in "Tested on": it
+is about the commands.
+
 ### Label / value rows
 
 `.stack` inside a `<dl>`: label in `--muted` (140 px column, 96 px on phones), value on the
 right; rows separated by a top border. Used for a cheatsheet's details (Warning, Systems,
-Tested on, Published, Updated, Reading time) and a project's details (Role, Stack, Hosting).
-The "Warning" row is in `--warn`, 600.
+Tested on) and a project's details (Role, Stack, Hosting). The "Warning" row is in `--warn`,
+600.
 
 ### Code blocks
 

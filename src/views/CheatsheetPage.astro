@@ -4,6 +4,7 @@ import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import DateText from '../components/ui/DateText.astro';
 import DotItem from '../components/ui/DotItem.astro';
 import DotList from '../components/ui/DotList.astro';
+import PageMeta from '../components/ui/PageMeta.astro';
 import Pager from '../components/ui/Pager.astro';
 import TocMobile from '../components/ui/TocMobile.astro';
 import { getPath, useTranslations } from '../i18n/utils';
@@ -11,7 +12,7 @@ import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getCheatsheets, getEntryPath, getNeighbours } from '../lib/content';
-import { fill, formatList, readingTime } from '../lib/format';
+import { formatList } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'cheatsheets'>;
@@ -53,8 +54,9 @@ const systems = [
       <h1 class="title">{title}</h1>
       {command && <p class="command"><code class="code cmd">{command}</code></p>}
       <p class="body muted lead">{description}</p>
+      <PageMeta lang={lang} body={entry.body} date={date} updated={updated} />
 
-      {/* Label / value rows: warning, systems, where it was tested, dates, reading time. */}
+      {/* Label / value rows: warning, systems, where it was tested. */}
       <dl class="facts" data-pagefind-ignore>
         {
           destructive && (
@@ -110,26 +112,6 @@ const systems = [
             </div>
           )
         }
-        <div class="stack">
-          <dt>{t('cheatsheet.published')}</dt>
-          <dd>
-            <DateText date={date} lang={lang} />
-          </dd>
-        </div>
-        {
-          updated && (
-            <div class="stack">
-              <dt>{t('cheatsheet.updated')}</dt>
-              <dd>
-                <DateText date={updated} lang={lang} />
-              </dd>
-            </div>
-          )
-        }
-        <div class="stack">
-          <dt>{t('cheatsheet.readingTime')}</dt>
-          <dd>{fill(t('common.minutes'), { n: readingTime(entry.body) })}</dd>
-        </div>
       </dl>
 
       <TocMobile lang={lang} items={toc.map((h) => ({ href: `#${h.slug}`, label: h.text }))} />

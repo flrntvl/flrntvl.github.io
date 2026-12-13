@@ -1,0 +1,66 @@
+---
+/*
+ * Details line under the title of a content page (article, cheatsheet, project):
+ * "Published on …  ·  Updated on …  ·  5 min read", then any extra item passed in the slot
+ * (an article's tags). Without a date, the year is shown instead (a project page).
+ * Uses .meta from components.css: the "·" are hidden on phones, where items wrap.
+ */
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { fill, readingTime } from '../../lib/format';
+import DateText from './DateText.astro';
+
+interface Props {
+  lang: Lang;
+  /** Markdown body, for the reading time. */
+  body?: string;
+  date?: Date;
+  /** Shown when there is no date. */
+  year?: number;
+  updated?: Date;
+}
+
+const { lang, body, date, year, updated } = Astro.props;
+const t = useTranslations(lang);
+// The slot may render nothing (an article without tags): then no trailing "·" either.
+const extra = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
+---
+
+<div class="meta muted" data-pagefind-ignore>
+  {
+    date ? (
+      <span>
+        {t('common.publishedOn')} <DateText date={date} lang={lang} />
+      </span>
+    ) : (
+      year && <span>{year}</span>
+    )
+  }
+  {
+    updated && (
+      <>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>
+          {t('common.updated')} <DateText date={updated} lang={lang} />
+        </span>
+      </>
+    )
+  }
+  <span class="sep" aria-hidden="true">·</span>
+  <span>{fill(t('common.readingTime'), { n: readingTime(body) })}</span>
+  {
+    extra && (
+      <>
+        <span class="sep" aria-hidden="true">·</span>
+        <Fragment set:html={extra} />
+      </>
+    )
+  }
+</div>
+
+<style>
+  .meta {
+    margin-top: 20px;
+    font-size: 13px;
+  }
+</style>

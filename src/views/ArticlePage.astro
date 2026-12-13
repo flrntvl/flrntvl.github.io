@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import DateText from '../components/ui/DateText.astro';
+import PageMeta from '../components/ui/PageMeta.astro';
 import Pager from '../components/ui/Pager.astro';
 import TocMobile from '../components/ui/TocMobile.astro';
 import Tags from '../components/ui/Tags.astro';
@@ -11,7 +12,7 @@ import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getArticles, getEntryPath, getNeighbours } from '../lib/content';
-import { fill, formatDate, readingTime } from '../lib/format';
+import { fill, formatDate } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'articles'>;
@@ -46,31 +47,15 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
       />
       <h1 class="title">{title}</h1>
 
-      <div class="meta muted" data-pagefind-ignore>
-        <DateText date={date} lang={lang} class="code small" />
-        <span class="sep" aria-hidden="true">·</span>
-        <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
-        {
-          updated && (
-            <>
-              <span class="sep" aria-hidden="true">·</span>
-              <span>
-                {t('common.updated')} <DateText date={updated} lang={lang} />
-              </span>
-            </>
-          )
-        }
+      <PageMeta lang={lang} body={entry.body} date={date} updated={updated}>
         {
           tags.length > 0 && (
-            <>
-              <span class="sep" aria-hidden="true">·</span>
-              <span class="code small">
-                <Tags tags={tags} />
-              </span>
-            </>
+            <span class="code small">
+              <Tags tags={tags} />
+            </span>
           )
         }
-      </div>
+      </PageMeta>
 
       <div class="level-box">
         <div class="level">

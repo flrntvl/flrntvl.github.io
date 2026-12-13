@@ -5,7 +5,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import ProjectRow from '../components/content/ProjectRow.astro';
 import SpriteCover from '../components/content/SpriteCover.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
-import DateText from '../components/ui/DateText.astro';
+import PageMeta from '../components/ui/PageMeta.astro';
 import DotList from '../components/ui/DotList.astro';
 import TocMobile from '../components/ui/TocMobile.astro';
 import { getPath, useTranslations } from '../i18n/utils';
@@ -13,7 +13,6 @@ import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getProjects } from '../lib/content';
-import { fill, readingTime } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -45,29 +44,7 @@ const facts: { label: string; value?: string; items?: string[]; code?: boolean }
     <h1 class="title">{title}</h1>
     <p class="body muted lead">{description}</p>
 
-    <div class="meta muted small" data-pagefind-ignore>
-      {
-        date ? (
-          <span>
-            {t('project.publishedOn')} <DateText date={date} lang={lang} />
-          </span>
-        ) : (
-          <span>{year}</span>
-        )
-      }
-      {
-        updated && (
-          <>
-            <span class="sep" aria-hidden="true">·</span>
-            <span>
-              {t('common.updated')} <DateText date={updated} lang={lang} />
-            </span>
-          </>
-        )
-      }
-      <span class="sep" aria-hidden="true">·</span>
-      <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
-    </div>
+    <PageMeta lang={lang} body={entry.body} date={date} year={year} updated={updated} />
 
     {
       (repo || url) && (
@@ -157,14 +134,6 @@ const facts: { label: string; value?: string; items?: string[]; code?: boolean }
     max-width: 640px;
     font-size: 20px;
     line-height: 1.55;
-  }
-
-  .meta {
-    margin-top: 20px;
-  }
-
-  .small {
-    font-size: 13px;
   }
 
   .actions {
