@@ -2,25 +2,62 @@
 /*
  * 404 : servie par GitHub Pages pour toute adresse inconnue.
  * Version éditoriale sobre / version dev « bash: /page: command not found ».
+ *
+ * GitHub Pages only serves this one root 404.html, for /en/ addresses too: the page holds
+ * both languages and a small script shows the English one under /en/. Without JavaScript,
+ * the French one stays. The header, footer and search dialog stay in French.
  */
+import SearchIcon from '../components/icons/Search.astro';
+import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 import Base from '../layouts/Base.astro';
 
 const t = useTranslations('fr');
-const en = useTranslations('en');
+const versions: { lang: Lang; home: string }[] = [
+  { lang: 'fr', home: '/' },
+  { lang: 'en', home: '/en/' },
+];
 ---
 
 <Base title={t('notFound.title')} translated={false} noindex>
   <div class="container-narrow page">
     <p class="code muted code-404">404</p>
 
-    <h1 class="page-title">{t('notFound.title')}</h1>
-    <p class="body muted page-intro">{t('notFound.text')}</p>
+    {
+      versions.map(({ lang, home }) => {
+        const tl = useTranslations(lang);
+        return (
+          <div
+            data-not-found={lang}
+            data-title={`${tl('notFound.title')} — ${tl('site.name')}`}
+            lang={lang === 'fr' ? undefined : lang}
+            hidden={lang !== 'fr'}
+          >
+            <h1 class="page-title">{tl('notFound.title')}</h1>
+            <p class="body muted page-intro">{tl('notFound.text')}</p>
 
-    <div class="links">
-      <a href="/" class="link-underline">{t('notFound.back')}</a>
-      <a href="/en/" lang="en" hreflang="en" class="muted link-underline">{en('notFound.title')} · {en('notFound.back')}</a>
-    </div>
+            {/* The search button opens the same dialog as the header one (src/scripts/search.ts). */}
+            <div class="actions">
+              <a href={home} class="btn btn-primary">{tl('notFound.back')}</a>
+              <button type="button" class="btn" data-search-open>
+                <SearchIcon />
+                {tl('search.open')}
+              </button>
+            </div>
+          </div>
+        );
+      })
+    }
+
+    <!-- Right after the text, so the English version shows before the first paint. -->
+    <script is:inline>
+      if (/^\/en(\/|$)/.test(location.pathname)) {
+        const en = document.querySelector('[data-not-found="en"]');
+        document.querySelector('[data-not-found="fr"]').hidden = true;
+        en.hidden = false;
+        document.title = en.dataset.title;
+      }
+    </script>
   </div>
 </Base>
 
@@ -30,19 +67,10 @@ const en = useTranslations('en');
     font-size: 14px;
   }
 
-  .links {
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 32px;
+    gap: 12px;
     margin-top: 40px;
-    font-size: 15px;
-    font-weight: 500;
-  }
-
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 </style>
-
