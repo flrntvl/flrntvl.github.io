@@ -10,6 +10,7 @@ os:
   windows: true
 testedOn: ['Ubuntu 26.04 (WSL)', 'macOS 27']
 verifiedAt: 2026-11-15
+date: 2026-11-15
 destructive: true
 tags: ['bash', 'zsh', 'powershell', 'wsl', 'history']
 ---

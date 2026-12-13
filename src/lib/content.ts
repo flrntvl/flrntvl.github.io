@@ -67,8 +67,7 @@ export async function getRecent(lang: Lang, limit: number): Promise<RecentEntry[
     [
       ...articles.map((entry) => ({ kind: 'article' as const, entry, dates: entry.data })),
       ...projects.map((entry) => ({ kind: 'project' as const, entry, dates: entry.data })),
-      // A cheatsheet has no publication date: the last check of its commands is its last change.
-      ...cheatsheets.map((entry) => ({ kind: 'cheatsheet' as const, entry, dates: { updated: entry.data.verifiedAt } })),
+      ...cheatsheets.map((entry) => ({ kind: 'cheatsheet' as const, entry, dates: entry.data })),
     ],
     limit,
   ) as RecentEntry[];

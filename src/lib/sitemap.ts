@@ -23,11 +23,10 @@ const escapeXml = (text: string) =>
 
 /** Date de dernière modification d'une entrée, si le contenu en fournit une. */
 function lastmodOf(collection: Collection, entry: CollectionEntry<Collection>): Date | undefined {
-  if (collection === 'articles') {
-    const { date, updated } = (entry as CollectionEntry<'articles'>).data;
+  if (collection === 'articles' || collection === 'cheatsheets') {
+    const { date, updated } = (entry as CollectionEntry<'articles' | 'cheatsheets'>).data;
     return updated ?? date;
   }
-  if (collection === 'cheatsheets') return (entry as CollectionEntry<'cheatsheets'>).data.verifiedAt;
   return undefined;
 }
 

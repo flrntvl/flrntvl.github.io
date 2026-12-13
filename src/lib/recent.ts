@@ -7,7 +7,7 @@ export type Kind = 'article' | 'project' | 'cheatsheet';
 export interface Dated {
   /** First publication. */
   date?: Date;
-  /** Last change (articles, projects) or last check of the commands (cheatsheets). */
+  /** Last change. */
   updated?: Date;
 }
 

@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { lang, title, command, description, category, os, testedOn, verifiedAt, destructive, seeAlso } = entry.data;
+const { lang, title, command, description, category, os, date, updated, testedOn, verifiedAt, destructive, seeAlso } = entry.data;
 const t = useTranslations(lang);
 
 const { Content, headings } = await render(entry);
@@ -54,7 +54,7 @@ const systems = [
       {command && <p class="command"><code class="code cmd">{command}</code></p>}
       <p class="body muted lead">{description}</p>
 
-      {/* Label / value rows, like the project page: warning, systems, where it was tested, reading time. */}
+      {/* Label / value rows: warning, systems, where it was tested, dates, reading time. */}
       <dl class="facts" data-pagefind-ignore>
         {
           destructive && (
@@ -100,12 +100,28 @@ const systems = [
           )
         }
         {
-          /* Sans « Testé sur », la date de vérification a sa propre ligne. */
+          /* Without "Tested on", the date of the check gets its own row. */
           verifiedAt && testedOn.length === 0 && (
+            <div class="stack">
+              <dt>{t('cheatsheet.verified')}</dt>
+              <dd>
+                <DateText date={verifiedAt} lang={lang} />
+              </dd>
+            </div>
+          )
+        }
+        <div class="stack">
+          <dt>{t('cheatsheet.published')}</dt>
+          <dd>
+            <DateText date={date} lang={lang} />
+          </dd>
+        </div>
+        {
+          updated && (
             <div class="stack">
               <dt>{t('cheatsheet.updated')}</dt>
               <dd>
-                <DateText date={verifiedAt} lang={lang} />
+                <DateText date={updated} lang={lang} />
               </dd>
             </div>
           )
