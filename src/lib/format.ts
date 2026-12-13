@@ -17,9 +17,9 @@ export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** Morceaux d'une liste (éléments et séparateurs), pour mettre les éléments en forme. */
-export function listParts(items: string[], lang: Lang) {
-  return new Intl.ListFormat(locales[lang], { style: 'long', type: 'conjunction' }).formatToParts(items);
+/** "Ubuntu 26.04 et macOS 27" / "Ubuntu 26.04 and macOS 27". */
+export function formatList(items: string[], lang: Lang): string {
+  return new Intl.ListFormat(locales[lang], { style: 'long', type: 'conjunction' }).format(items);
 }
 
 /** Temps de lecture en minutes (≈ 220 mots par minute, blocs de code comptés à part). */

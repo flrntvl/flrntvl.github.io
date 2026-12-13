@@ -1,10 +1,11 @@
 ---
 /*
  * Short inline list separated by "·" (a project's stack, a cheatsheet's systems).
- * An item never breaks inside ("Web Components", "4 min de lecture"), and each "·" is glued
- * to the item after it: when the list wraps, the next line starts with "· item" instead of
- * a line ending on a lone "·". Screen readers hear a comma instead of the dot.
+ * Each item is a DotItem: it never breaks inside ("Web Components", "4 min de lecture"),
+ * and its "·" is glued to it.
  */
+import DotItem from './DotItem.astro';
+
 interface Props {
   items: string[];
   /** The list carries on from text just before it: the first item gets a "·" too. */
@@ -14,25 +15,4 @@ interface Props {
 const { items, continues = false } = Astro.props;
 ---
 
-{
-  items.map((item, i) => (
-    <>
-      {(i > 0 || continues) && ' '}
-      <span class="dot-item">
-        {(i > 0 || continues) && (
-          <>
-            <span class="sr-only">, </span>
-            <span aria-hidden="true">{'· '}</span>
-          </>
-        )}
-        {item}
-      </span>
-    </>
-  ))
-}
-
-<style>
-  .dot-item {
-    white-space: nowrap;
-  }
-</style>
+{items.map((item, i) => <DotItem first={i === 0 && !continues}>{item}</DotItem>)}

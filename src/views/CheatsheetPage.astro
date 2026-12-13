@@ -1,9 +1,9 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
-import CheckIcon from '../components/icons/Check.astro';
-import WarnIcon from '../components/icons/Warn.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
 import DateText from '../components/ui/DateText.astro';
+import DotItem from '../components/ui/DotItem.astro';
+import DotList from '../components/ui/DotList.astro';
 import Pager from '../components/ui/Pager.astro';
 import TocMobile from '../components/ui/TocMobile.astro';
 import { getPath, useTranslations } from '../i18n/utils';
@@ -11,7 +11,7 @@ import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getCheatsheets, getEntryPath, getNeighbours } from '../lib/content';
-import { fill, listParts, readingTime } from '../lib/format';
+import { fill, formatList, readingTime } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'cheatsheets'>;
@@ -24,6 +24,8 @@ const t = useTranslations(lang);
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const windowsHeading = toc.find((h) => /windows/i.test(h.text));
+// Not marked for Windows but has a Windows section: link to it from the systems line.
+const windowsLink = !os.windows && windowsHeading ? windowsHeading.slug : undefined;
 
 const { path: alternatePath, translated } = await getAlternate('cheatsheets', entry);
 
@@ -52,65 +54,67 @@ const systems = [
       {command && <p class="command"><code class="code cmd">{command}</code></p>}
       <p class="body muted lead">{description}</p>
 
-      <div class="meta muted small" data-pagefind-ignore>
-        <span class="badges">
-          {
-            systems.map((s) => (
-              <span class="os" title={fill(t('cheatsheet.worksOn'), { os: s.label })}>
-                {s.label}
-              </span>
-            ))
-          }
-          {
-            !os.windows && windowsHeading && (
-              <a href={`#${windowsHeading.slug}`} class="os no" title={t('cheatsheet.windowsDiffers')}>
-                {t('cheatsheet.windowsBelow')}
-              </a>
-            )
-          }
-          {
-            destructive && (
-              <span class="warn" title={t('cheatsheet.destructiveTitle')}>
-                <WarnIcon />
-                {t('cheatsheet.destructive')}
-              </span>
-            )
-          }
-        </span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
+      {/* Label / value rows, like the project page: warning, systems, where it was tested, reading time. */}
+      <dl class="facts" data-pagefind-ignore>
         {
-          /* La date de vérification est déjà dans l'encadré « Testé sur » quand il existe. */
-          verifiedAt && testedOn.length === 0 && (
-            <>
-              <span class="sep" aria-hidden="true">·</span>
-              <span>
-                {t('common.updated')} <DateText date={verifiedAt} lang={lang} />
-              </span>
-            </>
+          destructive && (
+            <div class="stack warn-row">
+              <dt>{t('cheatsheet.warning')}</dt>
+              <dd>{t('cheatsheet.destructiveText')}</dd>
+            </div>
           )
         }
-      </div>
-
-      {
-        testedOn.length > 0 && (
-          <p class="tested muted small" data-pagefind-ignore>
-            <CheckIcon />
-            <span>
-              {t('cheatsheet.testedOn')}{' '}
-              {listParts(testedOn, lang).map((part) =>
-                part.type === 'element' ? <strong>{part.value}</strong> : part.value,
-              )}
-              {verifiedAt && (
-                <>
-                  {' · '}
-                  {t('cheatsheet.verifiedAt')} <DateText date={verifiedAt} lang={lang} />
-                </>
-              )}
-            </span>
-          </p>
-        )
-      }
+        {
+          (systems.length > 0 || windowsLink) && (
+            <div class="stack">
+              <dt>{t('cheatsheet.systems')}</dt>
+              <dd>
+                <DotList items={systems.map((s) => s.label)} />
+                {windowsLink && (
+                  <DotItem first={systems.length === 0}>
+                    <a href={`#${windowsLink}`} class="link-underline" title={t('cheatsheet.windowsDiffers')}>
+                      {t('cheatsheet.windowsBelow')}
+                    </a>
+                  </DotItem>
+                )}
+              </dd>
+            </div>
+          )
+        }
+        {
+          testedOn.length > 0 && (
+            <div class="stack">
+              <dt>{t('cheatsheet.testedOn')}</dt>
+              <dd>
+                {formatList(testedOn, lang)}
+                {verifiedAt && (
+                  <>
+                    {', '}
+                    <span class="nowrap">
+                      {t('cheatsheet.verifiedAt')}{' '}<DateText date={verifiedAt} lang={lang} />
+                    </span>
+                  </>
+                )}
+              </dd>
+            </div>
+          )
+        }
+        {
+          /* Sans « Testé sur », la date de vérification a sa propre ligne. */
+          verifiedAt && testedOn.length === 0 && (
+            <div class="stack">
+              <dt>{t('cheatsheet.updated')}</dt>
+              <dd>
+                <DateText date={verifiedAt} lang={lang} />
+              </dd>
+            </div>
+          )
+        }
+        <div class="stack">
+          <dt>{t('cheatsheet.readingTime')}</dt>
+          <dd>{fill(t('common.minutes'), { n: readingTime(entry.body) })}</dd>
+        </div>
+      </dl>
 
       <TocMobile lang={lang} items={toc.map((h) => ({ href: `#${h.slug}`, label: h.text }))} />
 
@@ -203,33 +207,31 @@ const systems = [
     line-height: 1.55;
   }
 
-  .small {
-    font-size: 13px;
+  /* Rows from .stack (components.css); text values in the body font, like the project page. */
+  .facts {
+    margin: 28px 0 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+  .facts dd {
+    font-family: var(--body);
   }
 
-  .tested {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 24px 0 0;
-    padding: 12px 16px;
-    border: 1px solid var(--line);
+  /* The red label says it: no icon, which would push the text off the values' edge. */
+  .warn-row dt,
+  .warn-row dd {
+    color: var(--warn);
+    font-weight: 600;
   }
 
-  .tested :global(svg) {
-    flex: none;
+  .nowrap {
+    white-space: nowrap;
   }
 
   .tested strong {
     color: var(--fg);
     font-weight: 500;
+    white-space: nowrap;
   }
 
   .sheet-body {

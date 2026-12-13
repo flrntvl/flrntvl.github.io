@@ -1,0 +1,29 @@
+---
+/*
+ * One item of a "·" list (see DotList): never breaks inside, and its "·" is glued to it, so
+ * when the list wraps the next line starts with "· item" instead of a line ending on a
+ * lone "·". Screen readers hear a comma instead of the dot. Use it directly when an item is
+ * not plain text (a link, a date).
+ */
+interface Props {
+  /** First item of the list: no "·" before it. */
+  first?: boolean;
+}
+
+const { first = false } = Astro.props;
+---
+
+{!first && ' '}<span class="dot-item">{
+  !first && (
+    <>
+      <span class="sr-only">, </span>
+      <span aria-hidden="true">{'· '}</span>
+    </>
+  )
+}<slot /></span>
+
+<style>
+  .dot-item {
+    white-space: nowrap;
+  }
+</style>
