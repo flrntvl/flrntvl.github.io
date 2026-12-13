@@ -39,6 +39,9 @@ const projects = defineCollection({
       stack: z.array(z.string()),
       status: z.string(),
       year: z.number().int(),
+      // Dates of the page itself (written, last updated), not of the project: `year` says when it was built.
+      date: z.coerce.date().optional(),
+      updated: z.coerce.date().optional(),
       role: z.string().optional(),
       hosting: z.string().optional(),
       repo: z.url().optional(),

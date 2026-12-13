@@ -50,7 +50,7 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
       <div class="meta muted" data-pagefind-ignore>
         <DateText date={date} lang={lang} class="code small" />
         <span class="sep" aria-hidden="true">·</span>
-        <span>{fill(t('article.readingTime'), { n: readingTime(entry.body) })}</span>
+        <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
         {
           updated && (
             <>

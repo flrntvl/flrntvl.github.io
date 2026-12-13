@@ -3,22 +3,39 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import ProjectCard from '../components/content/ProjectCard.astro';
 import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import DateText from '../components/ui/DateText.astro';
 import { languages } from '../i18n/ui';
 import { getPath, useTranslations } from '../i18n/utils';
 import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getAvailableLangs, getEntryPath, getProjects } from '../lib/content';
-import { formatList } from '../lib/format';
+import { fill, formatList, readingTime } from '../lib/format';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
 }
 
 const { entry } = Astro.props;
-const { lang, title, description, stack, status, year, role, hosting, repo, url, cover, coverAlt, translationKey } =
-  entry.data;
+const {
+  lang,
+  title,
+  description,
+  stack,
+  status,
+  year,
+  date,
+  updated,
+  role,
+  hosting,
+  repo,
+  url,
+  cover,
+  coverAlt,
+  translationKey,
+} = entry.data;
 const t = useTranslations(lang);
+const otherLang = lang === 'fr' ? 'en' : 'fr';
 
 const { Content } = await render(entry);
 
@@ -32,13 +49,16 @@ const langNames = availableLangs.map((l) =>
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase(lang) + text.slice(1);
 const others =(await getProjects(lang)).filter((p) => p.id !== entry.id).slice(0, 2);
 
-const facts = [
+const facts: { label: string; value?: string; date?: Date; code?: boolean }[] = [
   { label: t('project.role'), value: role },
   { label: t('project.stack'), value: stack.join(' · '), code: true },
   { label: t('project.hosting'), value: hosting },
   { label: t('project.languages'), value: capitalize(formatList(langNames, lang)) },
   { label: t('project.year'), value: String(year), code: true },
-].filter((fact) => fact.value);
+  { label: t('project.published'), date, code: true },
+  { label: t('project.updated'), date: updated, code: true },
+  { label: t('project.readingTime'), value: fill(t('project.minutes'), { n: readingTime(entry.body) }), code: true },
+].filter((fact) => fact.value || fact.date);
 ---
 
 <Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
@@ -52,6 +72,13 @@ const facts = [
       {repo && <a href={repo} class="btn btn-primary">{t('project.source')}</a>}
       {url && <a href={url} class="btn">{t('project.site')}</a>}
       <span class="status code"><span class="dot" aria-hidden="true"></span>{status}</span>
+      {
+        translated && (
+          <a href={alternatePath} hreflang={otherLang} lang={otherLang} class="read-other muted link-underline">
+            {t('common.readOther')}
+          </a>
+        )
+      }
     </div>
 
     <figure class="cover">
@@ -73,7 +100,7 @@ const facts = [
           facts.map((fact) => (
             <div class="fact">
               <dt>{fact.label}</dt>
-              <dd class:list={{ code: fact.code }}>{fact.value}</dd>
+              <dd class:list={{ code: fact.code }}>{fact.date ? <DateText date={fact.date} lang={lang} /> : fact.value}</dd>
             </div>
           ))
         }
@@ -130,6 +157,11 @@ const facts = [
     gap: 8px;
     margin-left: 8px;
     font-size: 13px;
+  }
+
+  .read-other {
+    margin-left: auto;
+    font-size: 14px;
   }
 
   .dot {

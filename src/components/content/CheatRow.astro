@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations } from '../../i18n/utils';
 import { getEntryPath } from '../../lib/content';
-import { fill } from '../../lib/format';
+import { fill, readingTime } from '../../lib/format';
 import WarnIcon from '../icons/Warn.astro';
 
 interface Props {
@@ -43,10 +43,18 @@ const systems = [
       )
     }
     {
-      stacked && systems.length > 0 && (
-        <span class="systems muted" title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
-          <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>
-          {systems.join(' · ')}
+      stacked && (
+        <span class="systems muted">
+          {
+            systems.length > 0 && (
+              <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
+                <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>
+                {systems.join(' · ')}
+              </span>
+            )
+          }
+          {systems.length > 0 && <span aria-hidden="true"> · </span>}
+          <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
         </span>
       )
     }

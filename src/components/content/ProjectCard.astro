@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { useTranslations } from '../../i18n/utils';
 import { getEntryPath } from '../../lib/content';
+import { fill, readingTime } from '../../lib/format';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
@@ -19,7 +20,7 @@ const t = useTranslations(lang);
     <span class="body muted row-sub">{description}</span>
     <span class="card-foot code muted">
       <span>{stack.join(' · ')}</span>
-      {showStatus && <span>{status}</span>}
+      {showStatus && <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })} · {status}</span>}
     </span>
   </span>
 </a>
