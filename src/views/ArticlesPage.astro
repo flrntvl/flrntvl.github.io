@@ -25,7 +25,7 @@ const topics = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCo
 const years = [...new Set(articles.map((a) => a.data.date.getUTCFullYear()))];
 ---
 
-<Base title={t('articles.title')}>
+<Base title={t('articles.title')} description={t('articles.intro')}>
   <div class="container-narrow page">
     <ListHeader title={t('articles.title')} intro={t('articles.intro')}>
       <a slot="aside" href={rssPath[lang]} class="muted code rss link-underline">{t('common.rss')}</a>

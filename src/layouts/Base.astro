@@ -9,7 +9,9 @@ import ShortcutsDialog from '../components/ShortcutsDialog.astro';
 import { fullName, rssPath, social } from '../config';
 import { defaultLang } from '../i18n/ui';
 import { getAlternatePath, getLangFromUrl, getPath, useTranslations } from '../i18n/utils';
+import { OG_HEIGHT, OG_WIDTH } from '../lib/og-image';
 import { socialMeta } from '../lib/social-meta';
+import { serializeJsonLd, website, type JsonLd } from '../lib/structured-data';
 import '../styles/global.css';
 
 interface Props {
@@ -21,9 +23,12 @@ interface Props {
   translated?: boolean;
   /** Page à ne pas indexer (404, « non traduit »). */
   noindex?: boolean;
-  /** Image shown when a link to the page is shared; the site's default image otherwise. */
-  image?: { src: ImageMetadata; alt: string };
-  /** Dates of an article: shared as an article (og:type, article:published_time…). */
+  /**
+   * Image shown when a link to the page is shared; the site's default image otherwise.
+   * A string is the path of an image drawn at the right size (src/lib/og-image.ts).
+   */
+  image?: { src: ImageMetadata | string; alt: string };
+  /** Dates of a dated page (article, cheatsheet, project): shared as an article (og:type, article:published_time…). */
   article?: { published: Date; modified?: Date };
   /**
    * false: the page has no address of its own (404, served by GitHub Pages at any unknown
@@ -31,6 +36,8 @@ interface Props {
    * language switchers point to the home pages.
    */
   hasOwnPath?: boolean;
+  /** Structured data of the page (src/lib/structured-data.ts); left out of non-indexed pages. */
+  structuredData?: JsonLd[];
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -45,9 +52,12 @@ const {
   image = { src: defaultImage, alt: t('site.imageAlt') },
   article,
   hasOwnPath = true,
+  structuredData = [],
 } = Astro.props;
 // Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Software engineer ».
-const pageTitle = title ? `${title} — ${t('site.name')}` : `${fullName} — ${t('site.role')}`;
+// The full name ends every other title too, for searches on it (site.name, the first name
+// alone, is only the header logo).
+const pageTitle = title ? `${title} — ${fullName}` : `${fullName} — ${t('site.role')}`;
 const currentPath = hasOwnPath ? Astro.url.pathname : null;
 const otherPath =
   alternatePath ?? (currentPath ? getAlternatePath(currentPath, otherLang) : getPath('home', otherLang));
@@ -55,16 +65,9 @@ const isHome = ['/', '/en/'].includes(Astro.url.pathname);
 
 // Nom du site affiché par Google au-dessus du lien. Google ne le lit que sur la page
 // d'accueil du domaine, d'où sa seule présence sur « / ».
-const websiteJsonLd =
-  Astro.url.pathname === '/'
-    ? JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: fullName,
-        alternateName: new URL(Astro.site!).hostname,
-        url: new URL('/', Astro.site).href,
-      })
-    : undefined;
+const jsonLd = noindex
+  ? []
+  : [...(Astro.url.pathname === '/' ? [website(Astro.site!, lang)] : []), ...structuredData];
 
 // URL absolues pour canonical / hreflang (site défini dans astro.config.mjs).
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -73,16 +76,20 @@ const alternates = translated
   : undefined;
 
 // Link previews (Slack, LinkedIn, X…): the image is cropped to 1200 × 630, the size every
-// network shows in full, and kept in PNG or JPEG, which they all read.
-const previewImage = noindex
-  ? undefined
-  : await getImage({
-      src: image.src,
-      width: 1200,
-      height: 630,
-      fit: 'cover',
-      format: image.src.format === 'png' ? 'png' : 'jpg',
-    });
+// network shows in full, and kept in PNG or JPEG, which they all read. A drawn image
+// already is.
+async function preview(src: ImageMetadata | string) {
+  if (typeof src === 'string') return { src, width: OG_WIDTH, height: OG_HEIGHT };
+  const { src: url, attributes } = await getImage({
+    src,
+    width: OG_WIDTH,
+    height: OG_HEIGHT,
+    fit: 'cover',
+    format: src.format === 'png' ? 'png' : 'jpg',
+  });
+  return { src: url, width: Number(attributes.width), height: Number(attributes.height) };
+}
+const previewImage = noindex ? undefined : await preview(image.src);
 const previewTags = previewImage
   ? socialMeta({
       title: title ?? pageTitle,
@@ -93,8 +100,8 @@ const previewTags = previewImage
       translated,
       image: {
         url: new URL(previewImage.src, Astro.site).href,
-        width: Number(previewImage.attributes.width),
-        height: Number(previewImage.attributes.height),
+        width: previewImage.width,
+        height: previewImage.height,
         alt: image.alt,
       },
       twitterSite: social.x.handle,
@@ -122,7 +129,7 @@ const previewTags = previewImage
       )
     }
     {previewTags.map((tag) => <meta {...tag} />)}
-    {websiteJsonLd && <script type="application/ld+json" set:html={websiteJsonLd} />}
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={serializeJsonLd(data)} />)}
     <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={rssPath[lang]} />
     <!-- Browsers keep favicons in their own long-lived cache: bump ?v= whenever the icon
          changes, so returning visitors get the new one (DESIGN.md, Favicon). -->

@@ -11,6 +11,8 @@ import { getPath, useTranslations } from '../i18n/utils';
 import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
+import { ogImageOf } from '../lib/og-content';
+import { breadcrumbList } from '../lib/structured-data';
 import { getAlternate, getCheatsheets, getEntryPath, getNeighbours } from '../lib/content';
 import { formatList } from '../lib/format';
 
@@ -41,9 +43,24 @@ const systems = [
   { on: os.macos, label: 'macOS' },
   { on: os.windows, label: 'Windows' },
 ].filter((s) => s.on);
+
+// Where the page sits, for search engines: section, then the page (the visible trail
+// ends with the category instead, which has no page of its own).
+const breadcrumb = breadcrumbList([
+  { name: t('cheatsheets.title'), url: new URL(getPath('cheatsheets', lang), Astro.site).href },
+  { name: title },
+]);
 ---
 
-<Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
+<Base
+  title={title}
+  description={description}
+  alternatePath={alternatePath}
+  translated={translated}
+  image={ogImageOf('cheatsheets', entry)}
+  article={{ published: date, modified: updated }}
+  structuredData={[breadcrumb]}
+>
   <div class="reading layout">
     <article class="sheet" data-pagefind-body>
       <SearchMeta type="cheatsheet" title={title} sub={command ?? description} meta={category} />

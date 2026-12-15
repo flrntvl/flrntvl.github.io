@@ -20,7 +20,7 @@ const groups = cheatsheetCategories
   .filter((group) => group.items.length > 0);
 ---
 
-<Base title={t('cheatsheets.title')}>
+<Base title={t('cheatsheets.title')} description={t('cheatsheets.intro')}>
   <div class="container-narrow page">
     <ListHeader title={t('cheatsheets.title')} intro={t('cheatsheets.intro')} />
 

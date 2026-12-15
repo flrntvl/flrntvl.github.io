@@ -15,7 +15,7 @@ const t = useTranslations(lang);
 const projects = await getProjects(lang);
 ---
 
-<Base title={t('projects.title')}>
+<Base title={t('projects.title')} description={t('projects.intro')}>
   <div class="container-narrow page">
     <ListHeader title={t('projects.title')} intro={t('projects.intro')} />
 

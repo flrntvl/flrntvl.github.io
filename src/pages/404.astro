@@ -8,6 +8,7 @@
  * the French one stays. The header, footer and search dialog stay in French.
  */
 import SearchIcon from '../components/icons/Search.astro';
+import { fullName } from '../config';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 import Base from '../layouts/Base.astro';
@@ -29,7 +30,7 @@ const versions: { lang: Lang; home: string }[] = [
         return (
           <div
             data-not-found={lang}
-            data-title={`${tl('notFound.title')} — ${tl('site.name')}`}
+            data-title={`${tl('notFound.title')} — ${fullName}`}
             lang={lang === 'fr' ? undefined : lang}
             hidden={lang !== 'fr'}
           >

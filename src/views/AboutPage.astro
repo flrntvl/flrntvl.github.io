@@ -1,9 +1,10 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { avatarUrl, rssPath, social } from '../config';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 import Base from '../layouts/Base.astro';
+import { profilePage } from '../lib/structured-data';
 
 interface Props {
   lang: Lang;
@@ -27,9 +28,19 @@ const contacts = [
   { label: social.x.label, value: social.x.handle, href: social.x.href },
   { label: t('about.rss'), value: rssPath[lang], href: rssPath[lang] },
 ];
+
+// The photo shown on the page (same size, same optimized file), for search engines.
+const photo = await getImage({ src: avatarUrl, width: 224, height: 224 });
+const profile = profilePage(Astro.site!, {
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  lang,
+  jobTitle: t('site.role'),
+  description: t('about.description'),
+  image: new URL(photo.src, Astro.site).href,
+});
 ---
 
-<Base title={t('about.title')}>
+<Base title={t('about.title')} description={t('about.description')} structuredData={[profile]}>
   <div class="container-narrow page">
     <div class="intro">
       <Image

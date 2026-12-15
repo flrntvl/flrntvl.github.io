@@ -2,6 +2,7 @@
  * Every published page (read from the sitemap) loads without errors and in the right language,
  * and the 404 page is served for an unknown address.
  */
+import { fullName } from '../../src/config';
 import { expect, sitemap, test, ui } from './helpers';
 
 test.describe('published pages', () => {
@@ -13,7 +14,8 @@ test.describe('published pages', () => {
 
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('h1').first()).toBeVisible();
-      await expect(page).toHaveTitle(new RegExp(ui[lang]['site.name']));
+      // The full name in every title, for searches on it
+      await expect(page).toHaveTitle(new RegExp(fullName));
       // Interface in the page's language
       await expect(page.locator('header nav').first()).toHaveAttribute('aria-label', ui[lang]['nav.label']);
     });
@@ -65,6 +67,20 @@ test.describe('404 page', () => {
     await page.getByRole('link', { name: ui.en['notFound.back'] }).click();
     await expect(page).toHaveURL('/en/');
   });
+});
+
+// Search engines show the description under the link: a description shared by several pages
+// makes them look alike and is often replaced by a random excerpt of the page.
+test('every published page has a description of its own', async ({ request }) => {
+  const pagesByDescription = new Map<string, string[]>();
+  for (const { path } of sitemap()) {
+    const html = await (await request.get(path)).text();
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    expect(description, path).toBeTruthy();
+    pagesByDescription.set(description!, [...(pagesByDescription.get(description!) ?? []), path]);
+  }
+  const shared = [...pagesByDescription.values()].filter((paths) => paths.length > 1);
+  expect(shared, 'pages sharing the same description').toEqual([]);
 });
 
 test('RSS feeds, sitemap and robots.txt are served', async ({ request }) => {
