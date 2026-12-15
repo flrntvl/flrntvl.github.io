@@ -220,6 +220,19 @@ you". Drawn on a 16-unit grid with straight edges on whole or half units, so it 
 Browsers cache favicons for a long time, apart from the page: when the icon changes, bump the
 `?v=` of the three links in `src/layouts/Base.astro`.
 
+### Link preview image
+
+The image shown when a link is shared (Slack, LinkedIn, X…): 1200 × 630, the size every
+network shows without cropping. The default one, `src/assets/og/default.png`, is the home
+title on the light theme: the favicon and `flrntvl.dev` in mono `--muted` above a 1 px
+`--line`, then "Florent Val" (Inter 500) and "Software engineer" (Newsreader italic), 104 px.
+No accent. It has no text in a given language, so it serves both. A project uses its `cover`
+instead when it has one, cropped to 1200 × 630.
+
+The PNG is committed. It is drawn by `scripts/og-image.mjs` from `tokens.css` and the site's
+fonts: after a change to either, run `npm run build`, then `node scripts/og-image.mjs`. Its
+URL is hashed at build time, so networks fetch the new image instead of a cached one.
+
 ## Motion
 
 - Short transitions only (0.15 s): underline color, arrow nudge.

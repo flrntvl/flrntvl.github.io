@@ -1,13 +1,15 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import defaultImage from '../assets/og/default.png';
 import AppearanceScript from '../components/AppearanceScript.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import ShortcutsDialog from '../components/ShortcutsDialog.astro';
-import { fullName, rssPath } from '../config';
+import { fullName, rssPath, social } from '../config';
 import { defaultLang } from '../i18n/ui';
 import { getAlternatePath, getLangFromUrl, useTranslations } from '../i18n/utils';
+import { socialMeta } from '../lib/social-meta';
 import '../styles/global.css';
 
 interface Props {
@@ -19,12 +21,24 @@ interface Props {
   translated?: boolean;
   /** Page à ne pas indexer (404, « non traduit »). */
   noindex?: boolean;
+  /** Image shown when a link to the page is shared; the site's default image otherwise. */
+  image?: { src: ImageMetadata; alt: string };
+  /** Dates of an article: shared as an article (og:type, article:published_time…). */
+  article?: { published: Date; modified?: Date };
 }
 
 const lang = getLangFromUrl(Astro.url);
 const otherLang = lang === 'fr' ? 'en' : 'fr';
 const t = useTranslations(lang);
-const { title, description = t('site.description'), alternatePath, translated = true, noindex = false } = Astro.props;
+const {
+  title,
+  description = t('site.description'),
+  alternatePath,
+  translated = true,
+  noindex = false,
+  image = { src: defaultImage, alt: t('site.imageAlt') },
+  article,
+} = Astro.props;
 // Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Software engineer ».
 const pageTitle = title ? `${title} — ${t('site.name')}` : `${fullName} — ${t('site.role')}`;
 const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLang);
@@ -48,6 +62,36 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const alternates = translated
   ? { [lang]: canonical, [otherLang]: new URL(otherPath, Astro.site).href }
   : undefined;
+
+// Link previews (Slack, LinkedIn, X…): the image is cropped to 1200 × 630, the size every
+// network shows in full, and kept in PNG or JPEG, which they all read.
+const previewImage = noindex
+  ? undefined
+  : await getImage({
+      src: image.src,
+      width: 1200,
+      height: 630,
+      fit: 'cover',
+      format: image.src.format === 'png' ? 'png' : 'jpg',
+    });
+const previewTags = previewImage
+  ? socialMeta({
+      title: title ?? pageTitle,
+      description,
+      url: canonical,
+      siteName: fullName,
+      lang,
+      translated,
+      image: {
+        url: new URL(previewImage.src, Astro.site).href,
+        width: Number(previewImage.attributes.width),
+        height: Number(previewImage.attributes.height),
+        alt: image.alt,
+      },
+      twitterSite: social.x.handle,
+      article,
+    })
+  : [];
 ---
 
 <!doctype html>
@@ -68,6 +112,7 @@ const alternates = translated
         </>
       )
     }
+    {previewTags.map((tag) => <meta {...tag} />)}
     {websiteJsonLd && <script type="application/ld+json" set:html={websiteJsonLd} />}
     <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={rssPath[lang]} />
     <!-- Browsers keep favicons in their own long-lived cache: bump ?v= whenever the icon
