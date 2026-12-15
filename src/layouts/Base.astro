@@ -8,7 +8,7 @@ import SearchDialog from '../components/SearchDialog.astro';
 import ShortcutsDialog from '../components/ShortcutsDialog.astro';
 import { fullName, rssPath, social } from '../config';
 import { defaultLang } from '../i18n/ui';
-import { getAlternatePath, getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getAlternatePath, getLangFromUrl, getPath, useTranslations } from '../i18n/utils';
 import { socialMeta } from '../lib/social-meta';
 import '../styles/global.css';
 
@@ -25,6 +25,12 @@ interface Props {
   image?: { src: ImageMetadata; alt: string };
   /** Dates of an article: shared as an article (og:type, article:published_time…). */
   article?: { published: Date; modified?: Date };
+  /**
+   * false: the page has no address of its own (404, served by GitHub Pages at any unknown
+   * address, while Astro builds it at /404/). Nothing then links to "this page": the
+   * language switchers point to the home pages.
+   */
+  hasOwnPath?: boolean;
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -38,10 +44,13 @@ const {
   noindex = false,
   image = { src: defaultImage, alt: t('site.imageAlt') },
   article,
+  hasOwnPath = true,
 } = Astro.props;
 // Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Software engineer ».
 const pageTitle = title ? `${title} — ${t('site.name')}` : `${fullName} — ${t('site.role')}`;
-const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLang);
+const currentPath = hasOwnPath ? Astro.url.pathname : null;
+const otherPath =
+  alternatePath ?? (currentPath ? getAlternatePath(currentPath, otherLang) : getPath('home', otherLang));
 const isHome = ['/', '/en/'].includes(Astro.url.pathname);
 
 // Nom du site affiché par Google au-dessus du lien. Google ne le lit que sur la page
@@ -129,12 +138,12 @@ const previewTags = previewImage
   </head>
   <body>
     <a class="skip-link" href="#contenu">{t('a11y.skip')}</a>
-    <Header lang={lang} alternatePath={alternatePath} />
+    <Header lang={lang} currentPath={currentPath} alternatePath={otherPath} />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
-    <SearchDialog lang={lang} alternatePath={otherPath} />
+    <SearchDialog lang={lang} currentPath={currentPath} alternatePath={otherPath} />
     <ShortcutsDialog lang={lang} />
   </body>
 </html>

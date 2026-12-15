@@ -100,13 +100,8 @@ function toInternal(url, fromFile) {
   return { pathname: parsed.pathname, hash: decodeURIComponent(parsed.hash.slice(1)) };
 }
 
-/*
- * Known exceptions, to be kept short and justified: "source page → link".
- * - The 404 page is served by GitHub Pages for any unknown address. Its current-language link
- *   (FR, aria-current) points to /404/, which does not exist as a page: harmless, since that
- *   link leads to the 404 page anyway.
- */
-const IGNORED = new Set(['/404.html → /404/']);
+/* Known exceptions, to be kept short and justified: "source page → link". */
+const IGNORED = new Set([]);
 
 const files = walk(root).filter((f) => ['.html', '.css', '.xml'].includes(extname(f)));
 const errors = [];

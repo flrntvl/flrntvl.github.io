@@ -33,6 +33,17 @@ test.describe('404 page', () => {
     await expect(page).toHaveURL('/');
   });
 
+  // Astro builds the page at /404/, an address that does not exist: nothing may link to it.
+  test('the language switchers lead to the home pages', async ({ page }) => {
+    await page.goto('/cette-page-n-existe-pas/');
+    await expect(page.locator('a[href="/404/"]')).toHaveCount(0);
+    await expect(page.locator('header [aria-current="page"]')).toHaveCount(0);
+
+    const langs = page.getByRole('group', { name: ui.fr['lang.label'] });
+    await expect(langs.getByRole('link', { name: 'FR' })).toHaveAttribute('href', '/');
+    await expect(langs.getByRole('link', { name: 'EN' })).toHaveAttribute('href', '/en/');
+  });
+
   test('the "Search" button opens the search', async ({ page }) => {
     await page.goto('/cette-page-n-existe-pas/');
     await page.locator('main').getByRole('button', { name: ui.fr['search.open'] }).click();

@@ -2,17 +2,21 @@
 import AppearanceMenu from './AppearanceMenu.astro';
 import MobileMenu from './MobileMenu.astro';
 import { languages, type Lang, type RouteKey, type UiKey } from '../i18n/ui';
-import { getAlternatePath, getPath, getRouteKey, useTranslations } from '../i18n/utils';
+import { getPath, getRouteKey, useTranslations } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
-  /** Chemin de la page dans l'autre langue, si différent de la correspondance automatique. */
-  alternatePath?: string;
+  /** Address of this page, or null if it has none (404): see Base.astro. */
+  currentPath: string | null;
+  /** Chemin de la page dans l'autre langue. */
+  alternatePath: string;
 }
 
-const { lang, alternatePath } = Astro.props;
+const { lang, currentPath, alternatePath } = Astro.props;
 const t = useTranslations(lang);
-const current = getRouteKey(Astro.url.pathname);
+const current = currentPath ? getRouteKey(currentPath) : undefined;
+// The current-language link points to this page; without an address of its own (404), it
+// leads to the home page in that language and is only marked as the current item.
 
 const nav: { key: RouteKey; label: UiKey }[] = [
   { key: 'articles', label: 'nav.articles' },
@@ -21,8 +25,6 @@ const nav: { key: RouteKey; label: UiKey }[] = [
   { key: 'about', label: 'nav.about' },
 ];
 
-const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
-const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLang);
 ---
 
 <header class="header">
@@ -58,11 +60,16 @@ const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLan
             <>
               {i > 0 && <span class="sep" aria-hidden="true">/</span>}
               {l === lang ? (
-                <a href={Astro.url.pathname} aria-current="page" lang={l} title={languages[l]}>
+                <a
+                  href={currentPath ?? getPath('home', l)}
+                  aria-current={currentPath ? 'page' : 'true'}
+                  lang={l}
+                  title={languages[l]}
+                >
                   {l.toUpperCase()}
                 </a>
               ) : (
-                <a href={otherPath} hreflang={l} lang={l} title={languages[l]} class="muted">
+                <a href={alternatePath} hreflang={l} lang={l} title={languages[l]} class="muted">
                   {l.toUpperCase()}
                 </a>
               )}
@@ -91,7 +98,7 @@ const otherPath = alternatePath ?? getAlternatePath(Astro.url.pathname, otherLan
   </div>
 </header>
 
-<MobileMenu lang={lang} alternatePath={otherPath} current={current} />
+<MobileMenu lang={lang} currentPath={currentPath} alternatePath={alternatePath} current={current} />
 
 <style>
   .header {
