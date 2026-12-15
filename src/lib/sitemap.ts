@@ -21,13 +21,9 @@ const langs = Object.keys(languages) as Lang[];
 const escapeXml = (text: string) =>
   text.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!);
 
-/** Date de dernière modification d'une entrée, si le contenu en fournit une. */
-function lastmodOf(collection: Collection, entry: CollectionEntry<Collection>): Date | undefined {
-  if (collection === 'articles' || collection === 'cheatsheets') {
-    const { date, updated } = (entry as CollectionEntry<'articles' | 'cheatsheets'>).data;
-    return updated ?? date;
-  }
-  return undefined;
+/** Last change of an entry: its update date, else its publication date (optional for projects). */
+function lastmodOf(entry: CollectionEntry<Collection>): Date | undefined {
+  return entry.data.updated ?? entry.data.date;
 }
 
 /** Contenus d'une collection, regroupés par traduction (même translationKey). */
@@ -40,7 +36,7 @@ async function contentPages(
     for (const entry of await list(lang)) {
       const page = pages.get(entry.data.translationKey) ?? { versions: {}, lastmod: {} };
       page.versions[lang] = getEntryPath(collection, entry);
-      page.lastmod![lang] = lastmodOf(collection, entry);
+      page.lastmod![lang] = lastmodOf(entry);
       pages.set(entry.data.translationKey, page);
     }
   }

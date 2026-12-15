@@ -40,6 +40,24 @@ for (const { path, lang } of sitemap()) {
   });
 }
 
+// A dated page is shared as an article, and its last change is the one the sitemap declares.
+for (const { path, lastmod } of sitemap().filter((entry) => entry.lastmod)) {
+  test(`${path} is shared as an article dated like its sitemap entry`, async ({ page }) => {
+    await page.goto(path);
+    // Read without waiting: a page never changed since its publication has no modified_time.
+    const og = async (property: string) => {
+      const tag = page.locator(`meta[property="${property}"]`);
+      return (await tag.count()) > 0 ? tag.getAttribute('content') : null;
+    };
+
+    expect(await og('og:type')).toBe('article');
+    const published = await og('article:published_time');
+    expect(published).toBeTruthy();
+    const modified = (await og('article:modified_time')) ?? published;
+    expect(modified!.slice(0, 10)).toBe(lastmod);
+  });
+}
+
 test('pages that are not indexed have no link preview tags', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.locator('meta[property^="og:"]')).toHaveCount(0);

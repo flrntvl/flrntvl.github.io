@@ -19,6 +19,8 @@ export interface SitemapEntry {
   lang: Lang;
   /** Declared counterpart pages (hreflang), by language: { fr: '/…', en: '/en/…' } */
   alternates: Partial<Record<Lang, string>>;
+  /** Last change declared in the sitemap (YYYY-MM-DD), if any. */
+  lastmod?: string;
 }
 
 const toPath = (url: string) => (url.startsWith(SITE) ? url.slice(SITE.length) || '/' : url);
@@ -35,7 +37,8 @@ export function sitemap(): SitemapEntry[] {
     for (const [, hreflang, href] of block.matchAll(/hreflang="(fr|en)" href="([^"]*)"/g)) {
       alternates[hreflang as Lang] = toPath(href);
     }
-    return { path, lang: langOf(path), alternates };
+    const lastmod = block.match(/<lastmod>([^<]*)<\/lastmod>/)?.[1];
+    return { path, lang: langOf(path), alternates, ...(lastmod ? { lastmod } : {}) };
   });
 }
 

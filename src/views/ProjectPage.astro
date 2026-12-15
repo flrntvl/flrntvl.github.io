@@ -50,6 +50,7 @@ const breadcrumb = breadcrumbList([
   alternatePath={alternatePath}
   translated={translated}
   image={cover && { src: cover, alt: coverAlt || title }}
+  article={date && { published: date, modified: updated }}
   structuredData={[breadcrumb]}
 >
   <div class="reading project" data-pagefind-body>

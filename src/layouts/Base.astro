@@ -24,7 +24,7 @@ interface Props {
   noindex?: boolean;
   /** Image shown when a link to the page is shared; the site's default image otherwise. */
   image?: { src: ImageMetadata; alt: string };
-  /** Dates of an article: shared as an article (og:type, article:published_time…). */
+  /** Dates of a dated page (article, cheatsheet, project): shared as an article (og:type, article:published_time…). */
   article?: { published: Date; modified?: Date };
   /**
    * false: the page has no address of its own (404, served by GitHub Pages at any unknown
