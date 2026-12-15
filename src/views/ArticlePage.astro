@@ -13,6 +13,7 @@ import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getArticles, getEntryPath, getNeighbours } from '../lib/content';
 import { fill, formatDate } from '../lib/format';
+import { blogPosting, breadcrumbList } from '../lib/structured-data';
 
 interface Props {
   entry: CollectionEntry<'articles'>;
@@ -33,6 +34,14 @@ const { prev: newer, next: older } = getNeighbours(await getArticles(lang), entr
 const levels = ['debutant', 'intermediaire', 'avance'] as const;
 const levelIndex = levels.indexOf(level);
 
+// For search engines: the article, and where it sits (section, then the article; the
+// visible trail ends with the first tag instead, which has no page of its own).
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const structuredData = [
+  blogPosting(Astro.site!, { url, lang, headline: title, description, published: date, modified: updated, keywords: tags }),
+  breadcrumbList([{ name: t('articles.title'), url: new URL(getPath('articles', lang), Astro.site).href }, { name: title }]),
+];
+
 const editUrl = `${repo}/edit/${repoBranch}/${entry.filePath}`;
 const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article.reportTitle'), { title }))}&body=${encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href)}`;
 ---
@@ -43,6 +52,7 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
   alternatePath={alternatePath}
   translated={translated}
   article={{ published: date, modified: updated }}
+  structuredData={structuredData}
 >
   <div class="reading layout">
     <article class="article" data-pagefind-body>
