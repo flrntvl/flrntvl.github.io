@@ -13,6 +13,7 @@ import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
 import { getAlternate, getArticles, getEntryPath, getNeighbours } from '../lib/content';
 import { fill, formatDate } from '../lib/format';
+import { ogImageOf } from '../lib/og-content';
 import { blogPosting, breadcrumbList } from '../lib/structured-data';
 
 interface Props {
@@ -51,6 +52,7 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
   description={description}
   alternatePath={alternatePath}
   translated={translated}
+  image={ogImageOf('articles', entry)}
   article={{ published: date, modified: updated }}
   structuredData={structuredData}
 >

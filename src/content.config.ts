@@ -46,9 +46,12 @@ const projects = defineCollection({
       hosting: z.string().optional(),
       repo: z.url().optional(),
       url: z.url().optional(),
+      // Shown at the top of the page, and used as the link preview image when it is at least
+      // 1200 × 630 and close to that shape (rules in DESIGN.md, Link preview image).
       cover: image().optional(),
       // Animated cover drawn from .codex-pet sprite sheets (src/components/content/SpriteCover.astro),
-      // shown instead of `cover`. `coverAlt` describes it.
+      // shown instead of `cover`. `coverAlt` describes it. The first four pets are drawn in the
+      // link preview image.
       coverSprites: z
         .array(
           z.object({

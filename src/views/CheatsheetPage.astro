@@ -11,6 +11,7 @@ import { getPath, useTranslations } from '../i18n/utils';
 import ProseScripts from '../components/ProseScripts.astro';
 import SearchMeta from '../components/SearchMeta.astro';
 import Base from '../layouts/Base.astro';
+import { ogImageOf } from '../lib/og-content';
 import { breadcrumbList } from '../lib/structured-data';
 import { getAlternate, getCheatsheets, getEntryPath, getNeighbours } from '../lib/content';
 import { formatList } from '../lib/format';
@@ -56,6 +57,7 @@ const breadcrumb = breadcrumbList([
   description={description}
   alternatePath={alternatePath}
   translated={translated}
+  image={ogImageOf('cheatsheets', entry)}
   article={{ published: date, modified: updated }}
   structuredData={[breadcrumb]}
 >

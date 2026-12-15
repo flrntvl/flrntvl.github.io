@@ -226,12 +226,32 @@ The image shown when a link is shared (Slack, LinkedIn, X…): 1200 × 630, the 
 network shows without cropping. The default one, `src/assets/og/default.png`, is the home
 title on the light theme: the favicon and `flrntvl.dev` in mono `--muted` above a 1 px
 `--line`, then "Florent Val" (Inter 500) and "Software engineer" (Newsreader italic), 104 px.
-No accent. It has no text in a given language, so it serves both. A project uses its `cover`
-instead when it has one, cropped to 1200 × 630.
+No accent. It has no text in a given language, so it serves both. It is used by the pages
+that have no image of their own: home, lists, About, legal notice.
 
 The PNG is committed. It is drawn by `scripts/og-image.mjs` from `tokens.css` and the site's
 fonts: after a change to either, run `npm run build`, then `node scripts/og-image.mjs`. Its
 URL is hashed at build time, so networks fetch the new image instead of a cached one.
+
+Articles, cheatsheets and projects get an image of their own, drawn at build time
+(`src/lib/og-image.ts`, served under `/og/`): the same top line, with the kind of page at the
+right in mono `--muted` ("Projet", "Cheatsheet · Shell"), then the title (Inter 500, 96 px,
+smaller as it grows, three lines at most) and the description (Inter 400, 30 px, `--muted`,
+two lines at most). Light theme, no accent.
+
+A project's image depends on its cover (`src/lib/og-content.ts`):
+
+- a `cover` at least 1200 × 630 and between 1.6:1 and 2.3:1 is used as it is, cropped to
+  1200 × 630;
+- `coverSprites` in the .codex-pet format put the pets on the right, in a 2 × 2 grid (four
+  at most, first frame of each row, at their own size so the pixels stay sharp), with the
+  title (two lines) and the description (four lines) on the left;
+- otherwise, or when a cover does not suit (too small, square, portrait, panorama), the
+  project gets the plain image, like a cheatsheet.
+
+These images follow the content: nothing to run by hand. Their URL holds a hash of what they
+show, so a new title gives a new URL. After a change to the drawing itself, bump
+`DESIGN_VERSION` in `src/lib/og-image.ts` so that networks fetch the new images.
 
 ## Motion
 
