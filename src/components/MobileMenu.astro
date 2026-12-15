@@ -11,11 +11,13 @@ import AppearanceControls from './AppearanceControls.astro';
 
 interface Props {
   lang: Lang;
+  /** Address of this page, or null if it has none (404): see Base.astro. */
+  currentPath: string | null;
   alternatePath: string;
   current?: RouteKey;
 }
 
-const { lang, alternatePath, current } = Astro.props;
+const { lang, currentPath, alternatePath, current } = Astro.props;
 const t = useTranslations(lang);
 
 const nav: { key: RouteKey; label: UiKey }[] = [
@@ -66,7 +68,12 @@ const socials = [
           {
             (Object.keys(languages) as Lang[]).map((l) =>
               l === lang ? (
-                <a href={Astro.url.pathname} class="seg" aria-current="page" lang={l}>
+                <a
+                  href={currentPath ?? getPath('home', l)}
+                  class="seg"
+                  aria-current={currentPath ? 'page' : 'true'}
+                  lang={l}
+                >
                   {languages[l]}
                 </a>
               ) : (
@@ -208,7 +215,7 @@ const socials = [
     font-size: 13px;
   }
 
-  .seg[aria-current='page'] {
+  .seg[aria-current] {
     background: var(--bg);
     color: var(--fg);
     box-shadow: 0 0 0 1px var(--line);

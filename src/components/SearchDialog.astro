@@ -10,11 +10,13 @@ import SearchIcon from './icons/Search.astro';
 
 interface Props {
   lang: Lang;
+  /** Address of this page, or null if it has none (404): see Base.astro. */
+  currentPath: string | null;
   /** Même page dans l'autre langue (commande « lang »). */
   alternatePath: string;
 }
 
-const { lang, alternatePath } = Astro.props;
+const { lang, currentPath, alternatePath } = Astro.props;
 const t = useTranslations(lang);
 const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
 
@@ -29,8 +31,8 @@ const config = {
   lang,
   strings,
   paths,
-  current: getRouteKey(Astro.url.pathname) ?? null,
-  langPaths: { [lang]: Astro.url.pathname, [otherLang]: alternatePath },
+  current: (currentPath && getRouteKey(currentPath)) ?? null,
+  langPaths: { [lang]: currentPath ?? routes.home[lang], [otherLang]: alternatePath },
 };
 ---
 
