@@ -67,6 +67,20 @@ test.describe('404 page', () => {
   });
 });
 
+// Search engines show the description under the link: a description shared by several pages
+// makes them look alike and is often replaced by a random excerpt of the page.
+test('every published page has a description of its own', async ({ request }) => {
+  const pagesByDescription = new Map<string, string[]>();
+  for (const { path } of sitemap()) {
+    const html = await (await request.get(path)).text();
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    expect(description, path).toBeTruthy();
+    pagesByDescription.set(description!, [...(pagesByDescription.get(description!) ?? []), path]);
+  }
+  const shared = [...pagesByDescription.values()].filter((paths) => paths.length > 1);
+  expect(shared, 'pages sharing the same description').toEqual([]);
+});
+
 test('RSS feeds, sitemap and robots.txt are served', async ({ request }) => {
   for (const path of ['/rss.xml', '/en/rss.xml', '/sitemap.xml', '/robots.txt']) {
     const response = await request.get(path);

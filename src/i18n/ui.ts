@@ -159,6 +159,8 @@ export const ui = {
     'cheatsheet.verifiedAt': 'le',
     'cheatsheet.seeAlso': 'Voir aussi',
     'about.title': 'À propos',
+    'about.description':
+      "Florent Val, software engineer depuis plus de 8\u00a0ans\u00a0: applications web métier en PHP (Symfony, API Platform, Laravel) et React avec TypeScript.",
     'about.tagline': 'Florent Val, software engineer.',
     'about.photo': 'Photo de Florent Val',
     'about.bio1':
@@ -324,6 +326,8 @@ export const ui = {
     'cheatsheet.verifiedAt': 'on',
     'cheatsheet.seeAlso': 'See also',
     'about.title': 'About',
+    'about.description':
+      'Florent Val, software engineer for over 8 years: business web applications in PHP (Symfony, API Platform, Laravel) and React with TypeScript.',
     'about.tagline': 'Florent Val, software engineer.',
     'about.photo': 'Photo of Florent Val',
     'about.bio1':
