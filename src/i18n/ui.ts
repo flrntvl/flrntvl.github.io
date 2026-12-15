@@ -30,6 +30,7 @@ export const ui = {
     'site.role': 'Software engineer',
     'site.description':
       'Software engineer · PHP, Symfony, Laravel, React. Articles, projets et cheatsheets.',
+    'site.imageAlt': 'Florent Val, software engineer, sur flrntvl.dev',
     'a11y.skip': 'Aller au contenu',
     'nav.label': 'Navigation principale',
     'nav.articles': 'Articles',
@@ -196,6 +197,7 @@ export const ui = {
     'site.role': 'Software engineer',
     'site.description':
       'Software engineer · PHP, Symfony, Laravel, React. Articles, projects and cheatsheets.',
+    'site.imageAlt': 'Florent Val, software engineer, on flrntvl.dev',
     'a11y.skip': 'Skip to content',
     'nav.label': 'Main navigation',
     'nav.articles': 'Articles',

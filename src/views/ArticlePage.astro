@@ -37,7 +37,13 @@ const editUrl = `${repo}/edit/${repoBranch}/${entry.filePath}`;
 const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article.reportTitle'), { title }))}&body=${encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href)}`;
 ---
 
-<Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
+<Base
+  title={title}
+  description={description}
+  alternatePath={alternatePath}
+  translated={translated}
+  article={{ published: date, modified: updated }}
+>
   <div class="reading layout">
     <article class="article" data-pagefind-body>
       <SearchMeta type="article" title={title} sub={description} meta={formatDate(date, lang)} />

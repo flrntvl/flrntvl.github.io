@@ -37,7 +37,13 @@ const facts: { label: string; value?: string; items?: string[]; code?: boolean }
 ].filter((fact) => fact.value || fact.items?.length);
 ---
 
-<Base title={title} description={description} alternatePath={alternatePath} translated={translated}>
+<Base
+  title={title}
+  description={description}
+  alternatePath={alternatePath}
+  translated={translated}
+  image={cover && { src: cover, alt: coverAlt || title }}
+>
   <div class="reading project" data-pagefind-body>
     <SearchMeta type="project" title={title} sub={description} meta={stack[0] ?? ''} />
     <Breadcrumb lang={lang} items={[{ label: t('projects.title'), href: getPath('projects', lang) }, { label: title }]} />
