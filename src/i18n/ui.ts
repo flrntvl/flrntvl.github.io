@@ -29,7 +29,7 @@ export const ui = {
     'site.name': 'Florent',
     'site.role': 'Software engineer',
     'site.description':
-      'Software engineer · PHP, Symfony, Laravel, React. Articles, projets et cheatsheets.',
+      "Software engineer depuis plus de 8\u00a0ans (PHP, Symfony, Laravel, React, TypeScript). J'intègre les agents IA à mon workflow et je partage ce que j'apprends.",
     'site.imageAlt': 'Florent Val, software engineer, sur flrntvl.dev',
     'a11y.skip': 'Aller au contenu',
     'nav.label': 'Navigation principale',
@@ -160,7 +160,7 @@ export const ui = {
     'cheatsheet.seeAlso': 'Voir aussi',
     'about.title': 'À propos',
     'about.description':
-      "Florent Val, software engineer depuis plus de 8\u00a0ans\u00a0: applications web métier en PHP (Symfony, API Platform, Laravel) et React avec TypeScript.",
+      "Florent Val, software engineer depuis plus de 8\u00a0ans. J'ai appris à coder sans IA\u00a0; aujourd'hui, je code avec des agents et je garde la main sur la qualité.",
     'about.tagline': 'Florent Val, software engineer.',
     'about.photo': 'Photo de Florent Val',
     'about.bio1':
@@ -168,9 +168,9 @@ export const ui = {
     'about.bio2':
       "Je travaille principalement avec PHP et les frameworks Symfony, API Platform et Laravel. Côté front-end, je développe des interfaces utilisateur avec React et TypeScript, en m'appuyant notamment sur TanStack et shadcn/ui.",
     'about.bio3':
-      "J'ai toujours accordé une grande importance à la qualité du code\u00a0: propre, lisible, testable et maintenable. Pour moi, le développement est une forme d'art qui demande de la rigueur et du soin, que le code soit écrit à la main ou avec l'aide d'agents IA. La productivité ne doit jamais se faire au détriment de la qualité.",
+      "J'ai toujours accordé une grande importance à la qualité du code\u00a0: propre, lisible, testable et maintenable. Pour moi, le développement est une forme d'art qui demande de la rigueur et du soin, et ça n'a pas changé maintenant que je code avec des agents IA. La productivité ne doit jamais se faire au détriment de la qualité.",
     'about.bio4':
-      "Je continue d'approfondir mes connaissances autour du DDD, du TDD et de la Clean Architecture. Je cherche à mettre mon expérience et mes compétences d'ingénieur au service du développement assisté par des agents IA, pour concevoir des applications robustes et durables.",
+      "Je continue d'approfondir mes connaissances autour du DDD, du TDD et de la Clean Architecture. Je mets mon expérience et mes compétences d'ingénieur au service du développement avec des agents IA, pour concevoir des applications robustes et durables.",
     'about.uses': "Ce que j'utilise",
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',
@@ -198,7 +198,7 @@ export const ui = {
     'site.name': 'Florent',
     'site.role': 'Software engineer',
     'site.description':
-      'Software engineer · PHP, Symfony, Laravel, React. Articles, projects and cheatsheets.',
+      'Software engineer for over 8 years (PHP, Symfony, Laravel, React, TypeScript). AI agents are part of my workflow, and I share what I learn every day.',
     'site.imageAlt': 'Florent Val, software engineer, on flrntvl.dev',
     'a11y.skip': 'Skip to content',
     'nav.label': 'Main navigation',
@@ -327,7 +327,7 @@ export const ui = {
     'cheatsheet.seeAlso': 'See also',
     'about.title': 'About',
     'about.description':
-      'Florent Val, software engineer for over 8 years: business web applications in PHP (Symfony, API Platform, Laravel) and React with TypeScript.',
+      'Florent Val, software engineer for over 8 years. I learned to code without AI; today I code with agents, and I stay in charge of the quality.',
     'about.tagline': 'Florent Val, software engineer.',
     'about.photo': 'Photo of Florent Val',
     'about.bio1':
@@ -335,9 +335,9 @@ export const ui = {
     'about.bio2':
       "I mainly work with PHP and the Symfony, API Platform and Laravel frameworks. On the front end, I build user interfaces with React and TypeScript, relying in particular on TanStack and shadcn/ui.",
     'about.bio3':
-      "I've always cared deeply about code quality: clean, readable, testable and maintainable. To me, software development is a craft that calls for rigor and care, whether the code is written by hand or with the help of AI agents. Productivity should never come at the expense of quality.",
+      "I've always cared deeply about code quality: clean, readable, testable and maintainable. To me, software development is a craft that calls for rigor and care, and that hasn't changed now that I code with AI agents. Productivity should never come at the expense of quality.",
     'about.bio4':
-      "I keep deepening my knowledge of DDD, TDD and Clean Architecture. I aim to put my experience and engineering skills to work in AI-assisted development, to build robust, long-lasting applications.",
+      "I keep deepening my knowledge of DDD, TDD and Clean Architecture. I put my experience and engineering skills to work in AI-assisted development, to build robust, long-lasting applications.",
     'about.uses': 'What I use',
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',
