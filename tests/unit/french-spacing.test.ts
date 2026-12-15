@@ -34,13 +34,30 @@ describe('non-breaking spaces (FR content)', () => {
     expect(html).not.toContain(NBSP);
   });
 
-  // Known limitation: a <kbd> tag written as raw HTML in Markdown is not an element for
-  // Sätteri (raw text), so the plugin does not recognise it and inserts the non-breaking space.
-  // No content uses it today. If the behaviour gets fixed, this test will fail:
-  // then replace "it.fails" with "it".
-  it.fails('leaves keyboard keys (<kbd>) written as raw HTML untouched', () => {
-    const html = fr('Appuyer sur <kbd>Ctrl :</kbd> puis valider.');
+  // Sätteri keeps raw HTML tags as `raw` nodes next to the text, not as elements.
+  it('leaves keyboard keys (<kbd>) written as raw HTML untouched', () => {
+    const html = fr('Appuyer sur <kbd>Ctrl :</kbd> puis valider : ok.');
     expect(html).toContain('<kbd>Ctrl :</kbd>');
+    expect(html).toContain(`valider${NBSP}:`);
+  });
+
+  it('leaves <code> and <samp> written as raw HTML untouched', () => {
+    const html = fr('Taper <code>a : b</code> et lire <SAMP class="out">ok ?</SAMP> : fin');
+    expect(html).toContain('<code>a : b</code>');
+    expect(html).toContain('<SAMP class="out">ok ?</SAMP>');
+    expect(html).toContain(`</SAMP>${NBSP}:`);
+  });
+
+  it('leaves nested raw <kbd> and Markdown inside raw <kbd> untouched', () => {
+    const html = fr('<kbd><kbd>Ctrl</kbd> + <kbd>!</kbd> :</kbd> et <kbd>**Alt** ?</kbd> fin !');
+    expect(html).toContain('<kbd><kbd>Ctrl</kbd> + <kbd>!</kbd> :</kbd>');
+    expect(html).toContain('<kbd><strong>Alt</strong> ?</kbd>');
+    expect(html).toContain(`fin${NBSP}!`);
+  });
+
+  it('ignores tags inside raw HTML comments', () => {
+    const html = fr('Voir <!-- <kbd> --> ceci : fin');
+    expect(html).toContain(`ceci${NBSP}:`);
   });
 
   it('also applies in links, headings and lists', () => {
