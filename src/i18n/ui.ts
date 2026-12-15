@@ -191,7 +191,7 @@ export const ui = {
     'missing.list.articles': 'Voir les articles en français',
     'missing.list.projects': 'Voir les projets en français',
     'missing.list.cheatsheets': 'Voir les cheatsheets en français',
-    'rss.title': 'Florent — Articles',
+    'rss.title': 'Florent Val — Articles',
     'rss.description': 'Articles techniques\u00a0: PHP, Symfony, Laravel, React et outillage.',
   },
   en: {
@@ -358,7 +358,7 @@ export const ui = {
     'missing.list.articles': 'See articles in English',
     'missing.list.projects': 'See projects in English',
     'missing.list.cheatsheets': 'See cheatsheets in English',
-    'rss.title': 'Florent — Articles',
+    'rss.title': 'Florent Val — Articles',
     'rss.description': 'Technical articles: PHP, Symfony, Laravel, React and tooling.',
   },
 } as const;

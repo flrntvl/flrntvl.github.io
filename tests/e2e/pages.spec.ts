@@ -2,6 +2,7 @@
  * Every published page (read from the sitemap) loads without errors and in the right language,
  * and the 404 page is served for an unknown address.
  */
+import { fullName } from '../../src/config';
 import { expect, sitemap, test, ui } from './helpers';
 
 test.describe('published pages', () => {
@@ -13,7 +14,8 @@ test.describe('published pages', () => {
 
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('h1').first()).toBeVisible();
-      await expect(page).toHaveTitle(new RegExp(ui[lang]['site.name']));
+      // The full name in every title, for searches on it
+      await expect(page).toHaveTitle(new RegExp(fullName));
       // Interface in the page's language
       await expect(page.locator('header nav').first()).toHaveAttribute('aria-label', ui[lang]['nav.label']);
     });

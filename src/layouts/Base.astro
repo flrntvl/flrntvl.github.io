@@ -47,7 +47,9 @@ const {
   hasOwnPath = true,
 } = Astro.props;
 // Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Software engineer ».
-const pageTitle = title ? `${title} — ${t('site.name')}` : `${fullName} — ${t('site.role')}`;
+// The full name ends every other title too, for searches on it (site.name, the first name
+// alone, is only the header logo).
+const pageTitle = title ? `${title} — ${fullName}` : `${fullName} — ${t('site.role')}`;
 const currentPath = hasOwnPath ? Astro.url.pathname : null;
 const otherPath =
   alternatePath ?? (currentPath ? getAlternatePath(currentPath, otherLang) : getPath('home', otherLang));
