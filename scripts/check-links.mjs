@@ -109,7 +109,7 @@ function toInternal(url, fromFile) {
     return null;
   }
   if (url.startsWith('#')) {
-    return { pathname: publicPath(fromFile), hash: url.slice(1), samePage: true };
+    return { pathname: publicPath(fromFile), hash: decodeURIComponent(url.slice(1)), samePage: true };
   }
   if (!url.startsWith('/')) {
     // Relative links (rare): only in CSS (fonts); otherwise external or plain text.
