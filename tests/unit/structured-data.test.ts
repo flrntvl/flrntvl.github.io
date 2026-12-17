@@ -58,7 +58,13 @@ describe('profilePage', () => {
         name: 'Florent Val',
         jobTitle: 'Software engineer',
         image: 'https://flrntvl.dev/_astro/avatar.webp',
-        sameAs: ['https://github.com/flrntvl', 'https://www.linkedin.com/in/florent-val', 'https://x.com/flrntvl'],
+        sameAs: [
+          'https://github.com/flrntvl',
+          'https://www.linkedin.com/in/florent-val',
+          'https://x.com/flrntvl',
+          'https://www.codewars.com/users/flrntvl',
+          'https://www.hackerrank.com/profile/flrntvl',
+        ],
       },
     });
   });

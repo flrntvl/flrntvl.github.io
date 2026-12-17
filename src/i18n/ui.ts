@@ -158,25 +158,28 @@ export const ui = {
     'cheatsheet.seeAlso': 'Voir aussi',
     'about.title': 'À propos',
     'about.description':
-      "Florent Val, software engineer depuis plus de 8\u00a0ans. J'ai appris à coder sans IA\u00a0; aujourd'hui, je code avec des agents et je garde la main sur la qualité.",
-    'about.tagline': 'Florent Val, software engineer.',
+      "Florent Val, software engineer depuis plus de 8\u00a0ans. Je développais déjà bien avant l'arrivée de l'IA\u00a0; aujourd'hui, je code avec des agents, et la qualité reste ma priorité.",
+    'about.tagline':
+      "Je développais déjà bien avant l'arrivée de l'IA. Aujourd'hui, je code avec des agents, et la qualité reste ma priorité.",
     'about.photo': 'Photo de Florent Val',
     'about.bio1':
-      'Software engineer depuis un peu plus de 8 ans, je conçois et développe des applications web métier complexes, aussi bien côté back-end que front-end.',
+      "Je suis Florent Val, software engineer depuis plus de 8\u00a0ans. Je conçois et développe des applications web métier complexes, du back-end au front-end. Le web est mon terrain principal, mais je ne m'enferme pas dans une stack\u00a0: je pars du problème à résoudre, puis je choisis l'outil, quitte à apprendre un nouveau langage ou un nouveau framework.",
     'about.bio2':
       "Je travaille principalement avec PHP et les frameworks Symfony, API Platform et Laravel. Côté front-end, je développe des interfaces utilisateur avec React et TypeScript, en m'appuyant notamment sur TanStack et shadcn/ui.",
     'about.bio3':
-      "J'ai toujours accordé une grande importance à la qualité du code\u00a0: propre, lisible, testable et maintenable. Pour moi, le développement est une forme d'art qui demande de la rigueur et du soin, et ça n'a pas changé maintenant que je code avec des agents IA. La productivité ne doit jamais se faire au détriment de la qualité.",
+      "J'ai toujours accordé une grande importance à la qualité du code\u00a0: propre, lisible, testé et maintenable. Les agents IA font maintenant partie de mon workflow, sans rien changer à mes exigences\u00a0: je relis, je teste et je reste responsable de ce qui part en production. Pour moi, le développement reste un artisanat qui demande rigueur et soin.",
     'about.bio4':
-      "Je continue d'approfondir mes connaissances autour du DDD, du TDD et de la Clean Architecture. Je mets mon expérience et mes compétences d'ingénieur au service du développement avec des agents IA, pour concevoir des applications robustes et durables.",
+      "J'aime découvrir et apprendre\u00a0: je suis de près les nouvelles technologies et les dernières versions des langages et des frameworks, et j'entretiens mon niveau en algorithmique sur Codewars et HackerRank. Je continue aussi d'approfondir le DDD, le TDD et la Clean Architecture. Ici, je partage ce que j'apprends\u00a0: des articles, des projets comme Agent Pets, et des cheatsheets.",
     'about.uses': "Ce que j'utilise",
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',
     'about.data': 'Données',
+    'about.tests': 'Tests',
+    'about.quality': 'Qualité du code',
     'about.cicd': 'CI/CD',
     'about.tools': 'Outils',
     'about.agentic': 'Dev agentique',
-    'about.contact': 'Me contacter',
+    'about.contact': 'Me retrouver',
     'about.rss': 'Flux RSS',
     'notFound.title': 'Page introuvable',
     'notFound.text': "Cette page n'existe pas, ou plus. Elle a peut-être été déplacée.",
@@ -326,25 +329,28 @@ export const ui = {
     'cheatsheet.seeAlso': 'See also',
     'about.title': 'About',
     'about.description':
-      'Florent Val, software engineer for over 8 years. I learned to code without AI; today I code with agents, and I stay in charge of the quality.',
-    'about.tagline': 'Florent Val, software engineer.',
+      'Florent Val, software engineer for over 8 years. I was building software long before AI came along; today I code with agents, and quality is still my priority.',
+    'about.tagline':
+      'I was building software long before AI came along. Today I code with agents, and quality is still my priority.',
     'about.photo': 'Photo of Florent Val',
     'about.bio1':
-      'A web software engineer for a little over 8 years, I design and build complex business web applications, on both the back end and the front end.',
+      "I'm Florent Val, and I've been a software engineer for over 8 years. I design and build complex business web applications, from the back end to the front end. The web is my main ground, but I don't lock myself into one stack: I start from the problem to solve, then pick the tool, even if it means learning a new language or framework.",
     'about.bio2':
       'I mainly work with PHP and the Symfony, API Platform and Laravel frameworks. On the front end, I build user interfaces with React and TypeScript, relying in particular on TanStack and shadcn/ui.',
     'about.bio3':
-      "I've always cared deeply about code quality: clean, readable, testable and maintainable. To me, software development is a craft that calls for rigor and care, and that hasn't changed now that I code with AI agents. Productivity should never come at the expense of quality.",
+      "I've always cared deeply about code quality: clean, readable, tested and maintainable. AI agents are now part of my workflow, and my standards haven't changed: I review, I test, and I remain responsible for what goes to production. To me, software development is still a craft that calls for rigor and care.",
     'about.bio4':
-      'I keep deepening my knowledge of DDD, TDD and Clean Architecture. I put my experience and engineering skills to work in AI-assisted development, to build robust, long-lasting applications.',
+      "I love discovering and learning: I keep a close eye on new technologies and on the latest versions of languages and frameworks, and I keep my algorithm skills sharp on Codewars and HackerRank. I also keep deepening my knowledge of DDD, TDD and Clean Architecture. Here, I share what I learn: articles, projects such as Agent Pets, and cheatsheets.",
     'about.uses': 'What I use',
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',
     'about.data': 'Data',
+    'about.tests': 'Testing',
+    'about.quality': 'Code quality',
     'about.cicd': 'CI/CD',
     'about.tools': 'Tools',
     'about.agentic': 'Agentic dev',
-    'about.contact': 'Get in touch',
+    'about.contact': 'Find me',
     'about.rss': 'RSS feed',
     'notFound.title': 'Page not found',
     'notFound.text': "This page doesn't exist, or no longer does. It may have moved.",

@@ -8,6 +8,8 @@ export const social = {
   github: { label: 'GitHub', handle: 'flrntvl', href: 'https://github.com/flrntvl' },
   linkedin: { label: 'LinkedIn', handle: 'florent-val', href: 'https://www.linkedin.com/in/florent-val' },
   x: { label: 'X (Twitter)', handle: '@flrntvl', href: 'https://x.com/flrntvl' },
+  codewars: { label: 'Codewars', handle: 'flrntvl', href: 'https://www.codewars.com/users/flrntvl' },
+  hackerrank: { label: 'HackerRank', handle: 'flrntvl', href: 'https://www.hackerrank.com/profile/flrntvl' },
 };
 
 /**
