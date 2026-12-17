@@ -41,7 +41,7 @@ jobs:
       - name: Type check (astro check)
         run: npm run check
 
-      - name: Unit tests (Markdown plugins)
+      - name: Unit tests (Vitest)
         run: npm test
 
       - name: Build the site
