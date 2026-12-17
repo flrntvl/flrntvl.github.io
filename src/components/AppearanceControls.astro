@@ -1,9 +1,9 @@
 ---
 /*
- * Contrôle Thème (Appareil / Clair / Sombre).
- * Utilisé par le menu Thème de l'en-tête (desktop, variante « menu » : liste verticale)
- * et le menu plein écran (mobile, contrôle segmenté) ;
- * tous les contrôles de la page restent synchronisés (src/scripts/appearance-controls.ts).
+ * Theme control (Device / Light / Dark).
+ * Used by the header's Theme menu (desktop, "menu" variant: vertical list) and the full-screen
+ * menu (mobile, segmented control); all the controls of the page stay in sync
+ * (src/scripts/appearance-controls.ts).
  */
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -11,11 +11,11 @@ import Check from './icons/Check.astro';
 
 interface Props {
   lang: Lang;
-  /** Préfixe des id (plusieurs instances par page). */
+  /** Prefix of the ids (several instances per page). */
   id: string;
-  /** Taille un peu plus grande dans le menu mobile. */
+  /** Slightly larger, for the mobile menu. */
   large?: boolean;
-  /** Liste verticale (menu de l'en-tête) au lieu du contrôle segmenté ; libellé « Thème » masqué. */
+  /** Vertical list (header menu) instead of the segmented control; the "Theme" label is visually hidden. */
   menu?: boolean;
 }
 
@@ -171,7 +171,7 @@ const t = useTranslations(lang);
     box-shadow: 0 0 0 1px var(--line);
   }
 
-  /* Variante « menu » : liste verticale, coche sur le choix actif */
+  /* "menu" variant: vertical list, check mark on the active choice */
   .menu {
     gap: 4px;
   }
@@ -182,8 +182,8 @@ const t = useTranslations(lang);
     background: none;
   }
 
-  /* flex: none, sinon flex: 1 (contrôle segmenté) écrase la hauteur dans la colonne.
-     44 px au doigt ; 32 px à la souris, où la cible n'a pas besoin d'être si haute. */
+  /* flex: none, otherwise flex: 1 (segmented control) squashes the height in the column.
+     44 px for fingers; 32 px with a mouse, where the target need not be that tall. */
   .menu .seg {
     flex: none;
     height: 44px;

@@ -100,7 +100,10 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, pr
   props: { ...props, style, children },
 });
 
-/** Title size: smaller as the title grows, so that it fits in three lines (two beside pets, over four lines of description). */
+/**
+ * Title size: smaller as the title grows, so that it fits in three lines (two beside pets,
+ * over four lines of description).
+ */
 const titleSize = (title: string, narrow: boolean) =>
   narrow
     ? title.length > 22
@@ -124,7 +127,6 @@ async function petFrame({ file, row }: { file: string; row: number }): Promise<s
   return `data:image/png;base64,${png.toString('base64')}`;
 }
 
-/** The image, as a PNG. */
 export async function renderOgImage({ kind, title, description, pets = [] }: OgImageInput): Promise<Buffer> {
   const color = { bg: lightColor('bg'), fg: lightColor('fg'), muted: lightColor('muted'), line: lightColor('line') };
   const mono = { fontFamily: 'Geist Mono', fontSize: 28, color: color.muted };

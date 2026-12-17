@@ -1,9 +1,9 @@
 /*
- * Palette de recherche :
- * - ouverture : bouton de l'en-tête, ⌘K / Ctrl K, ou « / » (hors champ de saisie) ;
- * - recherche plein texte Pagefind (index généré au build), chargée à la première ouverture ;
- * - résultats groupés par type, filtres, ↑ ↓ pour naviguer, ↵ pour ouvrir, Échap pour fermer ;
- * - mode commandes si la saisie commence par « > » : theme, lang, go.
+ * Search palette:
+ * - opened with the header button, ⌘K / Ctrl K, or "/" (outside a text field);
+ * - Pagefind full-text search (index generated at build time), loaded on first open;
+ * - results grouped by type, filters, ↑ ↓ to move, ↵ to open, Escape to close;
+ * - command mode when the input starts with ">": theme, lang, go.
  */
 import { getThemePref, setThemePref } from './appearance';
 
@@ -58,13 +58,13 @@ if (dialog) {
   };
   const GROUPS: Type[] = ['article', 'project', 'cheatsheet'];
 
-  let pagefind: Pagefind | null | undefined; // undefined : pas encore chargé ; null : indisponible
+  let pagefind: Pagefind | null | undefined; // undefined: not loaded yet; null: unavailable
   let filter: Type | '' = '';
   let items: Item[] = [];
   let active = 0;
   let lastFocus: HTMLElement | null = null;
 
-  /* ---------- Chargement de Pagefind ---------- */
+  /* ---------- Pagefind loading ---------- */
 
   async function loadPagefind(): Promise<Pagefind | null> {
     if (pagefind !== undefined) {
@@ -80,7 +80,7 @@ if (dialog) {
     return pagefind;
   }
 
-  /* ---------- Commandes ---------- */
+  /* ---------- Commands ---------- */
 
   function commands(): Item[] {
     const theme = getThemePref();
@@ -130,7 +130,7 @@ if (dialog) {
     return list.map((c) => ({ title: c.title, sub: c.desc, meta: '', state: c.on ? active : '', run: c.run }));
   }
 
-  /* ---------- Rendu ---------- */
+  /* ---------- Rendering ---------- */
 
   const escape = (text: string) =>
     text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -186,7 +186,7 @@ if (dialog) {
     input.setAttribute('aria-activedescendant', `search-opt-${active}`);
   }
 
-  /* ---------- Recherche ---------- */
+  /* ---------- Search ---------- */
 
   let searchId = 0;
 
@@ -195,7 +195,6 @@ if (dialog) {
     const query = raw.trim();
     const id = ++searchId;
 
-    // Mode commandes
     if (query.startsWith('>')) {
       toolbar.hidden = true;
       const needle = normalize(query.slice(1).trim());
@@ -222,17 +221,18 @@ if (dialog) {
     }
 
     const search = await engine.debouncedSearch(query, {}, 120);
+    // Superseded by a newer search.
     if (!search || id !== searchId) {
       return;
-    } // recherche remplacée par une plus récente
+    }
 
     const data = await Promise.all(search.results.slice(0, 30).map((r) => r.data()));
     if (id !== searchId) {
       return;
     }
 
-    // Sans aucune page marquée data-pagefind-body (aucun contenu publié), Pagefind indexe
-    // tout le site : on ne garde que les articles, projets et fiches.
+    // Without any page marked data-pagefind-body (no published content), Pagefind indexes
+    // the whole site: keep only articles, projects and cheatsheets.
     const found: Item[] = data
       .filter((d) => GROUPS.includes(d.meta.type as Type))
       .map((d) => ({
@@ -263,7 +263,7 @@ if (dialog) {
     return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   }
 
-  /* ---------- Ouverture / fermeture ---------- */
+  /* ---------- Open / close ---------- */
 
   function openDialog(initial = ''): void {
     if (dialog!.open) {
@@ -274,7 +274,7 @@ if (dialog) {
     input.value = initial;
     input.focus();
     update();
-    loadPagefind(); // préchargement pendant la saisie
+    loadPagefind(); // preload while the user types
   }
 
   function closeDialog(): void {
@@ -285,7 +285,7 @@ if (dialog) {
 
   dialog.addEventListener('close', () => lastFocus?.focus());
 
-  // Clic sur le fond (hors du panneau) : fermeture.
+  // Click on the backdrop (outside the panel): close.
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
       closeDialog();
@@ -298,7 +298,7 @@ if (dialog) {
     .querySelectorAll('[data-search-open]')
     .forEach((button) => button.addEventListener('click', () => openDialog()));
 
-  /* ---------- Clavier ---------- */
+  /* ---------- Keyboard ---------- */
 
   const isTyping = (el: Element | null) =>
     el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
@@ -306,7 +306,7 @@ if (dialog) {
   document.addEventListener('keydown', (event) => {
     const mod = event.metaKey || event.ctrlKey;
     if (mod && event.key.toLowerCase() === 'k') {
-      event.preventDefault(); // pas la barre d'adresse du navigateur
+      event.preventDefault(); // not the browser's address bar
       if (dialog.open) {
         closeDialog();
       } else {
@@ -331,7 +331,7 @@ if (dialog) {
       event.preventDefault();
       items[active]?.run();
     } else if (event.key === 'Escape') {
-      // Sinon un champ « search » non vide consomme Échap pour s'effacer.
+      // Otherwise a non-empty search input uses Escape to clear itself.
       event.preventDefault();
       closeDialog();
     }

@@ -1,8 +1,8 @@
 ---
 /*
- * Palette de recherche (⌘K / Ctrl K / « / ») : résultats Pagefind groupés par type,
- * et mode commandes quand la saisie commence par « > ».
- * Le comportement est dans src/scripts/search.ts.
+ * Search palette (⌘K / Ctrl K / "/"): Pagefind results grouped by type, and command mode
+ * when the input starts with ">".
+ * The behaviour is in src/scripts/search.ts.
  */
 import { languages, routes, ui, type Lang, type RouteKey } from '../i18n/ui';
 import { getRouteKey, useTranslations } from '../i18n/utils';
@@ -12,7 +12,7 @@ interface Props {
   lang: Lang;
   /** Address of this page, or null if it has none (404): see Base.astro. */
   currentPath: string | null;
-  /** Même page dans l'autre langue (commande « lang »). */
+  /** Same page in the other language ("lang" command). */
   alternatePath: string;
 }
 
@@ -20,7 +20,7 @@ const { lang, currentPath, alternatePath } = Astro.props;
 const t = useTranslations(lang);
 const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
 
-// Textes et chemins utiles au script, sérialisés dans un attribut data-.
+// Strings and paths the script needs, serialized into a data- attribute.
 const strings = Object.fromEntries(
   Object.entries(ui[lang]).filter(([key]) => key.startsWith('search.') || key.startsWith('cmd.')),
 );
@@ -204,7 +204,7 @@ const config = {
     margin-left: auto;
   }
 
-  /* Écran étroit : recherche plein écran, bouton « Annuler » */
+  /* Narrow screen: full-screen search, "Cancel" button */
   @media (max-width: 600px) {
     .search {
       width: 100%;
@@ -232,7 +232,7 @@ const config = {
 </style>
 
 <style is:global>
-  /* Résultats (créés par le script) */
+  /* Results (created by the script, hence the global styles) */
   .search .glabel {
     padding: 14px 12px 6px;
     font-size: 12px;

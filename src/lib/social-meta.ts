@@ -4,7 +4,6 @@
  */
 import type { Lang } from '../i18n/ui';
 
-/** OpenGraph locale of each language. */
 export const ogLocales: Record<Lang, string> = { fr: 'fr_FR', en: 'en_US' };
 
 export interface SocialImage {

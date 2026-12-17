@@ -25,7 +25,6 @@ export interface SitemapEntry {
 
 const toPath = (url: string) => (url.startsWith(SITE) ? url.slice(SITE.length) || '/' : url);
 
-/** Language of a path: /en/… → en, otherwise fr. */
 export const langOf = (path: string): Lang => (path === '/en/' || path.startsWith('/en/') ? 'en' : 'fr');
 
 /** All published pages, from dist/sitemap.xml. */
@@ -42,13 +41,13 @@ export function sitemap(): SitemapEntry[] {
   });
 }
 
-/** Cheatsheet pages published in a given language. */
+/** Cheatsheet pages published in a given language, without the list page. */
 export function cheatsheets(lang: Lang): SitemapEntry[] {
   const prefix = lang === 'en' ? '/en/cheatsheets/' : '/cheatsheets/';
   return sitemap().filter((e) => e.path.startsWith(prefix) && e.path !== prefix);
 }
 
-/** Project pages published in a given language. */
+/** Project pages published in a given language, without the list page. */
 export function projects(lang: Lang): SitemapEntry[] {
   const prefix = lang === 'en' ? '/en/projects/' : '/projets/';
   return sitemap().filter((e) => e.path.startsWith(prefix) && e.path !== prefix);
@@ -82,7 +81,8 @@ export const test = base.extend<{ allowedStatuses: number[]; pageErrors: string[
         if (message.type() !== 'error') {
           return;
         }
-        // The browser also logs expected 404 responses to the console: already filtered below.
+        // The browser also logs each 404 response to the console: when 404 is allowed, leave it to the
+        // response check below.
         if (/status of 404/.test(message.text()) && allowedStatuses.includes(404)) {
           return;
         }

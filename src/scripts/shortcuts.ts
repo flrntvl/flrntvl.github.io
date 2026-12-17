@@ -1,10 +1,10 @@
 /*
- * Raccourcis clavier du site :
- *   g puis h / a / p / c / m → Accueil / Articles / Projets / Cheatsheets / À propos
- *   t → basculer clair / sombre
- *   ? → aide des raccourcis          Échap → fermer la fenêtre ouverte (natif des <dialog>)
- * La recherche (⌘K, Ctrl K, /) est gérée par search.ts.
- * Jamais déclenchés quand le focus est dans un champ de saisie.
+ * Site keyboard shortcuts:
+ *   g then h / a / p / c / m → Home / Articles / Projects / Cheatsheets / About
+ *   t → toggle light / dark
+ *   ? → shortcuts help          Escape → close the open dialog (native to <dialog>)
+ * Search (⌘K, Ctrl K, /) is handled by search.ts.
+ * Never triggered while the focus is in a text field.
  */
 import { toggleTheme } from './appearance';
 
@@ -14,7 +14,7 @@ const paths: Record<string, string> = JSON.parse(dialog?.dataset.paths ?? '{}');
 const GO: Record<string, string> = { h: 'home', a: 'articles', p: 'projects', c: 'cheatsheets', m: 'about' };
 const PENDING_MS = 1200;
 
-let pendingGo = 0; // horodatage du dernier « g », 0 si aucun
+let pendingGo = 0; // time of the last "g", 0 if none
 
 const isTyping = (el: Element | null) =>
   el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
@@ -28,9 +28,10 @@ function openHelp(): void {
 document.querySelectorAll('[data-shortcuts-open]').forEach((button) => button.addEventListener('click', openHelp));
 dialog?.querySelector('[data-shortcuts-close]')?.addEventListener('click', () => dialog.close());
 dialog?.addEventListener('click', (event) => {
+  // Click on the backdrop.
   if (event.target === dialog) {
     dialog.close();
-  } // clic sur le fond
+  }
 });
 
 document.addEventListener('keydown', (event) => {
@@ -41,7 +42,7 @@ document.addEventListener('keydown', (event) => {
     return;
   }
 
-  // Une autre fenêtre est ouverte (recherche…) : seul Échap compte, géré nativement.
+  // Another dialog is open (search…): only Escape counts, handled natively.
   const openDialog = document.querySelector('dialog[open]');
   if (openDialog && openDialog !== dialog) {
     return;
@@ -69,9 +70,10 @@ document.addEventListener('keydown', (event) => {
     }
     return;
   }
+  // In the help dialog, only ? and Escape act.
   if (openDialog) {
     return;
-  } // dans l'aide, seuls « ? » et Échap agissent
+  }
 
   switch (key.toLowerCase()) {
     case 'g':

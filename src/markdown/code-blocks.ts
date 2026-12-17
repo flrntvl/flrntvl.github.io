@@ -1,18 +1,18 @@
 /*
- * Transformer Shiki pour les blocs de code :
+ * Shiki transformer for code blocks:
  *   ```yaml title="config/packages/messenger.yaml" {7-11}
- * - barre supérieure avec le nom du fichier (ou le langage) et un bouton « copier » ;
- * - surlignage des lignes listées entre accolades ;
- * - « $ » en début de commande isolé, pour ne pas être copié.
+ * - top bar with the file name (or the language) and a "copy" button;
+ * - highlighting of the lines listed in braces;
+ * - leading "$ " of a command set apart, so it is not copied.
  */
 import type { Element, ElementContent, Text } from 'hast';
 import type { ShikiTransformer } from 'shiki';
 
 const SHELL_LANGS = new Set(['bash', 'sh', 'shell', 'shellscript', 'zsh', 'console']);
-// Pas de bouton « copier » : sorties, et sessions de terminal (commandes + sortie, ```console).
+// No "copy" button: output, and terminal sessions (commands + output, ```console).
 const NO_COPY_LANGS = new Set(['text', 'txt', 'plaintext', 'output', 'console']);
 
-/** Lit la chaîne « meta » passée par Astro (chaîne brute ou { __raw }). */
+/** The meta string passed by Astro (raw string or { __raw }). */
 function rawMeta(meta: unknown): string {
   if (typeof meta === 'string') {
     return meta;
@@ -23,7 +23,7 @@ function rawMeta(meta: unknown): string {
   return '';
 }
 
-/** « {7-11,14} » → { 7, 8, 9, 10, 11, 14 } */
+/** "{7-11,14}" → { 7, 8, 9, 10, 11, 14 } */
 function parseRanges(meta: string): Set<number> {
   const lines = new Set<number>();
   const match = meta.match(/\{([\d,\s-]+)\}/);
@@ -45,7 +45,7 @@ function parseTitle(meta: string): string | undefined {
   return meta.match(/title=(["'])(.*?)\1/)?.[2];
 }
 
-/** Retire le préfixe « $ » d'une ligne de commande et le remplace par un span non copiable. */
+/** Replaces the "$ " prefix of a command line with a span that is not copied. */
 function extractPrompt(line: Element): void {
   const spans = line.children.filter((c): c is Element => c.type === 'element');
   const text = spans.map((s) => (s.children[0] as Text | undefined)?.value ?? '').join('');
@@ -75,11 +75,11 @@ function extractPrompt(line: Element): void {
 }
 
 /*
- * Commandes avec variables (cheatsheets) :
- *   ```bash vars="utilisateur=deploy; serveur=mon-serveur.fr; lignes=5"
- *   $ ssh <utilisateur>@<serveur> "last -n <lignes> reboot"
- * Chaque <nom> devient un span.v[data-var] ; src/scripts/prose.ts le remplace par un champ.
- * La valeur après « = » sert d'exemple (affiché dans l'infobulle du champ).
+ * Commands with variables (cheatsheets):
+ *   ```bash vars="user=deploy; server=my-server.com; lines=5"
+ *   $ ssh <user>@<server> "last -n <lines> reboot"
+ * Each <name> becomes a span.v[data-var]; src/scripts/prose.ts replaces it with a field.
+ * The value after "=" is an example, shown in the field's tooltip.
  */
 interface CommandVar {
   name: string;
@@ -101,11 +101,11 @@ function parseVars(meta: string): CommandVar[] {
     });
 }
 
-// Marqueur neutre pour la coloration (un <nom> serait lu comme une redirection en bash).
+// Neutral marker for highlighting (a <name> would be read as a redirection in bash).
 const marker = (index: number) => `__var${index}__`;
 const MARKER_RE = /__var(\d+)__/g;
 
-/** Remplace les marqueurs restés dans le texte par des span.v[data-var]. */
+/** Turns the markers left in the highlighted text into span.v[data-var]. */
 function wrapVars(node: Element, vars: CommandVar[]): void {
   node.children = node.children.flatMap((child): ElementContent[] => {
     if (child.type === 'element') {
@@ -161,7 +161,7 @@ export function codeBlocks(): ShikiTransformer {
       }
     },
     pre(node) {
-      // Les couleurs viennent du CSS (variables) : on retire le style en ligne de Shiki.
+      // Colors come from CSS variables: drop Shiki's inline style.
       delete node.properties.style;
     },
     root(root) {
@@ -186,7 +186,7 @@ export function codeBlocks(): ShikiTransformer {
         },
       ];
       if (!NO_COPY_LANGS.has(lang) && title !== 'output') {
-        // Libellé posé côté client (FR/EN) ; caché sans JavaScript.
+        // Label set client-side (FR/EN); hidden without JavaScript.
         bar.push({
           type: 'element',
           tagName: 'button',

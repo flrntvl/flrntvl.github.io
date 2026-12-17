@@ -1,7 +1,7 @@
 ---
 /*
- * Menu plein écran (écran étroit) : navigation en grands liens, Thème, Style, Langue,
- * liens sociaux. Ouvert par le bouton ☰ de l'en-tête ; fermé par ✕, Échap ou un lien.
+ * Full-screen menu (narrow screen): navigation as large links, Theme, Language, social links.
+ * Opened by the header's ☰ button; closed by ✕, Escape or a link.
  */
 import Arrow from './icons/Arrow.astro';
 import { rssPath, social } from '../config';
@@ -190,7 +190,7 @@ const socials = [
     font-size: 16px;
   }
 
-  /* Contrôle Langue : mêmes formes que les contrôles Thème (AppearanceControls) */
+  /* Language control: same look as the Theme control (AppearanceControls); keep both in sync */
   .field {
     display: flex;
     flex-direction: column;
@@ -254,7 +254,7 @@ const socials = [
       openButton.setAttribute('aria-expanded', 'false');
       openButton.focus();
     });
-    // Le menu n'a de sens qu'en écran étroit : on le ferme si la fenêtre s'élargit.
+    // The menu is only meant for narrow screens: close it if the window gets wider.
     matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
       if (e.matches && menu.open) {
         menu.close();

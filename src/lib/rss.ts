@@ -1,6 +1,6 @@
 /*
- * Flux RSS 2.0 des articles d'une langue, généré sans dépendance.
- * Endpoints : src/pages/rss.xml.ts (FR) et src/pages/en/rss.xml.ts (EN).
+ * RSS 2.0 feed of the articles of one language, generated without a dependency.
+ * Endpoints: src/pages/rss.xml.ts (FR) and src/pages/en/rss.xml.ts (EN).
  */
 import { rssPath } from '../config';
 import type { Lang } from '../i18n/ui';

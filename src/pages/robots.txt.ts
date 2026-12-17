@@ -1,6 +1,6 @@
 /*
- * robots.txt : tout est ouvert à l'exploration ; indique où trouver le sitemap.
- * Les pages à ne pas indexer (404, « non traduit ») portent déjà <meta name="robots" content="noindex">.
+ * Nothing is disallowed: the pages not to index (404, missing translation) already carry
+ * <meta name="robots" content="noindex">.
  */
 import type { APIRoute } from 'astro';
 

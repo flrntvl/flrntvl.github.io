@@ -6,7 +6,6 @@
 import { fullName, social } from '../config';
 import { routes, type Lang } from '../i18n/ui';
 
-/** One JSON-LD object. */
 export type JsonLd = { '@context'?: string; '@type': string } & Record<string, unknown>;
 
 const context = 'https://schema.org';
@@ -94,7 +93,6 @@ export interface PostingInput {
   keywords?: string[];
 }
 
-/** An article of the blog. */
 export function blogPosting(site: URL, input: PostingInput): JsonLd {
   const { url, lang, headline, description, published, modified, keywords = [] } = input;
   return {

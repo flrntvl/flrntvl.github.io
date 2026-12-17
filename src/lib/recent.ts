@@ -1,7 +1,3 @@
-/*
- * Home feed: articles, projects and cheatsheets in one list, most recently changed first.
- */
-
 export type Kind = 'article' | 'project' | 'cheatsheet';
 
 export interface Dated {

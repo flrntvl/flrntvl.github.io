@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// L'intro contient {articles}, {projects} et {cheatsheets} : chacun devient un lien vers sa rubrique.
+// The intro contains {articles}, {projects} and {cheatsheets}: each becomes a link to its section.
 const links = {
   articles: { href: getPath('articles', lang), label: t('home.intro.articles') },
   projects: { href: getPath('projects', lang), label: t('home.intro.projects') },
@@ -40,7 +40,7 @@ const links = {
     font-weight: 500;
   }
 
-  /* La partie en italique commence toujours sur sa propre ligne. */
+  /* The italic part always starts on its own line. */
   .title .serif {
     display: block;
     letter-spacing: -0.02em;

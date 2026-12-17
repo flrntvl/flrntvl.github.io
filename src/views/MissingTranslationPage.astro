@@ -1,7 +1,7 @@
 ---
 /*
- * Page « disponible seulement en … » : servie à l'adresse qu'aurait la traduction,
- * quand un contenu n'existe que dans l'autre langue. Non indexée (noindex, pas de hreflang).
+ * "Only available in …" page: served at the address the translation would have, when a
+ * content only exists in the other language. Not indexed (noindex, no hreflang).
  */
 import Arrow from '../components/icons/Arrow.astro';
 import type { CollectionEntry } from 'astro:content';
@@ -13,9 +13,9 @@ import { getEntryPath, type Collection } from '../lib/content';
 
 interface Props {
   collection: Collection;
-  /** Le contenu original, dans l'autre langue. */
+  /** The original content, in the other language. */
   entry: CollectionEntry<Collection>;
-  /** Langue de cette page (celle dans laquelle le contenu manque). */
+  /** Language of this page (the one the content is missing in). */
   lang: Lang;
 }
 

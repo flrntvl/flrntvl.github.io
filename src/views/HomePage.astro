@@ -13,7 +13,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Un seul fil : articles, projets et fiches, du plus récemment modifié au plus ancien.
 const recent = await getRecent(lang, 8);
 ---
 

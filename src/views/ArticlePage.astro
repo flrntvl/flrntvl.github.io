@@ -29,7 +29,8 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label')
 
 const { path: alternatePath, translated } = await getAlternate('articles', entry);
 
-// Plus récent à gauche (« précédent » = plus ancien dans la lecture chronologique inverse).
+// The list is newest first, so its previous entry is the newer article. The pager follows
+// reading order instead: "Previous" (left) is the older article, "Next" (right) the newer one.
 const { prev: newer, next: older } = getNeighbours(await getArticles(lang), entry);
 
 const levels = ['debutant', 'intermediaire', 'avance'] as const;

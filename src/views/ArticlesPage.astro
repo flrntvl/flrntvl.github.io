@@ -16,12 +16,12 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const articles = await getArticles(lang);
 
-// Sujets : tous les tags, du plus fréquent au moins fréquent.
+// Topics: every tag, most used first.
 const counts = new Map<string, number>();
 articles.flatMap((a) => a.data.tags).forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1));
 const topics = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([tag]) => tag);
 
-// Groupes par année, de la plus récente à la plus ancienne.
+// One group per year, newest first (the articles are already sorted by date).
 const years = [...new Set(articles.map((a) => a.data.date.getUTCFullYear()))];
 ---
 
@@ -92,7 +92,7 @@ const years = [...new Set(articles.map((a) => a.data.date.getUTCFullYear()))];
 </style>
 
 <script>
-  // Filtres par sujet : visibles seulement avec JavaScript (sinon tout est affiché).
+  // Topic filters: shown only with JavaScript (without it, everything is listed).
   const group = document.querySelector<HTMLElement>('[data-topic-filters]');
   if (group) {
     group.hidden = false;

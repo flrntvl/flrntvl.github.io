@@ -1,6 +1,5 @@
 /*
- * Langues, routes et textes de l'interface.
- * FR est la langue par défaut (sans préfixe), EN est sous /en/.
+ * French is the default language (no prefix); English is under /en/.
  */
 
 export const languages = {
@@ -12,7 +11,6 @@ export type Lang = keyof typeof languages;
 
 export const defaultLang: Lang = 'fr';
 
-/** Chemins des sections, dans chaque langue. */
 export const routes = {
   home: { fr: '/', en: '/en/' },
   articles: { fr: '/articles/', en: '/en/articles/' },
@@ -96,7 +94,7 @@ export const ui = {
     'legal.updated': 'Dernière mise à jour\u00a0: 15\u00a0novembre 2026.',
     'home.title': 'Software engineer,',
     'home.title.accent': "je partage ici ce\u00a0que j'apprends.",
-    // {articles}, {projects} et {cheatsheets} deviennent des liens vers chaque rubrique.
+    // {articles}, {projects} and {cheatsheets} become links to each section.
     'home.intro': 'Des {articles}, les {projects} que je construis, et des {cheatsheets} à garder sous la main.',
     'home.intro.articles': 'articles techniques',
     'home.intro.projects': 'projets',

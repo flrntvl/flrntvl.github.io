@@ -84,13 +84,12 @@ svg {
   background: color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-/* Contour de focus bien visible au clavier */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* ---------- Utilitaires ---------- */
+/* ---------- Utilities ---------- */
 
 .body {
   font-family: var(--body);
@@ -122,7 +121,7 @@ svg {
   border: 0;
 }
 
-/* Lien « Aller au contenu » : visible seulement au focus */
+/* "Skip to content" link: visible only on focus */
 .skip-link {
   position: absolute;
   top: 8px;
@@ -184,7 +183,7 @@ a:focus-visible .icon-arrow-external {
   transform: translate(1.5px, -1.5px);
 }
 
-/* Raccourci clavier selon le système (data-os posé par le script anti-flash) */
+/* Keyboard shortcut for the OS (data-os set by the anti-flash script) */
 :root:not([data-os='other']) .kbd-other,
 :root[data-os='other'] .kbd-apple {
   display: none;
@@ -198,7 +197,7 @@ kbd {
   color: var(--muted);
 }
 
-/* Bouton d'en-tête (Rechercher, Thème) : 36 px à l'œil, zone cliquable étendue à 44 px */
+/* Header button (Search, Theme): 36 px to the eye, click area extended to 44 px */
 .hdr-btn {
   position: relative;
   display: flex;
@@ -225,7 +224,6 @@ kbd {
   border-color: var(--muted);
 }
 
-/* Conteneur de page */
 .container {
   max-width: 1120px;
   margin: 0 auto;
@@ -288,7 +286,7 @@ kbd {
   }
 }
 
-/* Libellé réservé aux lecteurs d'écran (utilisé aussi par les notes Markdown) */
+/* Screen-reader-only text (the class Markdown footnotes use) */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -301,7 +299,7 @@ kbd {
   border: 0;
 }
 
-/* L'attribut hidden l'emporte toujours sur les display des composants */
+/* The hidden attribute always wins over the components' display */
 [hidden] {
   display: none !important;
 }

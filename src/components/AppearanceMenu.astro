@@ -1,9 +1,9 @@
 ---
 /*
- * Bouton Thème de l'en-tête (desktop) : icône seule + petit menu Appareil / Clair / Sombre.
- * L'icône montre le thème affiché (soleil en clair, lune en sombre), posée en CSS
- * d'après data-theme : pas de JS, pas de saut au chargement.
- * Les contrôles eux-mêmes sont dans AppearanceControls.astro.
+ * Theme button of the header (desktop): icon only, plus a small Device / Light / Dark menu.
+ * The icon shows the theme on screen (sun in light, moon in dark), picked in CSS from
+ * data-theme: no JS, no jump on load.
+ * The controls themselves are in AppearanceControls.astro.
  */
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -77,7 +77,7 @@ const t = useTranslations(lang);
     justify-content: center;
   }
 
-  /* Zone cliquable 44 × 44 autour du bouton de 36 px */
+  /* Click area around the 36 px button: 44 px high, 42 px wide (the insets start inside its 1 px border) */
   .trigger::after {
     inset: -5px -4px;
   }
@@ -139,14 +139,13 @@ const t = useTranslations(lang);
 
     trigger.addEventListener('click', () => (panel.hidden ? open() : close()));
 
-    // Un choix fait ferme le menu (le thème est appliqué par appearance-controls.ts).
+    // Picking a choice closes the menu (appearance-controls.ts applies the theme).
     panel.addEventListener('click', (event) => {
       if ((event.target as Element).closest('[data-theme-pref]')) {
         close();
       }
     });
 
-    // Flèches haut / bas : passer d'un choix à l'autre.
     panel.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
         return;
@@ -161,7 +160,7 @@ const t = useTranslations(lang);
       items[(index + step + items.length) % items.length].focus();
     });
 
-    // Échap ferme le menu et rend le focus au bouton.
+    // Escape closes the menu and gives the focus back to the button.
     root.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !panel.hidden) {
         event.stopPropagation();
@@ -169,7 +168,7 @@ const t = useTranslations(lang);
       }
     });
 
-    // Clic à l'extérieur ou focus qui sort du menu : on ferme sans voler le focus.
+    // Click outside or focus leaving the menu: close without stealing the focus.
     document.addEventListener('pointerdown', (event) => {
       if (!root.contains(event.target as Node)) {
         close(false);

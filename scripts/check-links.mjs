@@ -24,7 +24,6 @@ if (!existsSync(root)) {
   process.exit(1);
 }
 
-/** All files in a directory, recursively. */
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
@@ -71,7 +70,6 @@ const decodeEntities = (text) =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>');
 
-/** URLs extracted from a file, depending on its type. */
 function extractUrls(file, text) {
   const ext = extname(file);
   const urls = [];

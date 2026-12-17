@@ -1,9 +1,9 @@
 /*
- * Améliorations du contenu Markdown, côté client :
- * - commandes avec variables (cheatsheets) : chaque <nom> devient un champ dans la commande ;
- * - boutons « copier » des blocs de code (la commande complétée pour les blocs à variables) ;
- * - schémas Mermaid, chargés seulement si la page en contient,
- *   aux couleurs du site et redessinés quand le thème change.
+ * Client-side enhancements of Markdown content:
+ * - commands with variables (cheatsheets): each <name> becomes a field in the command;
+ * - "copy" buttons of code blocks (the filled-in command for blocks with variables);
+ * - Mermaid diagrams, loaded only if the page has some,
+ *   in the site's colors and redrawn when the theme changes.
  */
 
 const labels = {
@@ -25,8 +25,6 @@ const labels = {
   },
 };
 const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
-
-/* ---------- Commandes avec variables ---------- */
 
 function setupVariables(): void {
   const blocks = document.querySelectorAll<HTMLElement>('.cb[data-vars]');
@@ -119,8 +117,6 @@ function setupVariables(): void {
   });
 }
 
-/* ---------- Copier ---------- */
-
 function setupCopyButtons(): void {
   document.querySelectorAll<HTMLButtonElement>('.cb [data-copy]').forEach((button) => {
     const code = button.closest('.cb')?.querySelector('pre code');
@@ -135,7 +131,7 @@ function setupCopyButtons(): void {
 
     let timer: number | undefined;
     button.addEventListener('click', async () => {
-      // Le « $ » des commandes n'est pas copié.
+      // The "$ " of commands is not copied.
       const clone = code.cloneNode(true) as HTMLElement;
       clone.querySelectorAll('.prompt').forEach((el) => el.remove());
       // Fields: their value, or <name> while empty.
@@ -159,15 +155,13 @@ function setupCopyButtons(): void {
   });
 }
 
-/* ---------- Mermaid ---------- */
-
 async function setupDiagrams(): Promise<void> {
   const blocks = document.querySelectorAll<HTMLElement>('pre > code.language-mermaid');
   if (blocks.length === 0) {
     return;
   }
 
-  // Remplace chaque bloc de code par un conteneur (cadre + zone défilante) qui garde la source.
+  // Replace each code block with a container (frame + scroll area) that keeps the source for redraws.
   const diagrams = [...blocks].map((code) => {
     const frame = document.createElement('div');
     frame.className = 'diagram';
@@ -177,7 +171,7 @@ async function setupDiagrams(): Promise<void> {
     frame.append(figure);
     code.parentElement!.replaceWith(frame);
 
-    // Ombre à gauche / à droite quand une partie du schéma est cachée de ce côté.
+    // Fade on the left / right when part of the diagram is hidden on that side.
     const updateEdges = () => {
       const max = figure.scrollWidth - figure.clientWidth;
       frame.classList.toggle('more-left', figure.scrollLeft > 1);
@@ -199,7 +193,7 @@ async function setupDiagrams(): Promise<void> {
       securityLevel: 'strict',
       theme: 'base',
       fontFamily: v('--code'),
-      // Taille réelle (lisible) plutôt que réduite à la largeur : le conteneur défile si besoin.
+      // Actual (readable) size rather than shrunk to the width: the container scrolls if needed.
       flowchart: { useMaxWidth: false, nodeSpacing: 28, rankSpacing: 32, diagramPadding: 4 },
       themeVariables: {
         fontFamily: v('--code'),
@@ -230,7 +224,7 @@ async function setupDiagrams(): Promise<void> {
 
   await render();
 
-  // Thème modifié (menu, raccourci, appareil en mode « auto ») : on redessine.
+  // Theme changed (menu, shortcut, device in "auto" mode): redraw.
   new MutationObserver(render).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme'],

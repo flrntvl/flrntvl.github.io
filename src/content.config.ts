@@ -1,7 +1,5 @@
 /*
- * Content Collections : articles, projets et cheatsheets.
- * Un dossier par langue (fr/, en/) ; les traductions d'un même contenu
- * partagent la même translationKey.
+ * One folder per language (fr/, en/); translations of the same content share a translationKey.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
@@ -72,8 +70,8 @@ export const cheatsheetCategories = ['Shell', 'Git', 'Symfony', 'Laravel', 'Dock
 const cheatsheets = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/cheatsheets' }),
   schema: z.object({
-    title: z.string(), // la tâche, ex. « Connaître la date du dernier redémarrage »
-    command: z.string().optional(), // si une même commande vaut pour tous les OS, ex. « last reboot »
+    title: z.string(), // the task, e.g. "Clear terminal history"
+    command: z.string().optional(), // when one command works on every OS, e.g. `last reboot`
     description: z.string(),
     lang,
     translationKey: z.string(),
@@ -89,7 +87,7 @@ const cheatsheets = defineCollection({
     verifiedAt: z.coerce.date().optional(), // when the commands were last tested
     destructive: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
-    seeAlso: z.array(z.string()).default([]), // translationKey d'autres fiches
+    seeAlso: z.array(z.string()).default([]), // translationKeys of other cheatsheets
     draft: z.boolean().default(false),
   }),
 });

@@ -17,11 +17,11 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  /** Chemin de la page dans l'autre langue (sinon correspondance automatique). */
+  /** Path of the page in the other language (matched automatically otherwise). */
   alternatePath?: string;
-  /** false : l'autre langue n'est pas une vraie traduction (pas de hreflang). */
+  /** false: the other language is not a real translation (no hreflang). */
   translated?: boolean;
-  /** Page à ne pas indexer (404, « non traduit »). */
+  /** Page not to be indexed (404, missing translation). */
   noindex?: boolean;
   /**
    * Image shown when a link to the page is shared; the site's default image otherwise.
@@ -54,7 +54,7 @@ const {
   hasOwnPath = true,
   structuredData = [],
 } = Astro.props;
-// Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Software engineer ».
+// Without a title (home page): full name and role, e.g. "Florent Val — Software engineer".
 // The full name ends every other title too, for searches on it (site.name, the first name
 // alone, is only the header logo).
 const pageTitle = title ? `${title} — ${fullName}` : `${fullName} — ${t('site.role')}`;
@@ -63,11 +63,11 @@ const otherPath =
   alternatePath ?? (currentPath ? getAlternatePath(currentPath, otherLang) : getPath('home', otherLang));
 const isHome = ['/', '/en/'].includes(Astro.url.pathname);
 
-// Nom du site affiché par Google au-dessus du lien. Google ne le lit que sur la page
-// d'accueil du domaine, d'où sa seule présence sur « / ».
+// Site name shown by Google above the link. Google only reads it on the domain's home page,
+// hence only on "/".
 const jsonLd = noindex ? [] : [...(Astro.url.pathname === '/' ? [website(Astro.site!, lang)] : []), ...structuredData];
 
-// URL absolues pour canonical / hreflang (site défini dans astro.config.mjs).
+// Absolute URLs for canonical / hreflang (`site` is set in astro.config.mjs).
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const alternates = translated ? { [lang]: canonical, [otherLang]: new URL(otherPath, Astro.site).href } : undefined;
 
@@ -137,8 +137,8 @@ const previewTags = previewImage
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 
-    <!-- Seules les graisses du texte et des titres sont préchargées ;
-         Newsreader ne sert qu'au titre de l'accueil. -->
+    <!-- Only the text and heading weights are preloaded;
+         Newsreader is only used for the home page title. -->
     <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 500 }]} />
     <Font cssVariable="--font-newsreader" preload={isHome} />
     <Font cssVariable="--font-geist-mono" />

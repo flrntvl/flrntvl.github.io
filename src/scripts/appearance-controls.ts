@@ -1,6 +1,6 @@
 /*
- * Boutons Thème ([data-theme-pref]) de toute la page : appliquent la préférence et restent
- * synchronisés (menu Thème de l'en-tête, menu mobile, raccourci t, commandes de la recherche).
+ * Theme buttons ([data-theme-pref]) of the whole page: apply the preference and stay in sync
+ * (header Theme menu, mobile menu, t shortcut, search commands).
  */
 import { APPEARANCE_EVENT, getThemePref, setThemePref, type ThemePref } from './appearance';
 

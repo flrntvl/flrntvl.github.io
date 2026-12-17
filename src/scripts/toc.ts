@@ -1,11 +1,11 @@
 /*
- * Sommaire « Sur cette page » (articles, cheatsheets) : marque la section en cours de lecture
- * avec aria-current="location". Sans JavaScript, le sommaire reste une simple liste de liens.
+ * "On this page" table of contents (articles, cheatsheets): marks the section being read
+ * with aria-current="location". Without JavaScript, it stays a plain list of links.
  *
- * Section en cours : la dernière dont le titre est passé tout en haut de l'écran (seuil de 96 px,
- * pour qu'un clic dans le sommaire, qui place le titre à 24 px, allume bien la section visée
- * même si elle est courte et que la suivante apparaît juste en dessous).
- * En bas de page, la dernière section, pour qu'une section courte (« Notes ») puisse s'allumer.
+ * Current section: the last one whose heading has passed the top of the screen (96 px threshold,
+ * so that a click in the table of contents, which puts the heading at 24 px, lights up the target
+ * section even when it is short and the next one shows just below it).
+ * At the bottom of the page, the last section, so that a short section ("Notes") can light up.
  */
 
 function setupTocSpy(): void {
@@ -56,7 +56,7 @@ function setupTocSpy(): void {
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
-  // Les schémas Mermaid et les champs des commandes à variables changent la hauteur de la page.
+  // Mermaid diagrams and the fields of commands with variables change the page height.
   new ResizeObserver(schedule).observe(document.body);
   update();
 }

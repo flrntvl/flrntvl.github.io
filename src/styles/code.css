@@ -1,9 +1,9 @@
 /*
- * Blocs de code (Shiki + transformer src/markdown/code-blocks.ts),
- * notes de bas de page (src/markdown/footnotes.ts) et schémas Mermaid.
+ * Code blocks (Shiki + transformer src/markdown/code-blocks.ts),
+ * footnotes (src/markdown/footnotes.ts) and Mermaid diagrams.
  */
 
-/* ---------- Blocs de code ---------- */
+/* ---------- Code blocks ---------- */
 
 .cb {
   margin: 0 0 20px;
@@ -73,7 +73,7 @@
   padding: 0 16px;
 }
 
-/* Lignes surlignées : ```yaml {7-11} */
+/* Highlighted lines: ```yaml {7-11} */
 .cb .line.hl {
   background: color-mix(in srgb, var(--fg) 7%, transparent);
 }
@@ -93,16 +93,16 @@
   }
 }
 
-/* « $ » des commandes : visible, jamais copié ni sélectionné */
+/* "$ " of commands: visible, never copied or selected */
 .cb .prompt {
   color: var(--muted);
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* ---------- Notes de bas de page ---------- */
+/* ---------- Footnotes ---------- */
 
-/* Appel de note dans le texte : ¹ */
+/* Footnote reference in the text: ¹ */
 .prose sup:has(> a[data-footnote-ref]) {
   line-height: 0;
 }
@@ -154,14 +154,13 @@
   margin: 0;
 }
 
-/* Lien retour ↩ */
 .prose a[data-footnote-backref] {
   margin-left: 4px;
   color: var(--muted);
   text-decoration: none;
 }
 
-/* Cible du lien (note ou appel) : un peu d'air au-dessus et un léger repère */
+/* Link target (note or reference): some room above and a light highlight */
 .prose [id^='user-content-fn'] {
   scroll-margin-top: 96px;
 }
@@ -171,7 +170,7 @@
   background: color-mix(in srgb, var(--fg) 7%, transparent);
 }
 
-/* ---------- Schémas Mermaid ---------- */
+/* ---------- Mermaid diagrams ---------- */
 
 .diagram {
   position: relative;
@@ -184,7 +183,7 @@
 .diagram-scroll {
   padding: 24px 20px;
   overflow-x: auto;
-  /* Barre toujours visible (sinon masquée sur macOS tant qu'on ne défile pas) */
+  /* Scrollbar always visible (otherwise hidden on macOS until scrolling) */
   scrollbar-width: thin;
   scrollbar-color: var(--muted) transparent;
 }
@@ -195,7 +194,7 @@
   margin: 0 auto;
 }
 
-/* Ombres sur les bords quand une partie du schéma est cachée (classes posées par prose.ts) */
+/* Fades on the edges when part of the diagram is hidden (classes set by prose.ts) */
 .diagram::before,
 .diagram::after {
   content: '';
@@ -224,7 +223,7 @@
   opacity: 1;
 }
 
-/* Avant le rendu (ou sans JavaScript) : le code source reste lisible */
+/* Before rendering (or without JavaScript): the source stays readable */
 .prose pre:has(> code.language-mermaid) {
   margin: 0 0 20px;
   padding: 18px 16px;
@@ -236,7 +235,7 @@
   color: var(--muted);
 }
 
-/* ---------- Commandes avec variables (cheatsheets) ---------- */
+/* ---------- Commands with variables (cheatsheets) ---------- */
 
 /* Without JavaScript: <name> in grey, dashed underline */
 .cb pre .v {

@@ -1,7 +1,7 @@
 ---
 /*
- * Fenêtre d'aide des raccourcis clavier (touche « ? » ou lien du pied de page).
- * Les raccourcis eux-mêmes sont dans src/scripts/shortcuts.ts.
+ * Keyboard shortcuts help dialog ("?" key or the footer button).
+ * The shortcuts themselves are in src/scripts/shortcuts.ts.
  */
 import { routes, type Lang, type RouteKey } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -13,7 +13,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Chemins des sections pour « g » puis une lettre.
+// Section paths for "g" then a letter (read by the script).
 const paths = Object.fromEntries((Object.keys(routes) as RouteKey[]).map((key) => [key, routes[key][lang]]));
 
 const goKeys: { key: string; label: string }[] = [

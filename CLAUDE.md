@@ -60,11 +60,12 @@ bilingual: French at the root, English under `/en/`, with translated URLs where 
 - Prettier formats the code (`.prettierrc.json`: single quotes, 120 columns); Markdown is not
   formatted (`.prettierignore`). ESLint (`eslint.config.js`) checks the rest, including braces
   on every `if`/`else`/`for`/`while` (`curly: all`). Run `npm run format` after a change.
+- Comments say why, not what: a reason, a constraint, a workaround, a link to a reference.
+  No comment that repeats what the code already says.
 
 ## Languages
 
-- Code, new comments, test names, workflow names and commit messages: **English**.
-  Existing comments under `src/` are in French: leave them unless asked.
+- Code, comments, test names, workflow names and commit messages: **English**.
 - Site content and UI exist in **French and English**. UI strings live in `src/i18n/ui.ts`
   (both languages, same keys); routes in `routes` there (`/projets/` ↔ `/en/projects/`).
 

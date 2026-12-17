@@ -10,8 +10,8 @@ import DotList from '../ui/DotList.astro';
 interface Props {
   entry: CollectionEntry<'cheatsheets'>;
   /**
-   * Liste des fiches : titre, commande, description, puis les OS et le temps de lecture.
-   * Sinon (accueil) : titre et commande sur une ligne.
+   * Cheatsheet list: title, command, description, then the warning, systems and reading time.
+   * Otherwise: title and command on one line (no page uses it at the moment).
    */
   stacked?: boolean;
 }

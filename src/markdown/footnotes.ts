@@ -1,7 +1,7 @@
 /*
- * Plugin Sätteri (hast) : notes de bas de page [^nom] dans la langue de la page.
- * Le Markdown génère déjà les liens aller (appel → note) et retour (note → appel) ;
- * ce plugin rend le titre « Notes » visible et traduit les libellés, générés en anglais.
+ * Sätteri (hast) plugin: footnotes [^name] in the page's language.
+ * Markdown already generates the links to the note and back to the reference;
+ * this plugin makes the "Notes" heading visible and translates the labels, generated in English.
  */
 import type { Element } from 'hast';
 
@@ -19,7 +19,7 @@ type Ctx = {
 const prop = (node: Element, name: string) =>
   node.properties?.[name] ?? node.properties?.[name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)];
 
-/** Langue du fichier de contenu : …/content/<collection>/en/… → en, sinon fr. */
+/** Language of the content file: …/content/<collection>/en/… → en, otherwise fr. */
 const langOf = (ctx: Ctx) => (ctx.fileURL?.pathname.includes('/en/') ? 'en' : 'fr');
 
 export function footnotes() {

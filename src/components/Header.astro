@@ -8,7 +8,6 @@ interface Props {
   lang: Lang;
   /** Address of this page, or null if it has none (404): see Base.astro. */
   currentPath: string | null;
-  /** Chemin de la page dans l'autre langue. */
   alternatePath: string;
 }
 
@@ -94,7 +93,7 @@ const nav: { key: RouteKey; label: UiKey }[] = [
       <AppearanceMenu lang={lang} />
     </div>
 
-    <!-- Écran étroit : loupe (recherche plein écran) et menu ☰ -->
+    <!-- Narrow screen: search icon (full-screen search) and ☰ menu -->
     <div class="mobile-tools">
       <button type="button" class="icon-btn" aria-label={t('search.open')} data-search-open>
         <svg
@@ -250,7 +249,7 @@ const nav: { key: RouteKey; label: UiKey }[] = [
     background: var(--surface);
   }
 
-  /* Sous 1080 px : logo · loupe · menu ☰ */
+  /* Up to 1080 px: logo · search icon · ☰ menu */
   @media (max-width: 1080px) {
     .bar {
       flex-wrap: nowrap;

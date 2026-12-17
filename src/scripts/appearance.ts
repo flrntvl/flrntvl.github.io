@@ -1,8 +1,8 @@
 /*
- * Préférence de thème (auto / clair / sombre), mémorisée dans localStorage.
- * L'application initiale est faite par le script inline de <head> (AppearanceScript.astro),
- * avant le premier affichage ; ce module sert aux contrôles côté client (menu Thème, raccourcis…).
- * Les clés et la logique de résolution doivent rester identiques à celles du script inline.
+ * Theme preference (auto / light / dark), stored in localStorage.
+ * The inline <head> script (AppearanceScript.astro) applies it before the first paint;
+ * this module serves the client-side controls (Theme menu, shortcuts…).
+ * Keys and resolution logic must stay identical to the inline script's.
  */
 
 export type ThemePref = 'auto' | 'light' | 'dark';
@@ -24,7 +24,7 @@ function write(key: string, value: string): void {
   try {
     localStorage.setItem(key, value);
   } catch {
-    // Stockage indisponible (navigation privée…) : le réglage vaut pour la page en cours.
+    // Storage unavailable (private mode…): the setting only lasts for the current page.
   }
 }
 
@@ -33,7 +33,7 @@ export function getThemePref(): ThemePref {
   return value === 'light' || value === 'dark' ? value : 'auto';
 }
 
-/** Thème réellement affiché, une fois « auto » résolu. */
+/** Theme actually shown, once "auto" is resolved. */
 export function getResolvedTheme(): 'light' | 'dark' {
   return root.dataset.theme === 'dark' ? 'dark' : 'light';
 }
@@ -48,14 +48,14 @@ export function toggleTheme(): void {
   setThemePref(getResolvedTheme() === 'dark' ? 'light' : 'dark');
 }
 
-/** Événement émis à chaque changement, pour que les contrôles se mettent à jour. */
+/** Dispatched on every change, so the controls update. */
 export const APPEARANCE_EVENT = 'appearance-change';
 
 function notify(): void {
   document.dispatchEvent(new CustomEvent(APPEARANCE_EVENT));
 }
 
-// En mode « auto », le script inline met déjà data-theme à jour ; on prévient les contrôles.
+// In "auto" mode, the inline script already updates data-theme; only notify the controls.
 darkQuery.addEventListener('change', () => {
   if (getThemePref() === 'auto') {
     notify();
