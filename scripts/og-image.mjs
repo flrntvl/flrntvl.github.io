@@ -44,7 +44,6 @@ if (fontFaces.length === 0) {
 }
 
 const tokens = readFileSync('src/styles/tokens.css', 'utf8');
-// The favicon, drawn larger: same mark as in the browser tab.
 const logo = readFileSync('public/favicon.svg', 'utf8');
 
 const html = `<!doctype html>

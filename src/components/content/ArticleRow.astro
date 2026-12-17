@@ -8,7 +8,7 @@ import Tags from '../ui/Tags.astro';
 
 interface Props {
   entry: CollectionEntry<'articles'>;
-  /** Affiche le niveau et les tags (liste des articles). */
+  /** Shows the level, reading time and tags (article list). */
   detailed?: boolean;
 }
 
@@ -22,17 +22,14 @@ const t = useTranslations(lang);
   <span class="row-main">
     <span class="row-title body">{title}</span>
     <span class="row-sub body muted">{description}</span>
-    {
-      detailed && (
-        <span class="row-meta code muted">
-          <span>{t(`level.${level}`)}</span>
-          {' · '}
-          <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
-          {tags.length > 0 && ' · '}
-          <Tags tags={tags} />
-        </span>
-      )
-    }
+    {detailed && (
+      <span class="row-meta code muted">
+        <span>{t(`level.${level}`)}</span>
+        {' · '}
+        <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
+        {tags.length > 0 && ' · '}
+        <Tags tags={tags} />
+      </span>
+    )}
   </span>
 </a>
-

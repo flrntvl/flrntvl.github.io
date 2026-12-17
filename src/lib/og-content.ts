@@ -56,7 +56,9 @@ export function ogImageOf(collection: Collection, entry: Entry): { src: ImageMet
   const { title } = entry.data;
   const coverAlt = collection === 'projects' ? (entry as Project).data.coverAlt : undefined;
   const cover = sharedCover(collection, entry);
-  if (cover) return { src: cover, alt: coverAlt || title };
+  if (cover) {
+    return { src: cover, alt: coverAlt || title };
+  }
   const input = ogInputOf(collection, entry);
   const alt = `${title} — ${input.kind}, flrntvl.dev`;
   return {
@@ -77,7 +79,9 @@ export async function allOgImages(): Promise<{ path: string; input: OgImageInput
     for (const [collection, list] of lists) {
       for (const entry of await list(lang)) {
         const { src } = ogImageOf(collection, entry);
-        if (typeof src === 'string') images.push({ path: src, input: ogInputOf(collection, entry) });
+        if (typeof src === 'string') {
+          images.push({ path: src, input: ogInputOf(collection, entry) });
+        }
       }
     }
   }

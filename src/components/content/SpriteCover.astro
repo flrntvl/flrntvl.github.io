@@ -27,17 +27,15 @@ const { sprites, alt } = Astro.props;
 ---
 
 <div class="sprites" role="img" aria-label={alt}>
-  {
-    sprites.map((s) => (
-      <div class="pet">
-        <span
-          class="sprite"
-          style={`--sheet: url(${s.sheet.src}); --row: ${s.row}; --frames: ${s.frames}; --dur: ${s.duration}ms`}
-        />
-        <span class="caption">{s.caption}</span>
-      </div>
-    ))
-  }
+  {sprites.map((s) => (
+    <div class="pet">
+      <span
+        class="sprite"
+        style={`--sheet: url(${s.sheet.src}); --row: ${s.row}; --frames: ${s.frames}; --dur: ${s.duration}ms`}
+      />
+      <span class="caption">{s.caption}</span>
+    </div>
+  ))}
 </div>
 
 <style>
@@ -59,7 +57,7 @@ const { sprites, alt } = Astro.props;
     gap: 14px;
   }
 
-  /* One cell of the sheet, scaled with whole pixels kept sharp; the animation slides along its row. */
+  /* One cell of the sheet, scaled with sharp pixels (pixelated); the animation slides along its row. */
   .sprite {
     --w: calc(192px * var(--scale));
     --h: calc(208px * var(--scale));

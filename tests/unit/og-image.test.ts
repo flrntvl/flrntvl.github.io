@@ -49,7 +49,9 @@ describe('coverFits', () => {
 async function colorsIn(png: Buffer, region: { left: number; top: number; width: number; height: number }) {
   const { data, info } = await sharp(png).extract(region).raw().toBuffer({ resolveWithObject: true });
   const colors = new Set<string>();
-  for (let i = 0; i < data.length; i += info.channels) colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+  for (let i = 0; i < data.length; i += info.channels) {
+    colors.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+  }
   return [...colors];
 }
 
@@ -75,7 +77,9 @@ describe('renderOgImage', () => {
 
   it('keeps a long title and description inside the margins', async () => {
     const png = await renderOgImage(longInput);
-    for (const region of margins) expect(await colorsIn(png, region), JSON.stringify(region)).toEqual([BG]);
+    for (const region of margins) {
+      expect(await colorsIn(png, region), JSON.stringify(region)).toEqual([BG]);
+    }
   });
 });
 
@@ -106,6 +110,8 @@ describe('renderOgImage with pets', () => {
 
   it('keeps a long title, the description and the pets inside the margins', async () => {
     const png = await renderOgImage({ ...longInput, pets: pets() });
-    for (const region of margins) expect(await colorsIn(png, region), JSON.stringify(region)).toEqual([BG]);
+    for (const region of margins) {
+      expect(await colorsIn(png, region), JSON.stringify(region)).toEqual([BG]);
+    }
   });
 });

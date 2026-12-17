@@ -1,16 +1,15 @@
 /*
- * Sitemap XML du site, généré sans dépendance.
- * Endpoint : src/pages/sitemap.xml.ts (annoncé dans robots.txt).
+ * XML sitemap, generated without a dependency. Endpoint: src/pages/sitemap.xml.ts (listed
+ * in robots.txt).
  *
- * Contient les sections et les contenus publiés des deux langues, avec leurs
- * équivalents hreflang. Les pages « disponible seulement en … » et la 404 n'y
- * figurent pas : elles sont en noindex.
+ * Lists the sections and the published contents of both languages, with their hreflang
+ * alternates. The "only available in …" pages and the 404 are left out: they are noindex.
  */
 import type { CollectionEntry } from 'astro:content';
 import { defaultLang, languages, routes, type Lang } from '../i18n/ui';
 import { getArticles, getCheatsheets, getEntryPath, getProjects, type Collection } from './content';
 
-/** Une page et ses versions par langue (chemins relatifs à la racine du site). */
+/** A page and its version in each language (paths from the site root). */
 interface Page {
   versions: Partial<Record<Lang, string>>;
   lastmod?: Partial<Record<Lang, Date>>;
@@ -26,7 +25,7 @@ function lastmodOf(entry: CollectionEntry<Collection>): Date | undefined {
   return entry.data.updated ?? entry.data.date;
 }
 
-/** Contenus d'une collection, regroupés par traduction (même translationKey). */
+/** Contents of a collection, grouped by translation (same translationKey). */
 async function contentPages(
   collection: Collection,
   list: (lang: Lang) => Promise<CollectionEntry<Collection>[]>,
@@ -44,11 +43,12 @@ async function contentPages(
 }
 
 export async function sitemapResponse(site: URL | undefined): Promise<Response> {
-  if (!site) throw new Error('`site` doit être défini dans astro.config.mjs pour générer le sitemap.');
+  if (!site) {
+    throw new Error('`site` must be set in astro.config.mjs to generate the sitemap.');
+  }
   const url = (path: string) => escapeXml(new URL(path, site).href);
 
   const pages: Page[] = [
-    // Sections : traduites dans toutes les langues.
     ...Object.values(routes).map((paths) => ({ versions: { ...paths } })),
     ...(await contentPages('articles', getArticles)),
     ...(await contentPages('projects', getProjects)),
@@ -57,7 +57,6 @@ export async function sitemapResponse(site: URL | undefined): Promise<Response> 
 
   const entries = pages.flatMap(({ versions, lastmod }) => {
     const available = langs.filter((lang) => versions[lang]);
-    // hreflang seulement quand la page existe dans plusieurs langues.
     const alternates =
       available.length > 1
         ? [

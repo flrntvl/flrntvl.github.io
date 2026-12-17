@@ -1,22 +1,20 @@
 import { defaultLang, languages, routes, ui, type Lang, type RouteKey, type UiKey } from './ui';
 
-/** Langue d'une page, d'après son URL (/en/… → en, sinon fr). */
+/** /en/… → en, anything else → fr. */
 export function getLangFromUrl(url: URL): Lang {
   const [, first] = url.pathname.split('/');
   return first in languages ? (first as Lang) : defaultLang;
 }
 
-/** Fonction de traduction pour une langue : t('nav.articles'). */
 export function useTranslations(lang: Lang) {
   return (key: UiKey): string => ui[lang][key] ?? ui[defaultLang][key];
 }
 
-/** Chemin d'une section dans une langue : getPath('projects', 'en') → /en/projects/ */
 export function getPath(key: RouteKey, lang: Lang): string {
   return routes[key][lang];
 }
 
-/** Section à laquelle appartient un chemin (la plus spécifique), ou undefined. */
+/** Section a path belongs to: the most specific match, since every path also starts with the home's /. */
 export function getRouteKey(pathname: string): RouteKey | undefined {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
   let match: RouteKey | undefined;
@@ -33,13 +31,15 @@ export function getRouteKey(pathname: string): RouteKey | undefined {
 }
 
 /**
- * Même page dans une autre langue.
- * Pour une section, renvoie la section équivalente ; pour une page de contenu (slug),
- * garde le slug. Les traductions réelles (translationKey) seront branchées à l'étape i18n.
+ * Same page in another language: the matching section, with the same slug for a content
+ * page. Content pages pass their own path instead, from getAlternate() (src/lib/content.ts),
+ * which follows the translationKey.
  */
 export function getAlternatePath(pathname: string, target: Lang): string {
   const key = getRouteKey(pathname);
-  if (!key) return routes.home[target];
+  if (!key) {
+    return routes.home[target];
+  }
 
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
   const current = Object.values(routes[key]).find((prefix) => path.startsWith(prefix)) ?? '';

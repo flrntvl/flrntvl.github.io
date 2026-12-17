@@ -96,48 +96,42 @@ const profile = profilePage(Astro.site!, {
     </div>
 
     <div class="body bio">
-      {
-        bio.map((segments) => (
-          <p>
-            {segments.map(({ text, href }) =>
-              href ? (
-                <a href={href} class="text-link">
-                  {text}
-                </a>
-              ) : (
-                text
-              ),
-            )}
-          </p>
-        ))
-      }
+      {bio.map((segments) => (
+        <p>
+          {segments.map(({ text, href }) =>
+            href ? (
+              <a href={href} class="text-link">
+                {text}
+              </a>
+            ) : (
+              text
+            ),
+          )}
+        </p>
+      ))}
     </div>
 
     <section class="block">
       <h2 class="sh">{t('about.uses')}</h2>
       <dl class="list">
-        {
-          uses.map((item) => (
-            <div class="stack">
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))
-        }
+        {uses.map((item) => (
+          <div class="stack">
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
       </dl>
     </section>
 
     <section class="block">
       <h2 class="sh">{t('about.contact')}</h2>
       <div class="list">
-        {
-          contacts.map((item) => (
-            <a href={item.href} class="contact">
-              <span>{item.label}</span>
-              <span class="muted code handle link-underline">{item.value}</span>
-            </a>
-          ))
-        }
+        {contacts.map((item) => (
+          <a href={item.href} class="contact">
+            <span>{item.label}</span>
+            <span class="muted code handle link-underline">{item.value}</span>
+          </a>
+        ))}
       </div>
     </section>
   </div>

@@ -1,5 +1,4 @@
 ---
-/* Date : « 14 oct. 2026 » (attribut datetime au format ISO). */
 import type { Lang } from '../../i18n/ui';
 import { formatDate, isoDate } from '../../lib/format';
 
@@ -12,4 +11,6 @@ interface Props {
 const { date, lang, class: className } = Astro.props;
 ---
 
-<time datetime={isoDate(date)} class={className}>{formatDate(date, lang)}</time>
+<time datetime={isoDate(date)} class={className}>
+  {formatDate(date, lang)}
+</time>

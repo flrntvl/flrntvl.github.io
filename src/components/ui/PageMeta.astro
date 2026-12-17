@@ -27,35 +27,35 @@ const extra = Astro.slots.has('default') ? (await Astro.slots.render('default'))
 ---
 
 <div class="meta muted" data-pagefind-ignore>
-  {
-    date ? (
-      <span>
-        {t('common.publishedOn')} <DateText date={date} lang={lang} />
+  {date ? (
+    <span>
+      {t('common.publishedOn')} <DateText date={date} lang={lang} />
+    </span>
+  ) : (
+    year && <span>{year}</span>
+  )}
+  {updated && (
+    <>
+      <span class="sep" aria-hidden="true">
+        ·
       </span>
-    ) : (
-      year && <span>{year}</span>
-    )
-  }
-  {
-    updated && (
-      <>
-        <span class="sep" aria-hidden="true">·</span>
-        <span>
-          {t('common.updated')} <DateText date={updated} lang={lang} />
-        </span>
-      </>
-    )
-  }
-  <span class="sep" aria-hidden="true">·</span>
+      <span>
+        {t('common.updated')} <DateText date={updated} lang={lang} />
+      </span>
+    </>
+  )}
+  <span class="sep" aria-hidden="true">
+    ·
+  </span>
   <span>{fill(t('common.readingTime'), { n: readingTime(body) })}</span>
-  {
-    extra && (
-      <>
-        <span class="sep" aria-hidden="true">·</span>
-        <Fragment set:html={extra} />
-      </>
-    )
-  }
+  {extra && (
+    <>
+      <span class="sep" aria-hidden="true">
+        ·
+      </span>
+      <Fragment set:html={extra} />
+    </>
+  )}
 </div>
 
 <style>

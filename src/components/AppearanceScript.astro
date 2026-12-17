@@ -1,8 +1,8 @@
 ---
 /*
- * Script anti-flash : exécuté dans <head>, avant le premier affichage.
- * Lit la préférence de thème et pose data-theme (et data-os) sur <html>.
- * Doit rester synchronisé avec src/scripts/appearance.ts (mêmes clés, même résolution).
+ * Anti-flash script: runs in <head>, before the first paint.
+ * Reads the theme preference and sets data-theme (and data-os) on <html>.
+ * Must stay in sync with src/scripts/appearance.ts (same keys, same resolution).
  */
 ---
 
@@ -19,21 +19,24 @@
     };
     const apply = () => {
       const theme = read('theme');
-      root.dataset.theme =
-        theme === 'light' || theme === 'dark' ? theme : darkQuery.matches ? 'dark' : 'light';
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : darkQuery.matches ? 'dark' : 'light';
     };
     apply();
-    // Ancien réglage « style » (éditorial / dev), supprimé le 15 nov. 2026 : on l'efface.
+    // Former "style" setting (editorial / dev), removed on 15 Nov 2026: clear it.
     try {
       localStorage.removeItem('style');
-    } catch {}
-    // Raccourci affiché : ⌘K sur Apple, Ctrl K ailleurs (évite un saut du libellé).
+    } catch {
+      // Storage unavailable (blocked or private mode): nothing to clean up.
+    }
+    // Shortcut shown: ⌘K on Apple, Ctrl K elsewhere (set now so the label does not jump).
     const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
     root.dataset.os = /mac|iphone|ipad|ipod/i.test(platform) ? 'apple' : 'other';
-    // Mode « auto » : suivre les changements de l'appareil.
+    // "Auto" mode: follow the device's changes.
     darkQuery.addEventListener('change', () => {
       const theme = read('theme');
-      if (theme !== 'light' && theme !== 'dark') apply();
+      if (theme !== 'light' && theme !== 'dark') {
+        apply();
+      }
     });
   })();
 </script>

@@ -17,7 +17,7 @@
   // Static site only: serve the Astro build, with the site's own 404 page for unknown paths
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
   },
 
   // No public URL for the production Worker: the real site is on GitHub Pages
@@ -29,5 +29,5 @@
   // Preview settings, required by `wrangler preview` even when empty: a static site needs no
   // Preview-specific vars, secrets or bindings, and assets above apply to Previews too.
   // Reference: https://developers.cloudflare.com/workers/previews/configuration/
-  "previews": {}
+  "previews": {},
 }

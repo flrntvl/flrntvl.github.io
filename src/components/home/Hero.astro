@@ -1,7 +1,7 @@
 ---
-import LinkedText from "../ui/LinkedText.astro";
-import type { Lang } from "../../i18n/ui";
-import { getPath, useTranslations } from "../../i18n/utils";
+import LinkedText from '../ui/LinkedText.astro';
+import type { Lang } from '../../i18n/ui';
+import { getPath, useTranslations } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -10,20 +10,21 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// L'intro contient {articles}, {projects} et {cheatsheets} : chacun devient un lien vers sa rubrique.
+// The intro contains {articles}, {projects} and {cheatsheets}: each becomes a link to its section.
 const links = {
-  articles: { href: getPath("articles", lang), label: t("home.intro.articles") },
-  projects: { href: getPath("projects", lang), label: t("home.intro.projects") },
-  cheatsheets: { href: getPath("cheatsheets", lang), label: t("home.intro.cheatsheets") },
+  articles: { href: getPath('articles', lang), label: t('home.intro.articles') },
+  projects: { href: getPath('projects', lang), label: t('home.intro.projects') },
+  cheatsheets: { href: getPath('cheatsheets', lang), label: t('home.intro.cheatsheets') },
 };
 ---
 
 <section class="hero">
   <h1 class="title">
-    {t("home.title")}{" "}
-    <span class="serif">{t("home.title.accent")}</span>
+    {t('home.title')} <span class="serif">{t('home.title.accent')}</span>
   </h1>
-  <p class="body muted intro"><LinkedText text={t("home.intro")} links={links} /></p>
+  <p class="body muted intro">
+    <LinkedText text={t('home.intro')} links={links} />
+  </p>
 </section>
 
 <style>
@@ -39,7 +40,7 @@ const links = {
     font-weight: 500;
   }
 
-  /* La partie en italique commence toujours sur sa propre ligne. */
+  /* The italic part always starts on its own line. */
   .title .serif {
     display: block;
     letter-spacing: -0.02em;

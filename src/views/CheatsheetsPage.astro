@@ -24,46 +24,48 @@ const groups = cheatsheetCategories
   <div class="container-narrow page">
     <ListHeader title={t('cheatsheets.title')} intro={t('cheatsheets.intro')} />
 
-    {
-      cheatsheets.length > 0 && (
-        <div class="tools">
-          <label class="filter" data-cheat-filter hidden>
-            <span class="icon">
-              <SearchIcon />
-            </span>
-            <input type="search" aria-label={t('cheatsheets.filterLabel')} placeholder={t('cheatsheets.filter')} autocomplete="off" spellcheck="false" />
-          </label>
-          {groups.length > 1 && (
-            <div class="chips" role="group" aria-label={t('cheatsheets.categories')} data-cheat-categories hidden>
-              <button type="button" class="chip" data-category="" aria-pressed="true">
-                {t('common.filterAll')}
+    {cheatsheets.length > 0 && (
+      <div class="tools">
+        <label class="filter" data-cheat-filter hidden>
+          <span class="icon">
+            <SearchIcon />
+          </span>
+          <input
+            type="search"
+            aria-label={t('cheatsheets.filterLabel')}
+            placeholder={t('cheatsheets.filter')}
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        {groups.length > 1 && (
+          <div class="chips" role="group" aria-label={t('cheatsheets.categories')} data-cheat-categories hidden>
+            <button type="button" class="chip" data-category="" aria-pressed="true">
+              {t('common.filterAll')}
+            </button>
+            {groups.map(({ category }) => (
+              <button type="button" class="chip" data-category={category} aria-pressed="false">
+                {category}
               </button>
-              {groups.map(({ category }) => (
-                <button type="button" class="chip" data-category={category} aria-pressed="false">
-                  {category}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )
-    }
+            ))}
+          </div>
+        )}
+      </div>
+    )}
 
     {cheatsheets.length === 0 && <p class="muted empty">{t('cheatsheets.empty')}</p>}
 
     <div class="groups">
-      {
-        groups.map(({ category, items }) => (
-          <section data-group={category}>
-            <h2 class="sh">{category}</h2>
-            <div class="cs-box">
-              {items.map((entry) => (
-                <CheatRow entry={entry} stacked />
-              ))}
-            </div>
-          </section>
-        ))
-      }
+      {groups.map(({ category, items }) => (
+        <section data-group={category}>
+          <h2 class="sh">{category}</h2>
+          <div class="cs-box">
+            {items.map((entry) => (
+              <CheatRow entry={entry} />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
 
     <p class="muted empty" data-no-match hidden data-template={t('cheatsheets.noMatch')}></p>
@@ -129,7 +131,7 @@ const groups = cheatsheetCategories
 </style>
 
 <script>
-  // Filtre texte + catégories : visibles seulement avec JavaScript.
+  // Text filter and categories: shown only with JavaScript.
   const filter = document.querySelector<HTMLElement>('[data-cheat-filter]');
   const input = filter?.querySelector('input');
   const categories = document.querySelector<HTMLElement>('[data-cheat-categories]');
@@ -137,8 +139,7 @@ const groups = cheatsheetCategories
   const groups = document.querySelectorAll<HTMLElement>('[data-group]');
   const noMatch = document.querySelector<HTMLElement>('[data-no-match]');
 
-  const normalize = (text: string) =>
-    text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const normalize = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
   let category = '';
 
@@ -151,7 +152,9 @@ const groups = cheatsheetCategories
       group.querySelectorAll<HTMLElement>('[data-search]').forEach((row) => {
         const match = inCategory && (!query || normalize(row.dataset.search ?? '').includes(query));
         row.hidden = !match;
-        if (match) groupVisible++;
+        if (match) {
+          groupVisible++;
+        }
       });
       group.hidden = groupVisible === 0;
       visible += groupVisible;

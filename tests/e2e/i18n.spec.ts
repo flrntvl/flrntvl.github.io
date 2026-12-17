@@ -42,11 +42,17 @@ test.describe('hreflang and canonical tags', () => {
 
       for (const lang of ['fr', 'en'] as const) {
         const link = page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
-        if (alternates[lang]) await expect(link).toHaveAttribute('href', SITE + alternates[lang]);
-        else await expect(link).toHaveCount(0);
+        if (alternates[lang]) {
+          await expect(link).toHaveAttribute('href', SITE + alternates[lang]);
+        } else {
+          await expect(link).toHaveCount(0);
+        }
       }
       if (alternates.fr) {
-        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute('href', SITE + alternates.fr);
+        await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+          'href',
+          SITE + alternates.fr,
+        );
       }
     });
   }
@@ -67,7 +73,10 @@ test.describe('header language switch on content pages', () => {
   for (const { path, lang, alternates } of contents) {
     test(`${path} → ${alternates[other(lang)]}`, async ({ page }) => {
       await page.goto(path);
-      await page.locator(`header a[hreflang="${other(lang)}"]`).first().click();
+      await page
+        .locator(`header a[hreflang="${other(lang)}"]`)
+        .first()
+        .click();
       await expect(page).toHaveURL(alternates[other(lang)]!);
       await expect(page.locator('html')).toHaveAttribute('lang', other(lang));
     });

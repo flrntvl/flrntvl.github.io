@@ -16,12 +16,14 @@ bilingual: French at the root, English under `/en/`, with translated URLs where 
 | `npm run search:dev` | Search index for the dev server (search is unavailable there without it) |
 | `npm run build` | Astro build + Pagefind search index into `dist/` |
 | `npm run preview` | Serve `dist/` locally (the built site, as in production) |
+| `npm run lint` | ESLint + Prettier check (no change to files) |
+| `npm run format` | Fix what ESLint can, then format with Prettier |
 | `npm run check` | Type check (`astro check`) |
 | `npm test` | Unit tests (Vitest, `tests/unit/`) |
 | `npm run check:links` | Internal link check on `dist/` |
 | `npm run check:worker` | Dry run of the Cloudflare config (`wrangler deploy --dry-run`) |
 | `npm run test:e2e` | Browser tests (Playwright, `tests/e2e/`) against the built site |
-| `npm run verify` | `check`, `test`, `build`, `check:links`, `check:worker`, `test:e2e`, in CI order |
+| `npm run verify` | `lint`, `check`, `test`, `build`, `check:links`, `check:worker`, `test:e2e`, in CI order |
 
 - Work with `npm run dev`: it reloads on every change and never reads `dist/`.
 - `npm run build` only writes `dist/` (git-ignored, never deployed from a local machine).
@@ -53,10 +55,17 @@ bilingual: French at the root, English under `/en/`, with translated URLs where 
   Preview's `auto_delete` setting, on by default; see the Workers Builds API reference).
   No workflow or token is needed.
 
+## Code style
+
+- Prettier formats the code (`.prettierrc.json`: single quotes, 120 columns); Markdown is not
+  formatted (`.prettierignore`). ESLint (`eslint.config.js`) checks the rest, including braces
+  on every `if`/`else`/`for`/`while` (`curly: all`). Run `npm run format` after a change.
+- Comments say why, not what: a reason, a constraint, a workaround, a link to a reference.
+  No comment that repeats what the code already says.
+
 ## Languages
 
-- Code, new comments, test names, workflow names and commit messages: **English**.
-  Existing comments under `src/` are in French: leave them unless asked.
+- Code, comments, test names, workflow names and commit messages: **English**.
 - Site content and UI exist in **French and English**. UI strings live in `src/i18n/ui.ts`
   (both languages, same keys); routes in `routes` there (`/projets/` ↔ `/en/projects/`).
 

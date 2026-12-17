@@ -1,6 +1,6 @@
 /*
- * Flux RSS 2.0 des articles d'une langue, généré sans dépendance.
- * Endpoints : src/pages/rss.xml.ts (FR) et src/pages/en/rss.xml.ts (EN).
+ * RSS 2.0 feed of the articles of one language, generated without a dependency.
+ * Endpoints: src/pages/rss.xml.ts (FR) and src/pages/en/rss.xml.ts (EN).
  */
 import { rssPath } from '../config';
 import type { Lang } from '../i18n/ui';
@@ -11,7 +11,9 @@ const escapeXml = (text: string) =>
   text.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!);
 
 export async function rssResponse(lang: Lang, site: URL | undefined): Promise<Response> {
-  if (!site) throw new Error('`site` doit être défini dans astro.config.mjs pour générer le flux RSS.');
+  if (!site) {
+    throw new Error('`site` must be set in astro.config.mjs to generate the RSS feed.');
+  }
   const t = useTranslations(lang);
   const articles = await getArticles(lang);
   const url = (path: string) => new URL(path, site).href;

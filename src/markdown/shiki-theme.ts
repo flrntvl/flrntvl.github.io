@@ -1,6 +1,6 @@
 /*
- * Thème Shiki dont les couleurs sont les variables CSS du site :
- * le code suit automatiquement les 4 combinaisons thème × style.
+ * Shiki theme whose colors are the site's CSS variables:
+ * code follows the light and dark themes automatically.
  */
 import type { ThemeRegistration } from 'shiki';
 
@@ -48,7 +48,7 @@ export const siteTheme: ThemeRegistration = {
       settings: { foreground: 'var(--c-kw)' },
     },
     {
-      // Shell : commandes et arguments en couleur de texte (pas en « chaîne »).
+      // Shell: commands and arguments in the text color (not as strings).
       scope: ['string.unquoted.argument.shell', 'entity.name.command.shell', 'support.function.builtin.shell'],
       settings: { foreground: 'var(--fg)' },
     },

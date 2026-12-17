@@ -17,11 +17,11 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  /** Chemin de la page dans l'autre langue (sinon correspondance automatique). */
+  /** Path of the page in the other language (matched automatically otherwise). */
   alternatePath?: string;
-  /** false : l'autre langue n'est pas une vraie traduction (pas de hreflang). */
+  /** false: the other language is not a real translation (no hreflang). */
   translated?: boolean;
-  /** Page à ne pas indexer (404, « non traduit »). */
+  /** Page not to be indexed (404, missing translation). */
   noindex?: boolean;
   /**
    * Image shown when a link to the page is shared; the site's default image otherwise.
@@ -54,7 +54,7 @@ const {
   hasOwnPath = true,
   structuredData = [],
 } = Astro.props;
-// Sans titre (page d'accueil) : nom complet et métier, ex. « Florent Val — Software engineer ».
+// Without a title (home page): full name and role, e.g. "Florent Val — Software engineer".
 // The full name ends every other title too, for searches on it (site.name, the first name
 // alone, is only the header logo).
 const pageTitle = title ? `${title} — ${fullName}` : `${fullName} — ${t('site.role')}`;
@@ -63,23 +63,21 @@ const otherPath =
   alternatePath ?? (currentPath ? getAlternatePath(currentPath, otherLang) : getPath('home', otherLang));
 const isHome = ['/', '/en/'].includes(Astro.url.pathname);
 
-// Nom du site affiché par Google au-dessus du lien. Google ne le lit que sur la page
-// d'accueil du domaine, d'où sa seule présence sur « / ».
-const jsonLd = noindex
-  ? []
-  : [...(Astro.url.pathname === '/' ? [website(Astro.site!, lang)] : []), ...structuredData];
+// Site name shown by Google above the link. Google only reads it on the domain's home page,
+// hence only on "/".
+const jsonLd = noindex ? [] : [...(Astro.url.pathname === '/' ? [website(Astro.site!, lang)] : []), ...structuredData];
 
-// URL absolues pour canonical / hreflang (site défini dans astro.config.mjs).
+// Absolute URLs for canonical / hreflang (`site` is set in astro.config.mjs).
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const alternates = translated
-  ? { [lang]: canonical, [otherLang]: new URL(otherPath, Astro.site).href }
-  : undefined;
+const alternates = translated ? { [lang]: canonical, [otherLang]: new URL(otherPath, Astro.site).href } : undefined;
 
 // Link previews (Slack, LinkedIn, X…): the image is cropped to 1200 × 630, the size every
 // network shows in full, and kept in PNG or JPEG, which they all read. A drawn image
 // already is.
 async function preview(src: ImageMetadata | string) {
-  if (typeof src === 'string') return { src, width: OG_WIDTH, height: OG_HEIGHT };
+  if (typeof src === 'string') {
+    return { src, width: OG_WIDTH, height: OG_HEIGHT };
+  }
   const { src: url, attributes } = await getImage({
     src,
     width: OG_WIDTH,
@@ -119,17 +117,19 @@ const previewTags = previewImage
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {
-      !noindex && alternates && (
-        <>
-          <link rel="alternate" hreflang="fr" href={alternates.fr} />
-          <link rel="alternate" hreflang="en" href={alternates.en} />
-          <link rel="alternate" hreflang="x-default" href={alternates[defaultLang]} />
-        </>
-      )
-    }
-    {previewTags.map((tag) => <meta {...tag} />)}
-    {jsonLd.map((data) => <script type="application/ld+json" set:html={serializeJsonLd(data)} />)}
+    {!noindex && alternates && (
+      <>
+        <link rel="alternate" hreflang="fr" href={alternates.fr} />
+        <link rel="alternate" hreflang="en" href={alternates.en} />
+        <link rel="alternate" hreflang="x-default" href={alternates[defaultLang]} />
+      </>
+    )}
+    {previewTags.map((tag) => (
+      <meta {...tag} />
+    ))}
+    {jsonLd.map((data) => (
+      <script type="application/ld+json" set:html={serializeJsonLd(data)} />
+    ))}
     <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={rssPath[lang]} />
     <!-- Browsers keep favicons in their own long-lived cache: bump ?v= whenever the icon
          changes, so returning visitors get the new one (DESIGN.md, Favicon). -->
@@ -137,14 +137,16 @@ const previewTags = previewImage
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 
-    <!-- Seules les graisses du texte et des titres sont préchargées ;
-         Newsreader ne sert qu'au titre de l'accueil. -->
+    <!-- Only the text and heading weights are preloaded;
+         Newsreader is only used for the home page title. -->
     <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 500 }]} />
     <Font cssVariable="--font-newsreader" preload={isHome} />
     <Font cssVariable="--font-geist-mono" />
   </head>
   <body>
-    <a class="skip-link" href="#contenu">{t('a11y.skip')}</a>
+    <a class="skip-link" href="#contenu">
+      {t('a11y.skip')}
+    </a>
     <Header lang={lang} currentPath={currentPath} alternatePath={otherPath} />
     <main id="contenu" tabindex="-1">
       <slot />

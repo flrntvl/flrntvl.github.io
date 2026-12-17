@@ -13,7 +13,7 @@ import { frenchSpacing } from './src/markdown/french-spacing.ts';
 export default defineConfig({
   site: 'https://flrntvl.dev',
   output: 'static',
-  // Images distantes autorisées (téléchargées et optimisées au build) : avatar GitHub.
+  // Remote images allowed (downloaded and optimized at build time): the GitHub avatar.
   image: {
     domains: ['avatars.githubusercontent.com'],
   },
@@ -21,12 +21,12 @@ export default defineConfig({
     defaultLocale: 'fr',
     locales: ['fr', 'en'],
     routing: {
-      // FR à la racine (/articles/), EN sous /en/ (/en/articles/)
+      // FR at the root (/articles/), EN under /en/ (/en/articles/)
       prefixDefaultLocale: false,
     },
   },
-  // Polices auto-hébergées : téléchargées depuis Fontsource au build, servies depuis le site.
-  // Seul le sous-ensemble latin et les graisses utilisées par le design sont gardés.
+  // Self-hosted fonts: downloaded from Fontsource at build time, served from the site.
+  // Only the latin subset and the weights used by the design are kept.
   fonts: [
     {
       provider: fontProviders.fontsource(),
@@ -57,10 +57,10 @@ export default defineConfig({
     },
   ],
   markdown: {
-    // Notes [^…] : libellés traduits, titre « Notes » visible.
-    // Contenus FR : espaces insécables devant : ; ! ? » et après «.
+    // Footnotes [^…]: translated labels, visible "Notes" heading.
+    // French content: non-breaking spaces before : ; ! ? » and after «.
     processor: satteri({ hastPlugins: [footnotes(), frenchSpacing()] }),
-    // Les blocs ```mermaid sont dessinés côté client, pas colorés.
+    // ```mermaid blocks are drawn client-side, not highlighted.
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
     shikiConfig: {
       theme: siteTheme,

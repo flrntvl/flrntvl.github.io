@@ -1,21 +1,21 @@
 ---
 /*
- * Contrôle Thème (Appareil / Clair / Sombre).
- * Utilisé par le menu Thème de l'en-tête (desktop, variante « menu » : liste verticale)
- * et le menu plein écran (mobile, contrôle segmenté) ;
- * tous les contrôles de la page restent synchronisés (src/scripts/appearance-controls.ts).
+ * Theme control (Device / Light / Dark).
+ * Used by the header's Theme menu (desktop, "menu" variant: vertical list) and the full-screen
+ * menu (mobile, segmented control); all the controls of the page stay in sync
+ * (src/scripts/appearance-controls.ts).
  */
-import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
-import Check from "./icons/Check.astro";
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import Check from './icons/Check.astro';
 
 interface Props {
   lang: Lang;
-  /** Préfixe des id (plusieurs instances par page). */
+  /** Prefix of the ids (several instances per page). */
   id: string;
-  /** Taille un peu plus grande dans le menu mobile. */
+  /** Slightly larger, for the mobile menu. */
   large?: boolean;
-  /** Liste verticale (menu de l'en-tête) au lieu du contrôle segmenté ; libellé « Thème » masqué. */
+  /** Vertical list (header menu) instead of the segmented control; the "Theme" label is visually hidden. */
   menu?: boolean;
 }
 
@@ -23,32 +23,79 @@ const { lang, id, large = false, menu = false } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<div class:list={["controls", { large, menu }]} data-appearance-controls>
+<div class:list={['controls', { large, menu }]} data-appearance-controls>
   <div class="field">
-    <span class:list={["lbl", { "visually-hidden": menu }]} id={`${id}-theme`}>{t("appearance.theme")}</span>
+    <span class:list={['lbl', { 'visually-hidden': menu }]} id={`${id}-theme`}>
+      {t('appearance.theme')}
+    </span>
     <div class="ctl" role="group" aria-labelledby={`${id}-theme`}>
       <button type="button" class="seg" data-theme-pref="auto" aria-pressed="false">
-        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="ico"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <rect x="3" y="4" width="18" height="12" rx="2"></rect>
           <path d="M8 20h8M12 16v4"></path>
         </svg>
-        <span>{t("appearance.theme.auto")}</span>
-        {menu && <span class="check"><Check /></span>}
+        <span>{t('appearance.theme.auto')}</span>
+        {menu && (
+          <span class="check">
+            <Check />
+          </span>
+        )}
       </button>
       <button type="button" class="seg" data-theme-pref="light" aria-pressed="false">
-        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="ico"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
         </svg>
-        <span>{t("appearance.theme.light")}</span>
-        {menu && <span class="check"><Check /></span>}
+        <span>{t('appearance.theme.light')}</span>
+        {menu && (
+          <span class="check">
+            <Check />
+          </span>
+        )}
       </button>
       <button type="button" class="seg" data-theme-pref="dark" aria-pressed="false">
-        <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          class="ico"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path>
         </svg>
-        <span>{t("appearance.theme.dark")}</span>
-        {menu && <span class="check"><Check /></span>}
+        <span>{t('appearance.theme.dark')}</span>
+        {menu && (
+          <span class="check">
+            <Check />
+          </span>
+        )}
       </button>
     </div>
   </div>
@@ -118,13 +165,13 @@ const t = useTranslations(lang);
     color: var(--fg);
   }
 
-  .seg[aria-pressed="true"] {
+  .seg[aria-pressed='true'] {
     background: var(--bg);
     color: var(--fg);
     box-shadow: 0 0 0 1px var(--line);
   }
 
-  /* Variante « menu » : liste verticale, coche sur le choix actif */
+  /* "menu" variant: vertical list, check mark on the active choice */
   .menu {
     gap: 4px;
   }
@@ -135,8 +182,8 @@ const t = useTranslations(lang);
     background: none;
   }
 
-  /* flex: none, sinon flex: 1 (contrôle segmenté) écrase la hauteur dans la colonne.
-     44 px au doigt ; 32 px à la souris, où la cible n'a pas besoin d'être si haute. */
+  /* flex: none, otherwise flex: 1 (segmented control) squashes the height in the column.
+     44 px for fingers; 32 px with a mouse, where the target need not be that tall. */
   .menu .seg {
     flex: none;
     height: 44px;
@@ -156,13 +203,13 @@ const t = useTranslations(lang);
     background: var(--surface);
   }
 
-  .menu .seg[aria-pressed="true"] {
+  .menu .seg[aria-pressed='true'] {
     background: none;
     box-shadow: none;
     font-weight: 500;
   }
 
-  .menu .seg[aria-pressed="true"]:hover {
+  .menu .seg[aria-pressed='true']:hover {
     background: var(--surface);
   }
 
@@ -173,11 +220,11 @@ const t = useTranslations(lang);
     visibility: hidden;
   }
 
-  .seg[aria-pressed="true"] .check {
+  .seg[aria-pressed='true'] .check {
     visibility: visible;
   }
 </style>
 
 <script>
-  import "../scripts/appearance-controls";
+  import '../scripts/appearance-controls';
 </script>

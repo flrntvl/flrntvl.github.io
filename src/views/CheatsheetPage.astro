@@ -21,7 +21,8 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { lang, title, command, description, category, os, date, updated, testedOn, verifiedAt, destructive, seeAlso } = entry.data;
+const { lang, title, command, description, category, os, date, updated, testedOn, verifiedAt, destructive, seeAlso } =
+  entry.data;
 const t = useTranslations(lang);
 
 const { Content, headings } = await render(entry);
@@ -69,55 +70,52 @@ const breadcrumb = breadcrumbList([
         items={[{ label: t('cheatsheets.title'), href: getPath('cheatsheets', lang) }, { label: category }]}
       />
       <h1 class="title">{title}</h1>
-      {command && <p class="command"><code class="code cmd">{command}</code></p>}
+      {command && (
+        <p class="command">
+          <code class="code cmd">{command}</code>
+        </p>
+      )}
       <p class="body muted lead">{description}</p>
       <PageMeta lang={lang} body={entry.body} date={date} updated={updated} />
 
-      {/* Label / value rows: warning, systems, where it was tested. */}
       <dl class="facts" data-pagefind-ignore>
-        {
-          destructive && (
-            <div class="stack warn-row">
-              <dt>{t('cheatsheet.warning')}</dt>
-              <dd>{t('cheatsheet.destructiveText')}</dd>
-            </div>
-          )
-        }
-        {
-          (systems.length > 0 || windowsLink) && (
-            <div class="stack">
-              <dt>{t('cheatsheet.systems')}</dt>
-              <dd>
-                <DotList items={systems.map((s) => s.label)} />
-                {windowsLink && (
-                  <DotItem first={systems.length === 0}>
-                    <a href={`#${windowsLink}`} class="link-underline" title={t('cheatsheet.windowsDiffers')}>
-                      {t('cheatsheet.windowsBelow')}
-                    </a>
-                  </DotItem>
-                )}
-              </dd>
-            </div>
-          )
-        }
-        {
-          testedOn.length > 0 && (
-            <div class="stack">
-              <dt>{t('cheatsheet.testedOn')}</dt>
-              <dd>
-                {formatList(testedOn, lang)}
-                {verifiedAt && (
-                  <>
-                    {', '}
-                    <span class="nowrap">
-                      {t('cheatsheet.verifiedAt')}{' '}<DateText date={verifiedAt} lang={lang} />
-                    </span>
-                  </>
-                )}
-              </dd>
-            </div>
-          )
-        }
+        {destructive && (
+          <div class="stack warn-row">
+            <dt>{t('cheatsheet.warning')}</dt>
+            <dd>{t('cheatsheet.destructiveText')}</dd>
+          </div>
+        )}
+        {(systems.length > 0 || windowsLink) && (
+          <div class="stack">
+            <dt>{t('cheatsheet.systems')}</dt>
+            <dd>
+              <DotList items={systems.map((s) => s.label)} />
+              {windowsLink && (
+                <DotItem first={systems.length === 0}>
+                  <a href={`#${windowsLink}`} class="link-underline" title={t('cheatsheet.windowsDiffers')}>
+                    {t('cheatsheet.windowsBelow')}
+                  </a>
+                </DotItem>
+              )}
+            </dd>
+          </div>
+        )}
+        {testedOn.length > 0 && (
+          <div class="stack">
+            <dt>{t('cheatsheet.testedOn')}</dt>
+            <dd>
+              {formatList(testedOn, lang)}
+              {verifiedAt && (
+                <>
+                  {', '}
+                  <span class="nowrap">
+                    {t('cheatsheet.verifiedAt')} <DateText date={verifiedAt} lang={lang} />
+                  </span>
+                </>
+              )}
+            </dd>
+          </div>
+        )}
         {
           /* Without "Tested on", the date of the check gets its own row. */
           verifiedAt && testedOn.length === 0 && (
@@ -145,28 +143,22 @@ const breadcrumb = breadcrumbList([
     </article>
 
     <aside class="side reading-side">
-      {
-        toc.length > 0 && (
-          <nav class="toc" aria-label={t('common.toc')}>
-            <span class="toc-title">{t('common.toc')}</span>
-            {toc.map((h) => (
-              <a href={`#${h.slug}`}>{h.text}</a>
-            ))}
-          </nav>
-        )
-      }
-      {
-        related.length > 0 && (
-          <div class="toc see-also">
-            <span class="toc-title">{t('cheatsheet.seeAlso')}</span>
-            {related.map((c) => (
-              <a href={getEntryPath('cheatsheets', c)}>
-                {c.data.title}
-              </a>
-            ))}
-          </div>
-        )
-      }
+      {toc.length > 0 && (
+        <nav class="toc" aria-label={t('common.toc')}>
+          <span class="toc-title">{t('common.toc')}</span>
+          {toc.map((h) => (
+            <a href={`#${h.slug}`}>{h.text}</a>
+          ))}
+        </nav>
+      )}
+      {related.length > 0 && (
+        <div class="toc see-also">
+          <span class="toc-title">{t('cheatsheet.seeAlso')}</span>
+          {related.map((c) => (
+            <a href={getEntryPath('cheatsheets', c)}>{c.data.title}</a>
+          ))}
+        </div>
+      )}
     </aside>
   </div>
   <ProseScripts />

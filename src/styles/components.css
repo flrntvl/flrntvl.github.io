@@ -1,8 +1,8 @@
 /*
- * Classes partagées entre les pages (reprises de docs/prototype.html).
+ * Classes shared between pages.
  */
 
-/* ---------- En-têtes de page et de section ---------- */
+/* ---------- Page and section headings ---------- */
 
 .page {
   padding-block: 88px 104px;
@@ -84,7 +84,7 @@
   font-size: 14px;
 }
 
-/* Écran étroit : les éléments passent à la ligne, un « · » resterait seul en bout de ligne. */
+/* Narrow screen: items wrap, and a "·" would be left alone at the end of a line. */
 @media (max-width: 600px) {
   .meta .sep {
     display: none;
@@ -111,7 +111,7 @@
   font-size: 15px;
 }
 
-/* ---------- Lignes de liste (articles, fiches) ---------- */
+/* ---------- List rows (articles, home feed) ---------- */
 
 .rows {
   display: flex;
@@ -215,7 +215,7 @@
   font-size: 14px;
 }
 
-/* ---------- Pastilles, badges ---------- */
+/* ---------- Chips, badges ---------- */
 
 .chips {
   display: flex;
@@ -244,25 +244,13 @@
   border-color: var(--fg);
 }
 
-.warn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border: 1px solid var(--warn);
-  color: var(--warn);
-  font-family: var(--code);
-  font-size: 11px;
-  font-weight: 500;
-}
-
 /* A risk spelled out in a list's details line ("irréversible"), without a frame. */
 .warn-text {
   color: var(--warn);
   font-weight: 500;
 }
 
-/* Neutral badge (a project's status), same shape as .warn. */
+/* Neutral badge: a project's status. */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -292,7 +280,7 @@
   background: var(--fg);
 }
 
-/* ---------- Boutons ---------- */
+/* ---------- Buttons ---------- */
 
 /* 36 px high, like the header buttons; the click area stays 44 px high (::after). */
 .btn {
@@ -325,7 +313,7 @@
   opacity: 0.88;
 }
 
-/* ---------- Sommaire latéral ---------- */
+/* ---------- Side table of contents ---------- */
 
 .toc {
   display: flex;
@@ -347,7 +335,7 @@
   color: var(--fg);
 }
 
-/* Section en cours de lecture (src/scripts/toc.ts) */
+/* Section being read (src/scripts/toc.ts) */
 .toc a[aria-current] {
   position: relative;
   color: var(--fg);
@@ -363,25 +351,7 @@
   background: var(--fg);
 }
 
-/* ---------- Faits (projet, à propos) ---------- */
-
-.fact {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-
-.fact dt {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.fact dd {
-  margin: 0;
-  font-size: 14px;
-}
+/* ---------- Facts (project, cheatsheet, About) ---------- */
 
 .stack {
   display: flex;
@@ -423,7 +393,7 @@
   }
 }
 
-/* ---------- Précédent / suivant ---------- */
+/* ---------- Previous / next ---------- */
 
 .pager {
   display: grid;
@@ -454,7 +424,7 @@
   color: var(--muted);
 }
 
-/* ---------- Emplacement à fournir ---------- */
+/* ---------- Placeholder ---------- */
 
 .placeholder {
   display: flex;

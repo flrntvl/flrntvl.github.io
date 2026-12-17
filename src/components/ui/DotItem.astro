@@ -13,14 +13,16 @@ interface Props {
 const { first = false } = Astro.props;
 ---
 
-{!first && ' '}<span class="dot-item">{
-  !first && (
+{!first && ' '}
+<span class="dot-item">
+  {!first && (
     <>
       <span class="sr-only">, </span>
       <span aria-hidden="true">{'· '}</span>
     </>
-  )
-}<slot /></span>
+  )}
+  <slot />
+</span>
 
 <style>
   .dot-item {

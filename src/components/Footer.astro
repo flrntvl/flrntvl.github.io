@@ -1,7 +1,7 @@
 ---
-import { fullName, rssPath, social } from "../config";
-import type { Lang } from "../i18n/ui";
-import { getPath, useTranslations } from "../i18n/utils";
+import { fullName, rssPath, social } from '../config';
+import type { Lang } from '../i18n/ui';
+import { getPath, useTranslations } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -15,37 +15,36 @@ const links = [
   { label: social.github.label, href: social.github.href },
   { label: social.linkedin.label, href: social.linkedin.href },
   { label: social.x.label, href: social.x.href },
-  { label: "RSS", href: rssPath[lang] },
+  { label: 'RSS', href: rssPath[lang] },
 ];
 ---
 
 <footer class="footer">
   <div class="container bar muted">
     <span class="group">
-      <span>© {year} {fullName}</span>
+      <span>
+        © {year} {fullName}
+      </span>
       <span aria-hidden="true">·</span>
-      <a href={getPath("legal", lang)} class="link muted">{t("footer.legal")}</a>
+      <a href={getPath('legal', lang)} class="link muted">
+        {t('footer.legal')}
+      </a>
     </span>
     <span class="group end">
       <span class="group">
-        {
-          links.map((link, i) => (
-            <>
-              {i > 0 && <span aria-hidden="true">·</span>}
-              <a href={link.href} class="link muted">{link.label}</a>
-            </>
-          ))
-        }
+        {links.map((link, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">·</span>}
+            <a href={link.href} class="link muted">
+              {link.label}
+            </a>
+          </>
+        ))}
       </span>
       <!-- The visible label says what the button does; the key shows it also opens with "?". -->
-      <button
-        type="button"
-        class="shortcuts muted"
-        data-shortcuts-open
-        aria-label={t("footer.shortcuts")}
-      >
+      <button type="button" class="shortcuts muted" data-shortcuts-open aria-label={t('footer.shortcuts')}>
         <kbd aria-hidden="true">?</kbd>
-        {t("footer.shortcutsLabel")}
+        {t('footer.shortcutsLabel')}
       </button>
     </span>
   </div>
@@ -100,7 +99,7 @@ const links = [
     color: var(--fg);
   }
 
-  /* Les raccourcis ne servent qu'au clavier : inutiles sur un écran tactile. */
+  /* Shortcuts are for keyboards only: no use on a touch screen. */
   @media (hover: none) {
     .shortcuts {
       display: none;

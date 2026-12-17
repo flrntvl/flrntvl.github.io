@@ -95,20 +95,21 @@ describe('blogPosting', () => {
   };
 
   it('describes the article, its dates and its author', () => {
-    expect(blogPosting(site, { ...input, modified: new Date('2026-12-10T00:00:00Z'), keywords: ['PHP', 'Symfony'] }))
-      .toEqual({
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        mainEntityOfPage: 'https://flrntvl.dev/articles/hello/',
-        url: 'https://flrntvl.dev/articles/hello/',
-        inLanguage: 'fr',
-        headline: 'Hello',
-        description: 'A first article.',
-        datePublished: '2026-12-01T00:00:00.000Z',
-        dateModified: '2026-12-10T00:00:00.000Z',
-        author: authorRef(site, 'fr'),
-        keywords: 'PHP, Symfony',
-      });
+    expect(
+      blogPosting(site, { ...input, modified: new Date('2026-12-10T00:00:00Z'), keywords: ['PHP', 'Symfony'] }),
+    ).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      mainEntityOfPage: 'https://flrntvl.dev/articles/hello/',
+      url: 'https://flrntvl.dev/articles/hello/',
+      inLanguage: 'fr',
+      headline: 'Hello',
+      description: 'A first article.',
+      datePublished: '2026-12-01T00:00:00.000Z',
+      dateModified: '2026-12-10T00:00:00.000Z',
+      author: authorRef(site, 'fr'),
+      keywords: 'PHP, Symfony',
+    });
   });
 
   it('uses the publication date as the last change when there is none, and drops empty keywords', () => {

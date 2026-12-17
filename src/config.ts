@@ -1,9 +1,4 @@
-/*
- * Réglages du site : dépôt, liens sociaux.
- * Les valeurs entre crochets sont à fournir.
- */
-
-/** Nom complet : titre de la page d'accueil et nom du site pour les moteurs de recherche. */
+/** Full name: in page titles and the footer, and the site's name in link previews and structured data. */
 export const fullName = 'Florent Val';
 
 export const repo = 'https://github.com/flrntvl/flrntvl.github.io';
@@ -18,8 +13,8 @@ export const social = {
 };
 
 /**
- * Photo de la page À propos : l'avatar GitHub, téléchargé et optimisé au build.
- * Adresse par identifiant numérique : reste valable si le pseudo change.
+ * About page photo: the GitHub avatar, downloaded and optimized at build time.
+ * Addressed by numeric user ID, so it stays valid if the username changes.
  */
 export const avatarUrl = 'https://avatars.githubusercontent.com/u/351062461?v=4';
 

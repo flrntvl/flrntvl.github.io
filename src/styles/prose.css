@@ -1,6 +1,6 @@
 /*
- * Contenu Markdown (articles, projets, fiches).
- * Les blocs de code, notes en marge et schémas seront finalisés à l'étape 6.
+ * Markdown content (articles, projects, cheatsheets).
+ * Code blocks, footnotes and diagrams: code.css.
  */
 
 .prose {
@@ -70,7 +70,6 @@
   font-weight: 600;
 }
 
-/* Code en ligne */
 .prose :not(pre) > code {
   padding: 2px 5px;
   background: var(--surface);
@@ -78,7 +77,7 @@
   font-size: 0.85em;
 }
 
-/* Tableaux : rendus comme des lignes (ex. « Variantes utiles ») */
+/* Tables: shown as rows (e.g. a cheatsheet's "Useful variants") */
 .prose table {
   width: 100%;
   margin: 0 0 28px;

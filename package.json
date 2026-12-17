@@ -13,11 +13,13 @@
     "astro": "astro",
     "search:dev": "SHOW_DRAFTS=true astro build && pagefind --site dist --output-path public/pagefind",
     "check": "astro check",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write .",
     "check:links": "node scripts/check-links.mjs",
     "check:worker": "wrangler deploy --dry-run",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "verify": "npm run check && npm test && npm run build && npm run check:links && npm run check:worker && npm run test:e2e"
+    "verify": "npm run lint && npm run check && npm test && npm run build && npm run check:links && npm run check:worker && npm run test:e2e"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -31,10 +33,18 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
     "pagefind": "^1.6.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "wrangler": "^4.171.0"
   }

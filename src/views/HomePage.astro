@@ -13,7 +13,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Un seul fil : articles, projets et fiches, du plus récemment modifié au plus ancien.
 const recent = await getRecent(lang, 8);
 ---
 
@@ -22,18 +21,16 @@ const recent = await getRecent(lang, 8);
     <Hero lang={lang} />
 
     <section class="block">
-      {
-        recent.length > 0 && (
-          <>
-            <h2 class="sh">{t('home.recent')}</h2>
-            <div class="rows list">
-              {recent.map((item) => (
-                <FeedRow item={item} />
-              ))}
-            </div>
-          </>
-        )
-      }
+      {recent.length > 0 && (
+        <>
+          <h2 class="sh">{t('home.recent')}</h2>
+          <div class="rows list">
+            {recent.map((item) => (
+              <FeedRow item={item} />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   </div>
 </Base>

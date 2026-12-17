@@ -29,7 +29,8 @@ const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label')
 
 const { path: alternatePath, translated } = await getAlternate('articles', entry);
 
-// Plus récent à gauche (« précédent » = plus ancien dans la lecture chronologique inverse).
+// The list is newest first, so its previous entry is the newer article. The pager follows
+// reading order instead: "Previous" (left) is the older article, "Next" (right) the newer one.
 const { prev: newer, next: older } = getNeighbours(await getArticles(lang), entry);
 
 const levels = ['debutant', 'intermediaire', 'avance'] as const;
@@ -39,8 +40,19 @@ const levelIndex = levels.indexOf(level);
 // visible trail ends with the first tag instead, which has no page of its own).
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const structuredData = [
-  blogPosting(Astro.site!, { url, lang, headline: title, description, published: date, modified: updated, keywords: tags }),
-  breadcrumbList([{ name: t('articles.title'), url: new URL(getPath('articles', lang), Astro.site).href }, { name: title }]),
+  blogPosting(Astro.site!, {
+    url,
+    lang,
+    headline: title,
+    description,
+    published: date,
+    modified: updated,
+    keywords: tags,
+  }),
+  breadcrumbList([
+    { name: t('articles.title'), url: new URL(getPath('articles', lang), Astro.site).href },
+    { name: title },
+  ]),
 ];
 
 const editUrl = `${repo}/edit/${repoBranch}/${entry.filePath}`;
@@ -66,13 +78,11 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
       <h1 class="title">{title}</h1>
 
       <PageMeta lang={lang} body={entry.body} date={date} updated={updated}>
-        {
-          tags.length > 0 && (
-            <span class="code small">
-              <Tags tags={tags} />
-            </span>
-          )
-        }
+        {tags.length > 0 && (
+          <span class="code small">
+            <Tags tags={tags} />
+          </span>
+        )}
       </PageMeta>
 
       <div class="level-box">
@@ -80,19 +90,19 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
           <span class="lbl">{t('article.level')}</span>
           <span class="level-value">
             <span class="lvl" aria-hidden="true">
-              {levels.map((_, i) => <i class:list={{ on: i <= levelIndex }} />)}
+              {levels.map((_, i) => (
+                <i class:list={{ on: i <= levelIndex }} />
+              ))}
             </span>
             <span>{t(`level.${level}`)}</span>
           </span>
         </div>
-        {
-          prerequisites && (
-            <div class="prereq">
-              <span class="lbl">{t('article.prerequisites')}</span>
-              <span class="body">{prerequisites}</span>
-            </div>
-          )
-        }
+        {prerequisites && (
+          <div class="prereq">
+            <span class="lbl">{t('article.prerequisites')}</span>
+            <span class="body">{prerequisites}</span>
+          </div>
+        )}
       </div>
 
       <TocMobile
@@ -107,25 +117,27 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
         <Content />
       </div>
 
-      {
-        history.length > 0 && (
-          <section id="historique" class="history">
-            <h2 class="sh">{t('article.history')}</h2>
-            <ol>
-              {history.map((item) => (
-                <li>
-                  <DateText date={item.date} lang={lang} class="code muted history-date" />
-                  <span class="body" set:html={item.note.replace(/`([^`]+)`/g, '<code>$1</code>')} />
-                </li>
-              ))}
-            </ol>
-          </section>
-        )
-      }
+      {history.length > 0 && (
+        <section id="historique" class="history">
+          <h2 class="sh">{t('article.history')}</h2>
+          <ol>
+            {history.map((item) => (
+              <li>
+                <DateText date={item.date} lang={lang} class="code muted history-date" />
+                <span class="body" set:html={item.note.replace(/`([^`]+)`/g, '<code>$1</code>')} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <div class="links muted" data-pagefind-ignore>
-        <a href={editUrl} class="muted link-underline">{t('article.edit')}</a>
-        <a href={reportUrl} class="muted link-underline">{t('article.report')}</a>
+        <a href={editUrl} class="muted link-underline">
+          {t('article.edit')}
+        </a>
+        <a href={reportUrl} class="muted link-underline">
+          {t('article.report')}
+        </a>
       </div>
 
       <Pager
@@ -135,19 +147,17 @@ const reportUrl = `${repo}/issues/new?title=${encodeURIComponent(fill(t('article
       />
     </article>
 
-    {
-      toc.length > 0 && (
-        <aside class="side reading-side">
-          <nav class="toc" aria-label={t('common.toc')}>
-            <span class="toc-title">{t('common.toc')}</span>
-            {toc.map((h) => (
-              <a href={`#${h.slug}`}>{h.text}</a>
-            ))}
-            {history.length > 0 && <a href="#historique">{t('article.history')}</a>}
-          </nav>
-        </aside>
-      )
-    }
+    {toc.length > 0 && (
+      <aside class="side reading-side">
+        <nav class="toc" aria-label={t('common.toc')}>
+          <span class="toc-title">{t('common.toc')}</span>
+          {toc.map((h) => (
+            <a href={`#${h.slug}`}>{h.text}</a>
+          ))}
+          {history.length > 0 && <a href="#historique">{t('article.history')}</a>}
+        </nav>
+      </aside>
+    )}
   </div>
   <ProseScripts />
 </Base>
