@@ -114,7 +114,7 @@ export const ui = {
     'common.next': 'Suivant',
     'articles.title': 'Articles',
     'articles.intro':
-      "Ce que j'apprends en construisant des applications web\u00a0: PHP, Symfony, Laravel, React et l'outillage autour.",
+      "Ce que j'apprends en construisant des applications web avec PHP, Symfony, Laravel et React, et tout ce que je découvre en chemin.",
     'articles.filter': 'Filtrer par sujet',
     'articles.empty': 'Le premier article arrive bientôt. En attendant, voici les {projects} et les {cheatsheets}.',
     'article.level': 'Niveau',
@@ -163,13 +163,13 @@ export const ui = {
       "Je développais déjà bien avant l'arrivée de l'IA. Aujourd'hui, je code avec des agents, et la qualité reste ma priorité.",
     'about.photo': 'Photo de Florent Val',
     'about.bio1':
-      "Je suis Florent Val, software engineer depuis plus de 8\u00a0ans. Je conçois et développe des applications web métier complexes, du back-end au front-end. Le web est mon terrain principal, mais je ne m'enferme pas dans une stack\u00a0: je pars du problème à résoudre, puis je choisis l'outil, quitte à apprendre un nouveau langage ou un nouveau framework.",
+      "Je m'appelle Florent Val, et je suis software engineer depuis plus de 8\u00a0ans. Je conçois et développe des applications web métier complexes, du back-end au front-end, mais je ne m'arrête pas là\u00a0: j'aime découvrir et apprendre de nouvelles choses, qu'il s'agisse d'un langage, d'un framework ou d'un tout autre type de projet.",
     'about.bio2':
       "Je travaille principalement avec PHP et les frameworks Symfony, API Platform et Laravel. Côté front-end, je développe des interfaces utilisateur avec React et TypeScript, en m'appuyant notamment sur TanStack et shadcn/ui.",
     'about.bio3':
       "J'ai toujours accordé une grande importance à la qualité du code\u00a0: propre, lisible, testé et maintenable. Les agents IA font maintenant partie de mon workflow, sans rien changer à mes exigences\u00a0: je relis, je teste et je reste responsable de ce qui part en production. Pour moi, le développement reste un artisanat qui demande rigueur et soin.",
     'about.bio4':
-      "J'aime découvrir et apprendre\u00a0: je suis de près les nouvelles technologies et les dernières versions des langages et des frameworks, et j'entretiens mon niveau en algorithmique sur Codewars et HackerRank. Je continue aussi d'approfondir le DDD, le TDD et la Clean Architecture. Ici, je partage ce que j'apprends\u00a0: des articles, des projets comme Agent Pets, et des cheatsheets.",
+      "Je suis de près les nouvelles technologies et les dernières versions des langages et des frameworks, et j'entretiens mon niveau en algorithmique sur Codewars et HackerRank. Je continue aussi d'approfondir le DDD, le TDD et la Clean Architecture. Ici, je partage ce que j'apprends\u00a0: des articles, des projets comme Agent Pets, et des cheatsheets.",
     'about.uses': "Ce que j'utilise",
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',
@@ -193,7 +193,7 @@ export const ui = {
     'missing.list.projects': 'Voir les projets en français',
     'missing.list.cheatsheets': 'Voir les cheatsheets en français',
     'rss.title': 'Florent Val — Articles',
-    'rss.description': 'Articles techniques\u00a0: PHP, Symfony, Laravel, React et outillage.',
+    'rss.description': 'Articles techniques\u00a0: PHP, Symfony, Laravel, React, et tout ce que je découvre en chemin.',
   },
   en: {
     'site.name': 'Florent',
@@ -285,7 +285,7 @@ export const ui = {
     'common.next': 'Next',
     'articles.title': 'Articles',
     'articles.intro':
-      'What I learn building web applications: PHP, Symfony, Laravel, React and the tooling around them.',
+      'What I learn building web applications with PHP, Symfony, Laravel and React, and everything I discover along the way.',
     'articles.filter': 'Filter by topic',
     'articles.empty':
       'The first article is coming soon. In the meantime, here are the {projects} and the {cheatsheets}.',
@@ -334,13 +334,13 @@ export const ui = {
       'I was building software long before AI came along. Today I code with agents, and quality is still my priority.',
     'about.photo': 'Photo of Florent Val',
     'about.bio1':
-      "I'm Florent Val, and I've been a software engineer for over 8 years. I design and build complex business web applications, from the back end to the front end. The web is my main ground, but I don't lock myself into one stack: I start from the problem to solve, then pick the tool, even if it means learning a new language or framework.",
+      "I'm Florent Val, and I've been a software engineer for over 8 years. I design and build complex business web applications, from the back end to the front end, but I don't stop there: I love discovering and learning new things, whether a new language, a new framework or a whole other kind of project.",
     'about.bio2':
       'I mainly work with PHP and the Symfony, API Platform and Laravel frameworks. On the front end, I build user interfaces with React and TypeScript, relying in particular on TanStack and shadcn/ui.',
     'about.bio3':
       "I've always cared deeply about code quality: clean, readable, tested and maintainable. AI agents are now part of my workflow, and my standards haven't changed: I review, I test, and I remain responsible for what goes to production. To me, software development is still a craft that calls for rigor and care.",
     'about.bio4':
-      'I love discovering and learning: I keep a close eye on new technologies and on the latest versions of languages and frameworks, and I keep my algorithm skills sharp on Codewars and HackerRank. I also keep deepening my knowledge of DDD, TDD and Clean Architecture. Here, I share what I learn: articles, projects such as Agent Pets, and cheatsheets.',
+      'I keep a close eye on new technologies and on the latest versions of languages and frameworks, and I keep my algorithm skills sharp on Codewars and HackerRank. I also keep deepening my knowledge of DDD, TDD and Clean Architecture. Here, I share what I learn: articles, projects such as Agent Pets, and cheatsheets.',
     'about.uses': 'What I use',
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',
@@ -364,7 +364,7 @@ export const ui = {
     'missing.list.projects': 'See projects in English',
     'missing.list.cheatsheets': 'See cheatsheets in English',
     'rss.title': 'Florent Val — Articles',
-    'rss.description': 'Technical articles: PHP, Symfony, Laravel, React and tooling.',
+    'rss.description': 'Technical articles: PHP, Symfony, Laravel, React, and everything I discover along the way.',
   },
 } as const;
 
