@@ -65,7 +65,8 @@ const projects = defineCollection({
     }),
 });
 
-export const cheatsheetCategories = ['Shell', 'Git', 'Symfony', 'Laravel', 'Docker'] as const;
+// Alphabetical: the cheatsheets page shows its groups in this order.
+export const cheatsheetCategories = ['Docker', 'Git', 'Laravel', 'Shell', 'Symfony'] as const;
 
 const cheatsheets = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/cheatsheets' }),
