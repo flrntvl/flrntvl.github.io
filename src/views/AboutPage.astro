@@ -96,21 +96,19 @@ const profile = profilePage(Astro.site!, {
     </div>
 
     <div class="body bio">
-      {
-        bio.map((segments) => (
-          <p>
-            {segments.map(({ text, href }) =>
-              href ? (
-                <a href={href} class="text-link">
-                  {text}
-                </a>
-              ) : (
-                text
-              ),
-            )}
-          </p>
-        ))
-      }
+      {bio.map((segments) => (
+        <p>
+          {segments.map(({ text, href }) =>
+            href ? (
+              <a href={href} class="text-link">
+                {text}
+              </a>
+            ) : (
+              text
+            ),
+          )}
+        </p>
+      ))}
     </div>
 
     <section class="block">
