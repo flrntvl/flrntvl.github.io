@@ -169,7 +169,7 @@ export const ui = {
     'about.bio3':
       "J'ai toujours accordé une grande importance à la qualité du code\u00a0: propre, lisible, testé et maintenable. Les agents IA font maintenant partie de mon workflow, sans rien changer à mes exigences\u00a0: je relis, je teste et je reste responsable de ce qui part en production. Pour moi, le développement reste un artisanat qui demande rigueur et soin.",
     'about.bio4':
-      "Je suis de près les nouvelles technologies et les dernières versions des langages et des frameworks, et j'entretiens mon niveau en algorithmique sur Codewars et HackerRank. Je continue aussi d'approfondir le DDD, le TDD et la Clean Architecture. Ici, je partage ce que j'apprends\u00a0: des articles, des projets comme Agent Pets, et des cheatsheets.",
+      "Je suis de près les nouvelles technologies et les dernières versions des langages et des frameworks, et j'entretiens mon niveau en algorithmique sur Codewars, HackerRank et Exercism. Je continue aussi d'approfondir le DDD, le TDD et la Clean Architecture. Ici, je partage ce que j'apprends\u00a0: des articles, des projets comme Agent Pets, et des cheatsheets.",
     'about.uses': "Ce que j'utilise",
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',
@@ -340,7 +340,7 @@ export const ui = {
     'about.bio3':
       "I've always cared deeply about code quality: clean, readable, tested and maintainable. AI agents are now part of my workflow, and my standards haven't changed: I review, I test, and I remain responsible for what goes to production. To me, software development is still a craft that calls for rigor and care.",
     'about.bio4':
-      'I keep a close eye on new technologies and on the latest versions of languages and frameworks, and I keep my algorithm skills sharp on Codewars and HackerRank. I also keep deepening my knowledge of DDD, TDD and Clean Architecture. Here, I share what I learn: articles, projects such as Agent Pets, and cheatsheets.',
+      'I keep a close eye on new technologies and on the latest versions of languages and frameworks, and I keep my algorithm skills sharp on Codewars, HackerRank and Exercism. I also keep deepening my knowledge of DDD, TDD and Clean Architecture. Here, I share what I learn: articles, projects such as Agent Pets, and cheatsheets.',
     'about.uses': 'What I use',
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',

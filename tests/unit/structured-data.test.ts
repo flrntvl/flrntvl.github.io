@@ -64,6 +64,7 @@ describe('profilePage', () => {
           'https://x.com/flrntvl',
           'https://www.codewars.com/users/flrntvl',
           'https://www.hackerrank.com/profile/flrntvl',
+          'https://exercism.org/profiles/flrntvl',
         ],
       },
     });

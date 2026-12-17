@@ -31,16 +31,18 @@ const contacts = [
   { label: social.x.label, value: social.x.handle, href: social.x.href },
   { label: social.codewars.label, value: social.codewars.handle, href: social.codewars.href },
   { label: social.hackerrank.label, value: social.hackerrank.handle, href: social.hackerrank.href },
+  { label: social.exercism.label, value: social.exercism.handle, href: social.exercism.href },
   { label: t('about.rss'), value: rssPath[lang], href: rssPath[lang] },
 ];
 
 // Names in the bio that become links: Agent Pets to its project page (when published in this
-// language), Codewars and HackerRank to the profiles.
+// language), Codewars, HackerRank and Exercism to the profiles.
 const agentPets = (await getProjects(lang)).find((entry) => entry.data.translationKey === 'agent-pets');
 const bioLinks = [
   ...(agentPets ? [{ label: agentPets.data.title, href: getEntryPath('projects', agentPets) }] : []),
   { label: social.codewars.label, href: social.codewars.href },
   { label: social.hackerrank.label, href: social.hackerrank.href },
+  { label: social.exercism.label, href: social.exercism.href },
 ];
 
 type Segment = { text: string; href?: string };
