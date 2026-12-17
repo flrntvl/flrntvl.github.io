@@ -7,6 +7,8 @@ import type { APIRequestContext } from '@playwright/test';
 import { fullName } from '../../src/config';
 import { expect, sitemap, test, ui } from './helpers';
 
+// Parsed JSON, read deep down by the tests below: `unknown` would need a cast at every step.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JsonLd = { '@context'?: string; '@type': string } & Record<string, any>;
 
 /** JSON-LD objects of a built page, by type. */

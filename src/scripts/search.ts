@@ -270,7 +270,11 @@ if (dialog) {
     const mod = event.metaKey || event.ctrlKey;
     if (mod && event.key.toLowerCase() === 'k') {
       event.preventDefault(); // pas la barre d'adresse du navigateur
-      dialog.open ? closeDialog() : openDialog();
+      if (dialog.open) {
+        closeDialog();
+      } else {
+        openDialog();
+      }
     } else if (event.key === '/' && !mod && !dialog.open && !isTyping(document.activeElement)) {
       event.preventDefault();
       openDialog();

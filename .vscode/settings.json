@@ -1,0 +1,15 @@
+{
+  // Format with Prettier on save, with the project's own config (.prettierrc.json, .prettierignore)
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // The Astro extension has its own formatter: use Prettier there too, so that saving gives the same result as `npm run format`
+  "[astro]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // On save (Ctrl/Cmd+S), also apply ESLint's automatic fixes, such as missing braces
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  // Lint .astro files too, not only JavaScript and TypeScript
+  "eslint.validate": ["javascript", "typescript", "astro"]
+}

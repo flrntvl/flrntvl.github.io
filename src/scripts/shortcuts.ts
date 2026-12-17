@@ -55,7 +55,11 @@ document.addEventListener('keydown', (event) => {
 
   if (key === '?') {
     event.preventDefault();
-    dialog?.open ? dialog.close() : openHelp();
+    if (dialog?.open) {
+      dialog.close();
+    } else {
+      openHelp();
+    }
     return;
   }
   if (openDialog) return; // dans l'aide, seuls « ? » et Échap agissent
