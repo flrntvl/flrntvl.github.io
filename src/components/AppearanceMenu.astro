@@ -77,9 +77,9 @@ const t = useTranslations(lang);
     justify-content: center;
   }
 
-  /* Click area around the 36 px button: 44 px high, 42 px wide (the insets start inside its 1 px border) */
+  /* 44 × 44 px click area around the 36 px button (the insets start inside its 1 px border) */
   .trigger::after {
-    inset: -5px -4px;
+    inset: -5px;
   }
 
   .trigger[aria-expanded='true'] {
