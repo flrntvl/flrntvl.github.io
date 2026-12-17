@@ -29,7 +29,9 @@ export function footnotes() {
       {
         filter: ['h2'],
         visit(node: Element, ctx: Ctx) {
-          if (prop(node, 'id') !== 'footnote-label') return;
+          if (prop(node, 'id') !== 'footnote-label') {
+            return;
+          }
           ctx.replaceNode(node, {
             type: 'element',
             tagName: 'h2',
@@ -41,7 +43,9 @@ export function footnotes() {
       {
         filter: ['a'],
         visit(node: Element, ctx: Ctx) {
-          if (prop(node, 'dataFootnoteBackref') === undefined) return;
+          if (prop(node, 'dataFootnoteBackref') === undefined) {
+            return;
+          }
           const number = String(prop(node, 'href') ?? '').match(/(\d+)$/)?.[1] ?? '';
           const label = String(prop(node, 'ariaLabel') ?? '').match(/(\d+)/)?.[1] ?? number;
           ctx.setProperty(node, 'ariaLabel', labels[langOf(ctx)].back(label));

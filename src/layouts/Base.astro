@@ -65,21 +65,19 @@ const isHome = ['/', '/en/'].includes(Astro.url.pathname);
 
 // Nom du site affiché par Google au-dessus du lien. Google ne le lit que sur la page
 // d'accueil du domaine, d'où sa seule présence sur « / ».
-const jsonLd = noindex
-  ? []
-  : [...(Astro.url.pathname === '/' ? [website(Astro.site!, lang)] : []), ...structuredData];
+const jsonLd = noindex ? [] : [...(Astro.url.pathname === '/' ? [website(Astro.site!, lang)] : []), ...structuredData];
 
 // URL absolues pour canonical / hreflang (site défini dans astro.config.mjs).
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const alternates = translated
-  ? { [lang]: canonical, [otherLang]: new URL(otherPath, Astro.site).href }
-  : undefined;
+const alternates = translated ? { [lang]: canonical, [otherLang]: new URL(otherPath, Astro.site).href } : undefined;
 
 // Link previews (Slack, LinkedIn, X…): the image is cropped to 1200 × 630, the size every
 // network shows in full, and kept in PNG or JPEG, which they all read. A drawn image
 // already is.
 async function preview(src: ImageMetadata | string) {
-  if (typeof src === 'string') return { src, width: OG_WIDTH, height: OG_HEIGHT };
+  if (typeof src === 'string') {
+    return { src, width: OG_WIDTH, height: OG_HEIGHT };
+  }
   const { src: url, attributes } = await getImage({
     src,
     width: OG_WIDTH,
@@ -119,17 +117,19 @@ const previewTags = previewImage
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {
-      !noindex && alternates && (
-        <>
-          <link rel="alternate" hreflang="fr" href={alternates.fr} />
-          <link rel="alternate" hreflang="en" href={alternates.en} />
-          <link rel="alternate" hreflang="x-default" href={alternates[defaultLang]} />
-        </>
-      )
-    }
-    {previewTags.map((tag) => <meta {...tag} />)}
-    {jsonLd.map((data) => <script type="application/ld+json" set:html={serializeJsonLd(data)} />)}
+    {!noindex && alternates && (
+      <>
+        <link rel="alternate" hreflang="fr" href={alternates.fr} />
+        <link rel="alternate" hreflang="en" href={alternates.en} />
+        <link rel="alternate" hreflang="x-default" href={alternates[defaultLang]} />
+      </>
+    )}
+    {previewTags.map((tag) => (
+      <meta {...tag} />
+    ))}
+    {jsonLd.map((data) => (
+      <script type="application/ld+json" set:html={serializeJsonLd(data)} />
+    ))}
     <link rel="alternate" type="application/rss+xml" title={t('rss.title')} href={rssPath[lang]} />
     <!-- Browsers keep favicons in their own long-lived cache: bump ?v= whenever the icon
          changes, so returning visitors get the new one (DESIGN.md, Favicon). -->
@@ -144,7 +144,9 @@ const previewTags = previewImage
     <Font cssVariable="--font-geist-mono" />
   </head>
   <body>
-    <a class="skip-link" href="#contenu">{t('a11y.skip')}</a>
+    <a class="skip-link" href="#contenu">
+      {t('a11y.skip')}
+    </a>
     <Header lang={lang} currentPath={currentPath} alternatePath={otherPath} />
     <main id="contenu" tabindex="-1">
       <slot />

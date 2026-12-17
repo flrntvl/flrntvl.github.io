@@ -13,7 +13,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "07:00"
+      time: '07:00'
       timezone: Europe/Paris # Without it, "time" is interpreted as UTC
     # Only propose versions published at least 7 days ago, so that
     # compromised or broken releases have time to be detected and pulled.
@@ -26,13 +26,13 @@ updates:
     # Remove this rule when migrating to TypeScript 7.1 (issue #18).
     ignore:
       - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
+        update-types: ['version-update:semver-major']
     # Assign each pull request to the owner, so that GitHub sends a notification
-    assignees: ["flrntvl"]
+    assignees: ['flrntvl']
     # Bundle all npm updates into a single pull request instead of one per package
     groups:
       npm: # Group name, used in the PR title
-        patterns: ["*"] # Match every dependency
+        patterns: ['*'] # Match every dependency
     # Commit message and PR title formatted as "chore(deps): …"
     commit-message:
       prefix: chore
@@ -48,11 +48,11 @@ updates:
     cooldown:
       default-days: 7
     # Assign each pull request to the owner, so that GitHub sends a notification
-    assignees: ["flrntvl"]
+    assignees: ['flrntvl']
     # Bundle all action updates into a single pull request
     groups:
       actions:
-        patterns: ["*"]
+        patterns: ['*']
     commit-message:
       prefix: chore
       include: scope

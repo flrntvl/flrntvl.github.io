@@ -52,8 +52,7 @@ if (dialog) {
   const ICONS: Record<Type | 'command', string> = {
     article:
       '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path>',
-    project:
-      '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>',
+    project: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>',
     cheatsheet: '<path d="m5 8 4 4-4 4M12 16h7"></path>',
     command: '<path d="m9 6 6 6-6 6"></path>',
   };
@@ -68,7 +67,9 @@ if (dialog) {
   /* ---------- Chargement de Pagefind ---------- */
 
   async function loadPagefind(): Promise<Pagefind | null> {
-    if (pagefind !== undefined) return pagefind;
+    if (pagefind !== undefined) {
+      return pagefind;
+    }
     try {
       const url = new URL('/pagefind/pagefind.js', location.origin).href;
       pagefind = (await import(/* @vite-ignore */ url)) as Pagefind;
@@ -91,19 +92,34 @@ if (dialog) {
     const active = s('search.active');
     const list: (Omit<Item, 'meta' | 'sub'> & { desc: string; on: boolean })[] = [
       { title: 'theme auto', desc: s('cmd.theme.auto'), on: theme === 'auto', run: close(() => setThemePref('auto')) },
-      { title: 'theme light', desc: s('cmd.theme.light'), on: theme === 'light', run: close(() => setThemePref('light')) },
+      {
+        title: 'theme light',
+        desc: s('cmd.theme.light'),
+        on: theme === 'light',
+        run: close(() => setThemePref('light')),
+      },
       { title: 'theme dark', desc: s('cmd.theme.dark'), on: theme === 'dark', run: close(() => setThemePref('dark')) },
       { title: 'lang fr', desc: s('cmd.lang.fr'), on: config.lang === 'fr', run: go(config.langPaths.fr) },
       { title: 'lang en', desc: s('cmd.lang.en'), on: config.lang === 'en', run: go(config.langPaths.en) },
       { title: 'go home', desc: s('cmd.go.home'), on: config.current === 'home', run: go(config.paths.home) },
-      { title: 'go articles', desc: s('cmd.go.articles'), on: config.current === 'articles', run: go(config.paths.articles) },
+      {
+        title: 'go articles',
+        desc: s('cmd.go.articles'),
+        on: config.current === 'articles',
+        run: go(config.paths.articles),
+      },
       {
         title: config.lang === 'fr' ? 'go projets' : 'go projects',
         desc: s('cmd.go.projects'),
         on: config.current === 'projects',
         run: go(config.paths.projects),
       },
-      { title: 'go cheatsheets', desc: s('cmd.go.cheatsheets'), on: config.current === 'cheatsheets', run: go(config.paths.cheatsheets) },
+      {
+        title: 'go cheatsheets',
+        desc: s('cmd.go.cheatsheets'),
+        on: config.current === 'cheatsheets',
+        run: go(config.paths.cheatsheets),
+      },
       {
         title: config.lang === 'fr' ? 'go a-propos' : 'go about',
         desc: s('cmd.go.about'),
@@ -156,12 +172,16 @@ if (dialog) {
   }
 
   function setActive(index: number): void {
-    if (items.length === 0) return;
+    if (items.length === 0) {
+      return;
+    }
     active = (index + items.length) % items.length;
     list.querySelectorAll<HTMLElement>('[role="option"]').forEach((el) => {
       const selected = Number(el.dataset.index) === active;
       el.setAttribute('aria-selected', String(selected));
-      if (selected) el.scrollIntoView({ block: 'nearest' });
+      if (selected) {
+        el.scrollIntoView({ block: 'nearest' });
+      }
     });
     input.setAttribute('aria-activedescendant', `search-opt-${active}`);
   }
@@ -180,7 +200,9 @@ if (dialog) {
       toolbar.hidden = true;
       const needle = normalize(query.slice(1).trim());
       const hits = commands().filter((c) => !needle || normalize(`${c.title} ${c.sub}`).includes(needle));
-      if (hits.length === 0) return showMessage(s('search.commandUnknown'));
+      if (hits.length === 0) {
+        return showMessage(s('search.commandUnknown'));
+      }
       return renderGroups([{ label: s('search.commands'), icon: 'command', items: hits }]);
     }
 
@@ -191,32 +213,42 @@ if (dialog) {
     }
 
     const engine = await loadPagefind();
-    if (id !== searchId) return;
+    if (id !== searchId) {
+      return;
+    }
     if (!engine) {
       count.textContent = '';
       return showMessage(s('search.unavailable'));
     }
 
     const search = await engine.debouncedSearch(query, {}, 120);
-    if (!search || id !== searchId) return; // recherche remplacée par une plus récente
+    if (!search || id !== searchId) {
+      return;
+    } // recherche remplacée par une plus récente
 
     const data = await Promise.all(search.results.slice(0, 30).map((r) => r.data()));
-    if (id !== searchId) return;
+    if (id !== searchId) {
+      return;
+    }
 
     // Sans aucune page marquée data-pagefind-body (aucun contenu publié), Pagefind indexe
     // tout le site : on ne garde que les articles, projets et fiches.
-    const found: Item[] = data.filter((d) => GROUPS.includes(d.meta.type as Type)).map((d) => ({
-      title: d.meta.title ?? d.url,
-      sub: d.meta.sub ?? '',
-      meta: d.meta.meta ?? '',
-      type: d.meta.type as Type,
-      url: d.url,
-      run: () => location.assign(d.url),
-    }));
+    const found: Item[] = data
+      .filter((d) => GROUPS.includes(d.meta.type as Type))
+      .map((d) => ({
+        title: d.meta.title ?? d.url,
+        sub: d.meta.sub ?? '',
+        meta: d.meta.meta ?? '',
+        type: d.meta.type as Type,
+        url: d.url,
+        run: () => location.assign(d.url),
+      }));
     const shown = found.filter((item) => !filter || item.type === filter);
 
     count.textContent = s(shown.length === 1 ? 'search.count.one' : 'search.count.other', { n: shown.length });
-    if (shown.length === 0) return showMessage(s('search.none', { q: query }));
+    if (shown.length === 0) {
+      return showMessage(s('search.none', { q: query }));
+    }
 
     renderGroups(
       GROUPS.map((type) => ({
@@ -234,7 +266,9 @@ if (dialog) {
   /* ---------- Ouverture / fermeture ---------- */
 
   function openDialog(initial = ''): void {
-    if (dialog!.open) return;
+    if (dialog!.open) {
+      return;
+    }
     lastFocus = document.activeElement as HTMLElement | null;
     dialog!.showModal();
     input.value = initial;
@@ -244,27 +278,30 @@ if (dialog) {
   }
 
   function closeDialog(): void {
-    if (dialog!.open) dialog!.close();
+    if (dialog!.open) {
+      dialog!.close();
+    }
   }
 
   dialog.addEventListener('close', () => lastFocus?.focus());
 
   // Clic sur le fond (hors du panneau) : fermeture.
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) closeDialog();
+    if (event.target === dialog) {
+      closeDialog();
+    }
   });
 
   dialog.querySelector('[data-search-close]')?.addEventListener('click', closeDialog);
 
-  document.querySelectorAll('[data-search-open]').forEach((button) =>
-    button.addEventListener('click', () => openDialog()),
-  );
+  document
+    .querySelectorAll('[data-search-open]')
+    .forEach((button) => button.addEventListener('click', () => openDialog()));
 
   /* ---------- Clavier ---------- */
 
   const isTyping = (el: Element | null) =>
-    el instanceof HTMLElement &&
-    (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
+    el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
   document.addEventListener('keydown', (event) => {
     const mod = event.metaKey || event.ctrlKey;
@@ -302,12 +339,16 @@ if (dialog) {
 
   list.addEventListener('mousemove', (event) => {
     const option = (event.target as HTMLElement).closest<HTMLElement>('[role="option"]');
-    if (option && Number(option.dataset.index) !== active) setActive(Number(option.dataset.index));
+    if (option && Number(option.dataset.index) !== active) {
+      setActive(Number(option.dataset.index));
+    }
   });
 
   list.addEventListener('click', (event) => {
     const option = (event.target as HTMLElement).closest<HTMLElement>('[role="option"]');
-    if (!option) return;
+    if (!option) {
+      return;
+    }
     const item = items[Number(option.dataset.index)];
     if (!item?.url) {
       event.preventDefault();

@@ -12,4 +12,6 @@ interface Props {
 const { date, lang, class: className } = Astro.props;
 ---
 
-<time datetime={isoDate(date)} class={className}>{formatDate(date, lang)}</time>
+<time datetime={isoDate(date)} class={className}>
+  {formatDate(date, lang)}
+</time>

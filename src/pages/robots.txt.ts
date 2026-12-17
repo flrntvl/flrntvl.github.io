@@ -5,7 +5,9 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  if (!site) throw new Error('`site` doit être défini dans astro.config.mjs pour générer robots.txt.');
+  if (!site) {
+    throw new Error('`site` doit être défini dans astro.config.mjs pour générer robots.txt.');
+  }
   const body = `User-agent: *
 Allow: /
 

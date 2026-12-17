@@ -86,7 +86,9 @@ test('a project with pets is shared with an image of its pets', async ({ page })
   for (const { path } of (['fr', 'en'] as const).flatMap((lang) => projects(lang))) {
     await page.goto(path);
     const sprites = page.locator('.sprites[role="img"]');
-    if ((await sprites.count()) === 0) continue;
+    if ((await sprites.count()) === 0) {
+      continue;
+    }
     withPets.push(path);
     const alt = await page.locator('meta[property="og:image:alt"]').getAttribute('content');
     expect(alt, path).toContain((await sprites.getAttribute('aria-label'))!);

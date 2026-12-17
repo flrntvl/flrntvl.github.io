@@ -15,13 +15,19 @@ const { text, links } = Astro.props;
 const parts = text.split(/\{(\w+)\}/);
 ---
 
-{
-  parts.map((part, i) => {
-    if (i % 2 === 0) return part;
-    const link = links[part];
-    return link && <a href={link.href} class="text-link">{link.label}</a>;
-  })
-}
+{parts.map((part, i) => {
+  if (i % 2 === 0) {
+    return part;
+  }
+  const link = links[part];
+  return (
+    link && (
+      <a href={link.href} class="text-link">
+        {link.label}
+      </a>
+    )
+  );
+})}
 
 <style>
   /* A link never breaks at the end of a line: the underline stays in one piece. */

@@ -14,8 +14,12 @@ const NO_COPY_LANGS = new Set(['text', 'txt', 'plaintext', 'output', 'console'])
 
 /** Lit la chaîne « meta » passée par Astro (chaîne brute ou { __raw }). */
 function rawMeta(meta: unknown): string {
-  if (typeof meta === 'string') return meta;
-  if (meta && typeof meta === 'object' && '__raw' in meta) return String((meta as { __raw?: string }).__raw ?? '');
+  if (typeof meta === 'string') {
+    return meta;
+  }
+  if (meta && typeof meta === 'object' && '__raw' in meta) {
+    return String((meta as { __raw?: string }).__raw ?? '');
+  }
   return '';
 }
 
@@ -23,10 +27,16 @@ function rawMeta(meta: unknown): string {
 function parseRanges(meta: string): Set<number> {
   const lines = new Set<number>();
   const match = meta.match(/\{([\d,\s-]+)\}/);
-  if (!match) return lines;
+  if (!match) {
+    return lines;
+  }
   for (const part of match[1].split(',')) {
     const [start, end = start] = part.trim().split('-').map(Number);
-    for (let n = start; n <= end; n++) if (n > 0) lines.add(n);
+    for (let n = start; n <= end; n++) {
+      if (n > 0) {
+        lines.add(n);
+      }
+    }
   }
   return lines;
 }
@@ -39,12 +49,16 @@ function parseTitle(meta: string): string | undefined {
 function extractPrompt(line: Element): void {
   const spans = line.children.filter((c): c is Element => c.type === 'element');
   const text = spans.map((s) => (s.children[0] as Text | undefined)?.value ?? '').join('');
-  if (!text.startsWith('$ ')) return;
+  if (!text.startsWith('$ ')) {
+    return;
+  }
 
   let toRemove = 2;
   for (const span of spans) {
     const node = span.children[0] as Text | undefined;
-    if (!node || toRemove === 0) break;
+    if (!node || toRemove === 0) {
+      break;
+    }
     const cut = Math.min(toRemove, node.value.length);
     node.value = node.value.slice(cut);
     toRemove -= cut;
@@ -74,7 +88,9 @@ interface CommandVar {
 
 function parseVars(meta: string): CommandVar[] {
   const raw = meta.match(/vars=(["'])(.*?)\1/)?.[2];
-  if (!raw) return [];
+  if (!raw) {
+    return [];
+  }
   return raw
     .split(';')
     .map((part) => part.trim())
@@ -96,13 +112,17 @@ function wrapVars(node: Element, vars: CommandVar[]): void {
       wrapVars(child, vars);
       return [child];
     }
-    if (child.type !== 'text' || !MARKER_RE.test(child.value)) return [child];
+    if (child.type !== 'text' || !MARKER_RE.test(child.value)) {
+      return [child];
+    }
     MARKER_RE.lastIndex = 0;
     const parts: ElementContent[] = [];
     let last = 0;
     for (const match of child.value.matchAll(MARKER_RE)) {
       const v = vars[Number(match[1])];
-      if (match.index > last) parts.push({ type: 'text', value: child.value.slice(last, match.index) });
+      if (match.index > last) {
+        parts.push({ type: 'text', value: child.value.slice(last, match.index) });
+      }
       parts.push({
         type: 'element',
         tagName: 'span',
@@ -111,7 +131,9 @@ function wrapVars(node: Element, vars: CommandVar[]): void {
       });
       last = match.index + match[0].length;
     }
-    if (last < child.value.length) parts.push({ type: 'text', value: child.value.slice(last) });
+    if (last < child.value.length) {
+      parts.push({ type: 'text', value: child.value.slice(last) });
+    }
     return parts;
   });
 }
@@ -121,7 +143,9 @@ export function codeBlocks(): ShikiTransformer {
     name: 'site:code-blocks',
     preprocess(code) {
       const vars = parseVars(rawMeta(this.options.meta));
-      if (vars.length === 0) return code;
+      if (vars.length === 0) {
+        return code;
+      }
       return code.replace(/<([\p{L}\d_-]+)>/gu, (whole, name: string) => {
         const index = vars.findIndex((v) => v.name === name);
         return index === -1 ? whole : marker(index);
@@ -129,8 +153,12 @@ export function codeBlocks(): ShikiTransformer {
     },
     line(node, line) {
       const meta = rawMeta(this.options.meta);
-      if (parseRanges(meta).has(line)) this.addClassToHast(node, 'hl');
-      if (SHELL_LANGS.has(this.options.lang)) extractPrompt(node);
+      if (parseRanges(meta).has(line)) {
+        this.addClassToHast(node, 'hl');
+      }
+      if (SHELL_LANGS.has(this.options.lang)) {
+        extractPrompt(node);
+      }
     },
     pre(node) {
       // Les couleurs viennent du CSS (variables) : on retire le style en ligne de Shiki.
@@ -138,12 +166,16 @@ export function codeBlocks(): ShikiTransformer {
     },
     root(root) {
       const pre = root.children.find((c): c is Element => c.type === 'element' && c.tagName === 'pre');
-      if (!pre) return;
+      if (!pre) {
+        return;
+      }
       const meta = rawMeta(this.options.meta);
       const lang = this.options.lang;
       const title = parseTitle(meta) ?? lang;
       const vars = parseVars(meta);
-      if (vars.length > 0) wrapVars(pre, vars);
+      if (vars.length > 0) {
+        wrapVars(pre, vars);
+      }
 
       const bar: ElementContent[] = [
         {
@@ -172,10 +204,7 @@ export function codeBlocks(): ShikiTransformer {
             dataLang: lang,
             ...(vars.length > 0 && { dataVars: JSON.stringify(vars) }),
           },
-          children: [
-            { type: 'element', tagName: 'div', properties: { className: ['cb-bar'] }, children: bar },
-            pre,
-          ],
+          children: [{ type: 'element', tagName: 'div', properties: { className: ['cb-bar'] }, children: bar }, pre],
         },
       ];
     },

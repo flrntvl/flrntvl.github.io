@@ -10,4 +10,8 @@ export async function getStaticPaths() {
 const { entry, missing } = Astro.props;
 ---
 
-{entry ? <CheatsheetPage entry={entry} /> : <MissingTranslationPage collection="cheatsheets" entry={missing!} lang="en" />}
+{entry ? (
+  <CheatsheetPage entry={entry} />
+) : (
+  <MissingTranslationPage collection="cheatsheets" entry={missing!} lang="en" />
+)}

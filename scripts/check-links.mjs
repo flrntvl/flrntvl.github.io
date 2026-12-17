@@ -55,29 +55,46 @@ function idsOf(file) {
   if (!idsCache.has(file)) {
     const html = readFileSync(file, 'utf8');
     const ids = new Set();
-    for (const m of html.matchAll(/\s(?:id|name)="([^"]*)"/g)) ids.add(m[1]);
+    for (const m of html.matchAll(/\s(?:id|name)="([^"]*)"/g)) {
+      ids.add(m[1]);
+    }
     idsCache.set(file, ids);
   }
   return idsCache.get(file);
 }
 
 const decodeEntities = (text) =>
-  text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  text
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
 
 /** URLs extracted from a file, depending on its type. */
 function extractUrls(file, text) {
   const ext = extname(file);
   const urls = [];
   if (ext === '.html') {
-    for (const m of text.matchAll(/\s(href|src|content)="([^"]*)"/g)) urls.push(m[2]);
+    for (const m of text.matchAll(/\s(href|src|content)="([^"]*)"/g)) {
+      urls.push(m[2]);
+    }
     for (const m of text.matchAll(/\ssrcset="([^"]*)"/g)) {
-      for (const part of m[1].split(',')) urls.push(part.trim().split(/\s+/)[0]);
+      for (const part of m[1].split(',')) {
+        urls.push(part.trim().split(/\s+/)[0]);
+      }
     }
   } else if (ext === '.css') {
-    for (const m of text.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) urls.push(m[1]);
+    for (const m of text.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) {
+      urls.push(m[1]);
+    }
   } else if (ext === '.xml') {
-    for (const m of text.matchAll(/<(?:loc|link)>([^<]*)<\/(?:loc|link)>/g)) urls.push(m[1]);
-    for (const m of text.matchAll(/\shref="([^"]*)"/g)) urls.push(m[1]);
+    for (const m of text.matchAll(/<(?:loc|link)>([^<]*)<\/(?:loc|link)>/g)) {
+      urls.push(m[1]);
+    }
+    for (const m of text.matchAll(/\shref="([^"]*)"/g)) {
+      urls.push(m[1]);
+    }
   }
   return urls.map((u) => decodeEntities(u.trim())).filter(Boolean);
 }
@@ -87,12 +104,20 @@ function extractUrls(file, text) {
  * (external, mailto:, data:, free text from a meta tag…).
  */
 function toInternal(url, fromFile) {
-  if (url.startsWith(SITE)) url = url.slice(SITE.length) || '/';
-  if (url.startsWith('//')) return null;
-  if (url.startsWith('#')) return { pathname: publicPath(fromFile), hash: url.slice(1), samePage: true };
+  if (url.startsWith(SITE)) {
+    url = url.slice(SITE.length) || '/';
+  }
+  if (url.startsWith('//')) {
+    return null;
+  }
+  if (url.startsWith('#')) {
+    return { pathname: publicPath(fromFile), hash: url.slice(1), samePage: true };
+  }
   if (!url.startsWith('/')) {
     // Relative links (rare): only in CSS (fonts); otherwise external or plain text.
-    if (extname(fromFile) !== '.css' || /^[a-z][a-z0-9+.-]*:/i.test(url)) return null;
+    if (extname(fromFile) !== '.css' || /^[a-z][a-z0-9+.-]*:/i.test(url)) {
+      return null;
+    }
     const base = new URL(publicPath(fromFile), 'http://x');
     url = new URL(url, base).pathname;
   }
@@ -114,7 +139,9 @@ for (const file of files) {
   const text = readFileSync(file, 'utf8');
   for (const url of extractUrls(file, text)) {
     const link = toInternal(url, file);
-    if (!link || IGNORED.has(`${publicPath(file)} → ${url}`)) continue;
+    if (!link || IGNORED.has(`${publicPath(file)} → ${url}`)) {
+      continue;
+    }
     checked++;
     const target = link.samePage ? file : resolveFile(link.pathname);
     targets.add(target ? publicPath(target) + (link.hash ? `#${link.hash}` : '') : url);
@@ -131,7 +158,9 @@ for (const file of files) {
 const unique = [...new Set(errors)];
 if (unique.length > 0) {
   console.error(`✗ ${unique.length} broken internal link(s):\n`);
-  for (const error of unique) console.error(`  ${error}`);
+  for (const error of unique) {
+    console.error(`  ${error}`);
+  }
   process.exit(1);
 }
 console.log(`✓ No broken internal links in ${files.length} files.

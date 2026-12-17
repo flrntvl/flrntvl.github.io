@@ -44,7 +44,9 @@ async function contentPages(
 }
 
 export async function sitemapResponse(site: URL | undefined): Promise<Response> {
-  if (!site) throw new Error('`site` doit être défini dans astro.config.mjs pour générer le sitemap.');
+  if (!site) {
+    throw new Error('`site` doit être défini dans astro.config.mjs pour générer le sitemap.');
+  }
   const url = (path: string) => escapeXml(new URL(path, site).href);
 
   const pages: Page[] = [

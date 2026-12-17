@@ -21,15 +21,13 @@ const projects = await getProjects(lang);
 
     {projects.length === 0 && <p class="muted empty">{t('projects.empty')}</p>}
 
-    {
-      projects.length > 0 && (
-        <div class="cs-box list">
-          {projects.map((entry) => (
-            <ProjectRow entry={entry} />
-          ))}
-        </div>
-      )
-    }
+    {projects.length > 0 && (
+      <div class="cs-box list">
+        {projects.map((entry) => (
+          <ProjectRow entry={entry} />
+        ))}
+      </div>
+    )}
   </div>
 </Base>
 

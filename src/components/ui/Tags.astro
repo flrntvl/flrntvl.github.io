@@ -7,8 +7,4 @@ interface Props {
 const { tags } = Astro.props;
 ---
 
-{
-  tags.length > 0 && (
-    <span class="tags">{tags.join(', ')}</span>
-  )
-}
+{tags.length > 0 && <span class="tags">{tags.join(', ')}</span>}

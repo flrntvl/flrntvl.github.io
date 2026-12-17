@@ -57,7 +57,10 @@ test.describe('mobile menu', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(dark).toHaveAttribute('aria-pressed', 'true');
     // The matching button in the (desktop) header menu reflects the same state
-    await expect(page.locator('[data-appearance-panel] [data-theme-pref="dark"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-appearance-panel] [data-theme-pref="dark"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
   });
 
   test('the language switcher leads to the page translation', async ({ page }) => {

@@ -41,7 +41,17 @@ const socials = [
       {t('site.name')}
     </a>
     <button type="button" class="icon-btn" aria-label={t('menu.close')} data-menu-close>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d="M6 6l12 12M18 6 6 18"></path>
       </svg>
     </button>
@@ -49,52 +59,48 @@ const socials = [
 
   <div class="content">
     <nav class="mnav" aria-label={t('nav.label')}>
-      {
-        nav.map((item) => (
-          <a href={getPath(item.key, lang)} aria-current={current === item.key ? 'page' : undefined}>
-            <span class="t">
-              {t(item.label)}
-            </span>
-            <span class="muted arrow"><Arrow /></span>
-          </a>
-        ))
-      }
+      {nav.map((item) => (
+        <a href={getPath(item.key, lang)} aria-current={current === item.key ? 'page' : undefined}>
+          <span class="t">{t(item.label)}</span>
+          <span class="muted arrow">
+            <Arrow />
+          </span>
+        </a>
+      ))}
     </nav>
 
     <AppearanceControls lang={lang} id="mobile-appearance" large>
       <div class="field">
-        <span class="lbl" id="mobile-lang">{t('lang.label')}</span>
+        <span class="lbl" id="mobile-lang">
+          {t('lang.label')}
+        </span>
         <div class="ctl" role="group" aria-labelledby="mobile-lang">
-          {
-            (Object.keys(languages) as Lang[]).map((l) =>
-              l === lang ? (
-                <a
-                  href={currentPath ?? getPath('home', l)}
-                  class="seg"
-                  aria-current={currentPath ? 'page' : 'true'}
-                  lang={l}
-                >
-                  {languages[l]}
-                </a>
-              ) : (
-                <a href={alternatePath} class="seg" hreflang={l} lang={l}>
-                  {languages[l]}
-                </a>
-              ),
-            )
-          }
+          {(Object.keys(languages) as Lang[]).map((l) =>
+            l === lang ? (
+              <a
+                href={currentPath ?? getPath('home', l)}
+                class="seg"
+                aria-current={currentPath ? 'page' : 'true'}
+                lang={l}
+              >
+                {languages[l]}
+              </a>
+            ) : (
+              <a href={alternatePath} class="seg" hreflang={l} lang={l}>
+                {languages[l]}
+              </a>
+            ),
+          )}
         </div>
       </div>
     </AppearanceControls>
 
     <div class="socials muted">
-      {
-        socials.map((link) => (
-          <a href={link.href} class="muted link-underline">
-            {link.label}
-          </a>
-        ))
-      }
+      {socials.map((link) => (
+        <a href={link.href} class="muted link-underline">
+          {link.label}
+        </a>
+      ))}
     </div>
   </div>
 </dialog>
@@ -250,7 +256,9 @@ const socials = [
     });
     // Le menu n'a de sens qu'en écran étroit : on le ferme si la fenêtre s'élargit.
     matchMedia('(min-width: 1081px)').addEventListener('change', (e) => {
-      if (e.matches && menu.open) menu.close();
+      if (e.matches && menu.open) {
+        menu.close();
+      }
     });
   }
 </script>

@@ -52,9 +52,9 @@ export async function getCheatsheets(lang: Lang): Promise<CollectionEntry<'cheat
 }
 
 export type RecentEntry =
-  | RecentItem<CollectionEntry<'articles'>> & { kind: 'article' }
-  | RecentItem<CollectionEntry<'projects'>> & { kind: 'project' }
-  | RecentItem<CollectionEntry<'cheatsheets'>> & { kind: 'cheatsheet' };
+  | (RecentItem<CollectionEntry<'articles'>> & { kind: 'article' })
+  | (RecentItem<CollectionEntry<'projects'>> & { kind: 'project' })
+  | (RecentItem<CollectionEntry<'cheatsheets'>> & { kind: 'cheatsheet' });
 
 /** Latest changes across articles, projects and cheatsheets (home page), most recent first. */
 export async function getRecent(lang: Lang, limit: number): Promise<RecentEntry[]> {
@@ -104,7 +104,9 @@ export async function getDetailPaths<C extends Collection>(collection: C, lang: 
     props: { entry },
   }));
   for (const entry of foreign) {
-    if (keys.has(entry.data.translationKey) || slugs.has(getSlug(entry))) continue;
+    if (keys.has(entry.data.translationKey) || slugs.has(getSlug(entry))) {
+      continue;
+    }
     paths.push({ params: { slug: getSlug(entry) }, props: { missing: entry } });
   }
   return paths;
@@ -120,7 +122,9 @@ export async function getAlternate<C extends Collection>(
 ): Promise<{ path: string; translated: boolean }> {
   const target = otherLangOf(entry.data.lang as Lang);
   const translation = await getTranslation(collection, entry, target);
-  if (translation) return { path: getEntryPath(collection, translation), translated: true };
+  if (translation) {
+    return { path: getEntryPath(collection, translation), translated: true };
+  }
 
   // Slug déjà pris par un autre contenu dans l'autre langue : pas de page dédiée, on renvoie à la liste.
   const taken = (await getEntries(collection, target)).some((e) => getSlug(e) === getSlug(entry));

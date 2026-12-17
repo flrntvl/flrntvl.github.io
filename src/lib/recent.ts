@@ -26,7 +26,9 @@ export function sortRecent<T>(items: { kind: Kind; entry: T; dates: Dated }[], l
   return items
     .flatMap(({ kind, entry, dates }) => {
       const date = dates.updated ?? dates.date;
-      if (!date) return [];
+      if (!date) {
+        return [];
+      }
       return [{ kind, entry, date }];
     })
     .sort((a, b) => b.date.valueOf() - a.date.valueOf())

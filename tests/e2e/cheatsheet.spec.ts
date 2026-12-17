@@ -18,7 +18,10 @@ test.describe('copy button', () => {
   test('copies the command without the "$" and confirms the copy', async ({ page }) => {
     await page.goto(sheetFr.path);
     // First shell command block without variables
-    const block = page.locator('.cb:not([data-vars])').filter({ has: page.locator('.prompt') }).first();
+    const block = page
+      .locator('.cb:not([data-vars])')
+      .filter({ has: page.locator('.prompt') })
+      .first();
     const button = block.locator('[data-copy]');
     await expect(button).toBeVisible();
     await expect(button).toHaveText('copier');
@@ -72,7 +75,6 @@ test.describe('commands with variables', () => {
     expect(copied).not.toContain(`<${name}>`);
     expect(copied).not.toMatch(/^\$/m);
   });
-
 });
 
 test.describe('commands with variables, without JavaScript', () => {

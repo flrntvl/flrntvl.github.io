@@ -13,7 +13,9 @@ function setupTocSpy(): void {
   const items = links
     .map((link) => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
     .filter((item): item is { link: HTMLAnchorElement; target: HTMLElement } => item.target !== null);
-  if (items.length === 0) return;
+  if (items.length === 0) {
+    return;
+  }
 
   let current: HTMLAnchorElement | undefined;
   let scheduled = false;
@@ -28,19 +30,26 @@ function setupTocSpy(): void {
       active = items[items.length - 1].link;
     } else {
       for (const { link, target } of items) {
-        if (target.getBoundingClientRect().top <= threshold) active = link;
-        else break;
+        if (target.getBoundingClientRect().top <= threshold) {
+          active = link;
+        } else {
+          break;
+        }
       }
     }
 
-    if (active === current) return;
+    if (active === current) {
+      return;
+    }
     current?.removeAttribute('aria-current');
     active?.setAttribute('aria-current', 'location');
     current = active;
   };
 
   const schedule = () => {
-    if (scheduled) return;
+    if (scheduled) {
+      return;
+    }
     scheduled = true;
     requestAnimationFrame(update);
   };

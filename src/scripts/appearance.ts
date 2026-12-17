@@ -57,5 +57,7 @@ function notify(): void {
 
 // En mode « auto », le script inline met déjà data-theme à jour ; on prévient les contrôles.
 darkQuery.addEventListener('change', () => {
-  if (getThemePref() === 'auto') notify();
+  if (getThemePref() === 'auto') {
+    notify();
+  }
 });

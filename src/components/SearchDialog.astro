@@ -24,9 +24,7 @@ const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
 const strings = Object.fromEntries(
   Object.entries(ui[lang]).filter(([key]) => key.startsWith('search.') || key.startsWith('cmd.')),
 );
-const paths = Object.fromEntries(
-  (Object.keys(routes) as RouteKey[]).map((key) => [key, routes[key][lang]]),
-);
+const paths = Object.fromEntries((Object.keys(routes) as RouteKey[]).map((key) => [key, routes[key][lang]]));
 const config = {
   lang,
   strings,
@@ -39,7 +37,9 @@ const config = {
 <dialog class="search" aria-label={t('search.label')} data-search-dialog data-config={JSON.stringify(config)}>
   <div class="panel">
     <div class="field">
-      <span class="icon"><SearchIcon /></span>
+      <span class="icon">
+        <SearchIcon />
+      </span>
       <input
         type="search"
         role="combobox"
@@ -60,10 +60,18 @@ const config = {
 
     <div class="toolbar" data-search-toolbar>
       <div class="chips" role="group" aria-label={t('search.filter')}>
-        <button type="button" class="chip" data-type="" aria-pressed="true">{t('common.filterAll')}</button>
-        <button type="button" class="chip" data-type="article" aria-pressed="false">{t('search.type.article')}</button>
-        <button type="button" class="chip" data-type="project" aria-pressed="false">{t('search.type.project')}</button>
-        <button type="button" class="chip" data-type="cheatsheet" aria-pressed="false">{t('search.type.cheatsheet')}</button>
+        <button type="button" class="chip" data-type="" aria-pressed="true">
+          {t('common.filterAll')}
+        </button>
+        <button type="button" class="chip" data-type="article" aria-pressed="false">
+          {t('search.type.article')}
+        </button>
+        <button type="button" class="chip" data-type="project" aria-pressed="false">
+          {t('search.type.project')}
+        </button>
+        <button type="button" class="chip" data-type="cheatsheet" aria-pressed="false">
+          {t('search.type.cheatsheet')}
+        </button>
       </div>
       <span class="count muted code" aria-live="polite" data-search-count></span>
     </div>
@@ -71,10 +79,19 @@ const config = {
     <div class="results" id="search-results" role="listbox" aria-label={t('search.label')} data-search-results></div>
 
     <div class="hints muted">
-      <span><kbd>↑</kbd><kbd>↓</kbd> {t('search.hint.navigate')}</span>
-      <span><kbd>↵</kbd> {t('search.hint.open')}</span>
-      <span><kbd>esc</kbd> {t('search.hint.close')}</span>
-      <span class="hint-cmd"><kbd>&gt;</kbd> {t('search.hint.commands')}</span>
+      <span>
+        <kbd>↑</kbd>
+        <kbd>↓</kbd> {t('search.hint.navigate')}
+      </span>
+      <span>
+        <kbd>↵</kbd> {t('search.hint.open')}
+      </span>
+      <span>
+        <kbd>esc</kbd> {t('search.hint.close')}
+      </span>
+      <span class="hint-cmd">
+        <kbd>&gt;</kbd> {t('search.hint.commands')}
+      </span>
     </div>
   </div>
 </dialog>

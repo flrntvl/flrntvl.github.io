@@ -22,17 +22,14 @@ const t = useTranslations(lang);
   <span class="row-main">
     <span class="row-title body">{title}</span>
     <span class="row-sub body muted">{description}</span>
-    {
-      detailed && (
-        <span class="row-meta code muted">
-          <span>{t(`level.${level}`)}</span>
-          {' · '}
-          <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
-          {tags.length > 0 && ' · '}
-          <Tags tags={tags} />
-        </span>
-      )
-    }
+    {detailed && (
+      <span class="row-meta code muted">
+        <span>{t(`level.${level}`)}</span>
+        {' · '}
+        <span>{fill(t('common.readingTime'), { n: readingTime(entry.body) })}</span>
+        {tags.length > 0 && ' · '}
+        <Tags tags={tags} />
+      </span>
+    )}
   </span>
 </a>
-

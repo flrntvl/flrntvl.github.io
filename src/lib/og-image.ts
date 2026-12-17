@@ -71,7 +71,9 @@ let tokensCss: string | undefined;
 function lightColor(name: string): string {
   tokensCss ??= readFileSync('src/styles/tokens.css', 'utf8');
   const match = tokensCss.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,8})`));
-  if (!match) throw new Error(`--${name} not found in tokens.css`);
+  if (!match) {
+    throw new Error(`--${name} not found in tokens.css`);
+  }
   return match[1];
 }
 
@@ -101,13 +103,24 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, pr
 /** Title size: smaller as the title grows, so that it fits in three lines (two beside pets, over four lines of description). */
 const titleSize = (title: string, narrow: boolean) =>
   narrow
-    ? title.length > 22 ? 64 : title.length > 11 ? 80 : 96
-    : title.length > 48 ? 68 : title.length > 24 ? 80 : 96;
+    ? title.length > 22
+      ? 64
+      : title.length > 11
+        ? 80
+        : 96
+    : title.length > 48
+      ? 68
+      : title.length > 24
+        ? 80
+        : 96;
 
 /** First frame of a row of a sprite sheet, as a data URI, at its own size: pixels stay sharp. */
 async function petFrame({ file, row }: { file: string; row: number }): Promise<string> {
   const { cellWidth: width, cellHeight: height } = PET_SHEET;
-  const png = await sharp(file).extract({ left: 0, top: row * height, width, height }).png().toBuffer();
+  const png = await sharp(file)
+    .extract({ left: 0, top: row * height, width, height })
+    .png()
+    .toBuffer();
   return `data:image/png;base64,${png.toString('base64')}`;
 }
 
@@ -139,9 +152,18 @@ export async function renderOgImage({ kind, title, description, pets = [] }: OgI
     'div',
     { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', width: 448, marginLeft: 'auto' },
     frames.map((src) =>
-      el('div', { display: 'flex', width: 224, height: 200, justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }, [
-        el('img', { width: cellWidth, height: cellHeight }, undefined, { src, width: cellWidth, height: cellHeight }),
-      ]),
+      el(
+        'div',
+        {
+          display: 'flex',
+          width: 224,
+          height: 200,
+          justifyContent: 'center',
+          alignItems: 'center',
+          overflow: 'hidden',
+        },
+        [el('img', { width: cellWidth, height: cellHeight }, undefined, { src, width: cellWidth, height: cellHeight })],
+      ),
     ),
   );
 

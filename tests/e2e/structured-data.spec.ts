@@ -28,7 +28,9 @@ const sectionOf = (path: string) => {
 for (const { path, lang } of sitemap()) {
   test(`${path} has valid structured data`, async ({ request }) => {
     const { objects, byType } = await structuredData(request, path);
-    for (const object of objects) expect(object['@context'], object['@type']).toBe('https://schema.org');
+    for (const object of objects) {
+      expect(object['@context'], object['@type']).toBe('https://schema.org');
+    }
 
     // A content page: where it sits, from its section, which is a page of the site.
     const section = sectionOf(path);
@@ -56,7 +58,10 @@ test('the home page names the site', async ({ request }) => {
   expect(byType('WebSite')).toMatchObject({ name: fullName, url: 'https://flrntvl.dev/' });
 });
 
-for (const [lang, path] of [['fr', '/a-propos/'], ['en', '/en/about/']] as const) {
+for (const [lang, path] of [
+  ['fr', '/a-propos/'],
+  ['en', '/en/about/'],
+] as const) {
   test(`${path} describes the author, with a photo that is served`, async ({ request }) => {
     const { byType } = await structuredData(request, path);
     const profile = byType('ProfilePage');

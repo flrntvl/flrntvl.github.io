@@ -22,7 +22,22 @@ interface Props {
 
 const { entry } = Astro.props;
 // `status` is not shown: a listed project is expected to be online, and "Voir le site" already says so.
-const { lang, title, description, stack, year, date, updated, role, hosting, repo, url, cover, coverSprites, coverAlt } = entry.data;
+const {
+  lang,
+  title,
+  description,
+  stack,
+  year,
+  date,
+  updated,
+  role,
+  hosting,
+  repo,
+  url,
+  cover,
+  coverSprites,
+  coverAlt,
+} = entry.data;
 const t = useTranslations(lang);
 
 const { Content, headings } = await render(entry);
@@ -56,44 +71,51 @@ const breadcrumb = breadcrumbList([
 >
   <div class="reading project" data-pagefind-body>
     <SearchMeta type="project" title={title} sub={description} meta={stack[0] ?? ''} />
-    <Breadcrumb lang={lang} items={[{ label: t('projects.title'), href: getPath('projects', lang) }, { label: title }]} />
+    <Breadcrumb
+      lang={lang}
+      items={[{ label: t('projects.title'), href: getPath('projects', lang) }, { label: title }]}
+    />
     <h1 class="title">{title}</h1>
     <p class="body muted lead">{description}</p>
 
     <PageMeta lang={lang} body={entry.body} date={date} year={year} updated={updated} />
 
-    {
-      (repo || url) && (
-        <div class="actions" data-pagefind-ignore>
-          {repo && <a href={repo} class="btn btn-primary">{t('project.source')}<Arrow dir="external" /></a>}
-          {url && <a href={url} class="btn">{t('project.site')}<Arrow dir="external" /></a>}
-        </div>
-      )
-    }
+    {(repo || url) && (
+      <div class="actions" data-pagefind-ignore>
+        {repo && (
+          <a href={repo} class="btn btn-primary">
+            {t('project.source')}
+            <Arrow dir="external" />
+          </a>
+        )}
+        {url && (
+          <a href={url} class="btn">
+            {t('project.site')}
+            <Arrow dir="external" />
+          </a>
+        )}
+      </div>
+    )}
 
-    {
-      facts.length > 0 && (
-        <dl class="facts">
-          {facts.map((fact) => (
-            <div class="stack">
-              <dt>{fact.label}</dt>
-              <dd class:list={{ code: fact.code }}>{fact.items ? <DotList items={fact.items} /> : fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )
-    }
+    {facts.length > 0 && (
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div class="stack">
+            <dt>{fact.label}</dt>
+            <dd class:list={{ code: fact.code }}>{fact.items ? <DotList items={fact.items} /> : fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
 
     <figure class="cover">
-      {
-        coverSprites ? (
-          <SpriteCover sprites={coverSprites} alt={coverAlt ?? ''} />
-        ) : cover ? (
-          <Image src={cover} alt={coverAlt ?? ''} widths={[640, 1056, 1600]} sizes="(max-width: 1120px) 100vw, 1056px" />
-        ) : (
-          <div class="placeholder cover-placeholder">{t('project.cover')}</div>
-        )
-      }
+      {coverSprites ? (
+        <SpriteCover sprites={coverSprites} alt={coverAlt ?? ''} />
+      ) : cover ? (
+        <Image src={cover} alt={coverAlt ?? ''} widths={[640, 1056, 1600]} sizes="(max-width: 1120px) 100vw, 1056px" />
+      ) : (
+        <div class="placeholder cover-placeholder">{t('project.cover')}</div>
+      )}
     </figure>
 
     <TocMobile lang={lang} items={toc.map((h) => ({ href: `#${h.slug}`, label: h.text }))} />
@@ -102,31 +124,27 @@ const breadcrumb = breadcrumbList([
       <Content />
     </div>
 
-    {
-      toc.length > 0 && (
-        <aside class="side reading-side">
-          <nav class="toc" aria-label={t('common.toc')}>
-            <span class="toc-title">{t('common.toc')}</span>
-            {toc.map((h) => (
-              <a href={`#${h.slug}`}>{h.text}</a>
-            ))}
-          </nav>
-        </aside>
-      )
-    }
+    {toc.length > 0 && (
+      <aside class="side reading-side">
+        <nav class="toc" aria-label={t('common.toc')}>
+          <span class="toc-title">{t('common.toc')}</span>
+          {toc.map((h) => (
+            <a href={`#${h.slug}`}>{h.text}</a>
+          ))}
+        </nav>
+      </aside>
+    )}
 
-    {
-      others.length > 0 && (
-        <section class="others" data-pagefind-ignore>
-          <h2 class="sh">{t('project.others')}</h2>
-          <div class="cs-box">
-            {others.map((other) => (
-              <ProjectRow entry={other} />
-            ))}
-          </div>
-        </section>
-      )
-    }
+    {others.length > 0 && (
+      <section class="others" data-pagefind-ignore>
+        <h2 class="sh">{t('project.others')}</h2>
+        <div class="cs-box">
+          {others.map((other) => (
+            <ProjectRow entry={other} />
+          ))}
+        </div>
+      </section>
+    )}
   </div>
   <ProseScripts />
 </Base>

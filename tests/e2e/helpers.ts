@@ -63,9 +63,7 @@ export function titleOf(path: string): string {
 
 /** A distinctive word from a title (the longest one), for a search that must find it. */
 export function keyword(title: string): string {
-  return title
-    .split(/[^\p{L}\p{N}]+/u)
-    .sort((a, b) => b.length - a.length)[0];
+  return title.split(/[^\p{L}\p{N}]+/u).sort((a, b) => b.length - a.length)[0];
 }
 
 /**
@@ -81,22 +79,34 @@ export const test = base.extend<{ allowedStatuses: number[]; pageErrors: string[
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(`JavaScript error: ${error.message}`));
       page.on('console', (message) => {
-        if (message.type() !== 'error') return;
+        if (message.type() !== 'error') {
+          return;
+        }
         // The browser also logs expected 404 responses to the console: already filtered below.
-        if (/status of 404/.test(message.text()) && allowedStatuses.includes(404)) return;
+        if (/status of 404/.test(message.text()) && allowedStatuses.includes(404)) {
+          return;
+        }
         errors.push(`Console: ${message.text()}`);
       });
       page.on('response', (response) => {
         const url = response.url();
-        if (!baseURL || !url.startsWith(baseURL)) return;
+        if (!baseURL || !url.startsWith(baseURL)) {
+          return;
+        }
         const status = response.status();
-        if (status >= 400 && !allowedStatuses.includes(status)) errors.push(`HTTP ${status}: ${url}`);
+        if (status >= 400 && !allowedStatuses.includes(status)) {
+          errors.push(`HTTP ${status}: ${url}`);
+        }
       });
       page.on('requestfailed', (request) => {
         const url = request.url();
         // Navigation interrupted by another one (link click): not a site error.
-        if (request.failure()?.errorText.includes('ERR_ABORTED')) return;
-        if (baseURL && url.startsWith(baseURL)) errors.push(`Request failed: ${url}`);
+        if (request.failure()?.errorText.includes('ERR_ABORTED')) {
+          return;
+        }
+        if (baseURL && url.startsWith(baseURL)) {
+          errors.push(`Request failed: ${url}`);
+        }
       });
       await use(errors);
       expect(errors, 'errors caught during the test').toEqual([]);

@@ -27,17 +27,15 @@ const { sprites, alt } = Astro.props;
 ---
 
 <div class="sprites" role="img" aria-label={alt}>
-  {
-    sprites.map((s) => (
-      <div class="pet">
-        <span
-          class="sprite"
-          style={`--sheet: url(${s.sheet.src}); --row: ${s.row}; --frames: ${s.frames}; --dur: ${s.duration}ms`}
-        />
-        <span class="caption">{s.caption}</span>
-      </div>
-    ))
-  }
+  {sprites.map((s) => (
+    <div class="pet">
+      <span
+        class="sprite"
+        style={`--sheet: url(${s.sheet.src}); --row: ${s.row}; --frames: ${s.frames}; --dur: ${s.duration}ms`}
+      />
+      <span class="caption">{s.caption}</span>
+    </div>
+  ))}
 </div>
 
 <style>

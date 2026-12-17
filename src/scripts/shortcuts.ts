@@ -17,28 +17,35 @@ const PENDING_MS = 1200;
 let pendingGo = 0; // horodatage du dernier « g », 0 si aucun
 
 const isTyping = (el: Element | null) =>
-  el instanceof HTMLElement &&
-  (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
+  el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
 function openHelp(): void {
-  if (dialog && !dialog.open) dialog.showModal();
+  if (dialog && !dialog.open) {
+    dialog.showModal();
+  }
 }
 
-document.querySelectorAll('[data-shortcuts-open]').forEach((button) =>
-  button.addEventListener('click', openHelp),
-);
+document.querySelectorAll('[data-shortcuts-open]').forEach((button) => button.addEventListener('click', openHelp));
 dialog?.querySelector('[data-shortcuts-close]')?.addEventListener('click', () => dialog.close());
 dialog?.addEventListener('click', (event) => {
-  if (event.target === dialog) dialog.close(); // clic sur le fond
+  if (event.target === dialog) {
+    dialog.close();
+  } // clic sur le fond
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-  if (isTyping(document.activeElement)) return;
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) {
+    return;
+  }
+  if (isTyping(document.activeElement)) {
+    return;
+  }
 
   // Une autre fenêtre est ouverte (recherche…) : seul Échap compte, géré nativement.
   const openDialog = document.querySelector('dialog[open]');
-  if (openDialog && openDialog !== dialog) return;
+  if (openDialog && openDialog !== dialog) {
+    return;
+  }
 
   const key = event.key;
 
@@ -62,7 +69,9 @@ document.addEventListener('keydown', (event) => {
     }
     return;
   }
-  if (openDialog) return; // dans l'aide, seuls « ? » et Échap agissent
+  if (openDialog) {
+    return;
+  } // dans l'aide, seuls « ? » et Échap agissent
 
   switch (key.toLowerCase()) {
     case 'g':

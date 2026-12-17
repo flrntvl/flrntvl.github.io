@@ -59,34 +59,32 @@ const profile = profilePage(Astro.site!, {
     </div>
 
     <div class="body bio">
-      {(['about.bio1', 'about.bio2', 'about.bio3', 'about.bio4'] as const).map((key) => <p>{t(key)}</p>)}
+      {(['about.bio1', 'about.bio2', 'about.bio3', 'about.bio4'] as const).map((key) => (
+        <p>{t(key)}</p>
+      ))}
     </div>
 
     <section class="block">
       <h2 class="sh">{t('about.uses')}</h2>
       <dl class="list">
-        {
-          uses.map((item) => (
-            <div class="stack">
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))
-        }
+        {uses.map((item) => (
+          <div class="stack">
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
       </dl>
     </section>
 
     <section class="block">
       <h2 class="sh">{t('about.contact')}</h2>
       <div class="list">
-        {
-          contacts.map((item) => (
-            <a href={item.href} class="contact">
-              <span>{item.label}</span>
-              <span class="muted code handle link-underline">{item.value}</span>
-            </a>
-          ))
-        }
+        {contacts.map((item) => (
+          <a href={item.href} class="contact">
+            <span>{item.label}</span>
+            <span class="muted code handle link-underline">{item.value}</span>
+          </a>
+        ))}
       </div>
     </section>
   </div>

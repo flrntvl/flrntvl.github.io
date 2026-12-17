@@ -21,9 +21,7 @@ const articles = defineCollection({
     tags: z.array(z.string()).default([]),
     level: z.enum(['debutant', 'intermediaire', 'avance']),
     prerequisites: z.string().optional(),
-    history: z
-      .array(z.object({ date: z.coerce.date(), note: z.string() }))
-      .default([]),
+    history: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

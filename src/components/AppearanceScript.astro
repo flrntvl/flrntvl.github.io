@@ -19,8 +19,7 @@
     };
     const apply = () => {
       const theme = read('theme');
-      root.dataset.theme =
-        theme === 'light' || theme === 'dark' ? theme : darkQuery.matches ? 'dark' : 'light';
+      root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : darkQuery.matches ? 'dark' : 'light';
     };
     apply();
     // Ancien réglage « style » (éditorial / dev), supprimé le 15 nov. 2026 : on l'efface.
@@ -35,7 +34,9 @@
     // Mode « auto » : suivre les changements de l'appareil.
     darkQuery.addEventListener('change', () => {
       const theme = read('theme');
-      if (theme !== 'light' && theme !== 'dark') apply();
+      if (theme !== 'light' && theme !== 'dark') {
+        apply();
+      }
     });
   })();
 </script>

@@ -164,7 +164,7 @@ export const ui = {
     'about.tagline': 'Florent Val, software engineer.',
     'about.photo': 'Photo de Florent Val',
     'about.bio1':
-      "Software engineer depuis un peu plus de 8 ans, je conçois et développe des applications web métier complexes, aussi bien côté back-end que front-end.",
+      'Software engineer depuis un peu plus de 8 ans, je conçois et développe des applications web métier complexes, aussi bien côté back-end que front-end.',
     'about.bio2':
       "Je travaille principalement avec PHP et les frameworks Symfony, API Platform et Laravel. Côté front-end, je développe des interfaces utilisateur avec React et TypeScript, en m'appuyant notamment sur TanStack et shadcn/ui.",
     'about.bio3':
@@ -286,7 +286,8 @@ export const ui = {
     'articles.intro':
       'What I learn building web applications: PHP, Symfony, Laravel, React and the tooling around them.',
     'articles.filter': 'Filter by topic',
-    'articles.empty': 'The first article is coming soon. In the meantime, here are the {projects} and the {cheatsheets}.',
+    'articles.empty':
+      'The first article is coming soon. In the meantime, here are the {projects} and the {cheatsheets}.',
     'article.level': 'Level',
     'article.prerequisites': 'Prerequisites',
     'article.history': 'History',
@@ -331,13 +332,13 @@ export const ui = {
     'about.tagline': 'Florent Val, software engineer.',
     'about.photo': 'Photo of Florent Val',
     'about.bio1':
-      "A web software engineer for a little over 8 years, I design and build complex business web applications, on both the back end and the front end.",
+      'A web software engineer for a little over 8 years, I design and build complex business web applications, on both the back end and the front end.',
     'about.bio2':
-      "I mainly work with PHP and the Symfony, API Platform and Laravel frameworks. On the front end, I build user interfaces with React and TypeScript, relying in particular on TanStack and shadcn/ui.",
+      'I mainly work with PHP and the Symfony, API Platform and Laravel frameworks. On the front end, I build user interfaces with React and TypeScript, relying in particular on TanStack and shadcn/ui.',
     'about.bio3':
       "I've always cared deeply about code quality: clean, readable, testable and maintainable. To me, software development is a craft that calls for rigor and care, and that hasn't changed now that I code with AI agents. Productivity should never come at the expense of quality.",
     'about.bio4':
-      "I keep deepening my knowledge of DDD, TDD and Clean Architecture. I put my experience and engineering skills to work in AI-assisted development, to build robust, long-lasting applications.",
+      'I keep deepening my knowledge of DDD, TDD and Clean Architecture. I put my experience and engineering skills to work in AI-assisted development, to build robust, long-lasting applications.',
     'about.uses': 'What I use',
     'about.backend': 'Back-end',
     'about.frontend': 'Front-end',

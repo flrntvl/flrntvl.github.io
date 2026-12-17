@@ -14,7 +14,9 @@ const { type, title, sub, meta } = Astro.props;
 ---
 
 <div hidden data-pagefind-ignore>
-  <span data-pagefind-meta="type" data-pagefind-filter="type">{type}</span>
+  <span data-pagefind-meta="type" data-pagefind-filter="type">
+    {type}
+  </span>
   <span data-pagefind-meta="title">{title}</span>
   <span data-pagefind-meta="sub">{sub}</span>
   <span data-pagefind-meta="meta">{meta}</span>

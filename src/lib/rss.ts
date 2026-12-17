@@ -11,7 +11,9 @@ const escapeXml = (text: string) =>
   text.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!);
 
 export async function rssResponse(lang: Lang, site: URL | undefined): Promise<Response> {
-  if (!site) throw new Error('`site` doit être défini dans astro.config.mjs pour générer le flux RSS.');
+  if (!site) {
+    throw new Error('`site` doit être défini dans astro.config.mjs pour générer le flux RSS.');
+  }
   const t = useTranslations(lang);
   const articles = await getArticles(lang);
   const url = (path: string) => new URL(path, site).href;

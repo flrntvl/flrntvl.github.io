@@ -29,11 +29,7 @@ const systems = [
   .map((s) => s.label);
 ---
 
-<a
-  href={getEntryPath('cheatsheets', entry)}
-  class:list={['cs-row', { stacked }]}
-  data-search={search}
->
+<a href={getEntryPath('cheatsheets', entry)} class:list={['cs-row', { stacked }]} data-search={search}>
   <span class="cs-head">
     <span class="row-title">{title}</span>
     {
@@ -48,37 +44,31 @@ const systems = [
   </span>
   {command && <code class="row-cmd code">{command}</code>}
   {stacked && <span class="cs-desc muted">{description}</span>}
-  {
-    stacked && (
-      <span class="cs-meta muted">
-        {
-          destructive && (
-            <DotItem first>
-              <span class="warn-text" title={t('cheatsheet.destructiveTitle')}>
-                {t('cheatsheet.destructive')}
-              </span>
+  {stacked && (
+    <span class="cs-meta muted">
+      {destructive && (
+        <DotItem first>
+          <span class="warn-text" title={t('cheatsheet.destructiveTitle')}>
+            {t('cheatsheet.destructive')}
+          </span>
+        </DotItem>
+      )}
+      {systems.length > 0 && (
+        <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
+          {systems.map((system, i) => (
+            <DotItem first={i === 0 && !destructive}>
+              {i === 0 && <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>}
+              {system}
             </DotItem>
-          )
-        }
-        {
-          systems.length > 0 && (
-            <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
-              {systems.map((system, i) => (
-                <DotItem first={i === 0 && !destructive}>
-                  {i === 0 && <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>}
-                  {system}
-                </DotItem>
-              ))}
-            </span>
-          )
-        }
-        <DotList
-          items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]}
-          continues={destructive || systems.length > 0}
-        />
-      </span>
-    )
-  }
+          ))}
+        </span>
+      )}
+      <DotList
+        items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]}
+        continues={destructive || systems.length > 0}
+      />
+    </span>
+  )}
 </a>
 
 <style>

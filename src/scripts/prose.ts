@@ -30,7 +30,9 @@ const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
 
 function setupVariables(): void {
   const blocks = document.querySelectorAll<HTMLElement>('.cb[data-vars]');
-  if (blocks.length === 0) return;
+  if (blocks.length === 0) {
+    return;
+  }
 
   // One tooltip for the page, shown on hover and on keyboard focus.
   const tip = document.createElement('div');
@@ -54,7 +56,9 @@ function setupVariables(): void {
   };
   addEventListener('scroll', hideTip, { passive: true });
   addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') hideTip();
+    if (event.key === 'Escape') {
+      hideTip();
+    }
   });
 
   blocks.forEach((block) => {
@@ -69,7 +73,9 @@ function setupVariables(): void {
         field.dataset.var = v.name;
         field.dataset.example = v.placeholder;
         field.placeholder = `<${v.name}>`;
-        if (/^\d+$/.test(v.placeholder)) field.inputMode = 'numeric';
+        if (/^\d+$/.test(v.placeholder)) {
+          field.inputMode = 'numeric';
+        }
         field.autocomplete = 'off';
         field.spellcheck = false;
         field.setAttribute('aria-label', v.name);
@@ -88,16 +94,22 @@ function setupVariables(): void {
         field.addEventListener('input', () => {
           hideTip();
           fields.forEach((other) => {
-            if (other !== field) other.value = field.value;
+            if (other !== field) {
+              other.value = field.value;
+            }
             resize(other);
           });
         });
         field.addEventListener('mouseenter', () => {
-          if (document.activeElement !== field) showTip(field);
+          if (document.activeElement !== field) {
+            showTip(field);
+          }
         });
         field.addEventListener('mouseleave', hideTip);
         field.addEventListener('focus', () => {
-          if (!field.value && field.matches(':focus-visible')) showTip(field);
+          if (!field.value && field.matches(':focus-visible')) {
+            showTip(field);
+          }
         });
         field.addEventListener('blur', hideTip);
       });
@@ -112,7 +124,9 @@ function setupVariables(): void {
 function setupCopyButtons(): void {
   document.querySelectorAll<HTMLButtonElement>('.cb [data-copy]').forEach((button) => {
     const code = button.closest('.cb')?.querySelector('pre code');
-    if (!code || !navigator.clipboard) return;
+    if (!code || !navigator.clipboard) {
+      return;
+    }
 
     button.textContent = labels[lang].copy;
     button.setAttribute('aria-label', button.dataset.copyLabel ?? labels[lang].aria);
@@ -149,7 +163,9 @@ function setupCopyButtons(): void {
 
 async function setupDiagrams(): Promise<void> {
   const blocks = document.querySelectorAll<HTMLElement>('pre > code.language-mermaid');
-  if (blocks.length === 0) return;
+  if (blocks.length === 0) {
+    return;
+  }
 
   // Remplace chaque bloc de code par un conteneur (cadre + zone défilante) qui garde la source.
   const diagrams = [...blocks].map((code) => {

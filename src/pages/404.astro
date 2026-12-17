@@ -24,31 +24,31 @@ const versions: { lang: Lang; home: string }[] = [
   <div class="container-narrow page">
     <p class="code muted code-404">404</p>
 
-    {
-      versions.map(({ lang, home }) => {
-        const tl = useTranslations(lang);
-        return (
-          <div
-            data-not-found={lang}
-            data-title={`${tl('notFound.title')} — ${fullName}`}
-            lang={lang === 'fr' ? undefined : lang}
-            hidden={lang !== 'fr'}
-          >
-            <h1 class="page-title">{tl('notFound.title')}</h1>
-            <p class="body muted page-intro">{tl('notFound.text')}</p>
+    {versions.map(({ lang, home }) => {
+      const tl = useTranslations(lang);
+      return (
+        <div
+          data-not-found={lang}
+          data-title={`${tl('notFound.title')} — ${fullName}`}
+          lang={lang === 'fr' ? undefined : lang}
+          hidden={lang !== 'fr'}
+        >
+          <h1 class="page-title">{tl('notFound.title')}</h1>
+          <p class="body muted page-intro">{tl('notFound.text')}</p>
 
-            {/* The search button opens the same dialog as the header one (src/scripts/search.ts). */}
-            <div class="actions">
-              <a href={home} class="btn btn-primary">{tl('notFound.back')}</a>
-              <button type="button" class="btn" data-search-open>
-                <SearchIcon />
-                {tl('search.open')}
-              </button>
-            </div>
+          {/* The search button opens the same dialog as the header one (src/scripts/search.ts). */}
+          <div class="actions">
+            <a href={home} class="btn btn-primary">
+              {tl('notFound.back')}
+            </a>
+            <button type="button" class="btn" data-search-open>
+              <SearchIcon />
+              {tl('search.open')}
+            </button>
           </div>
-        );
-      })
-    }
+        </div>
+      );
+    })}
 
     <!-- Right after the text, so the English version shows before the first paint. -->
     <script is:inline>

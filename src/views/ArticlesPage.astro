@@ -28,52 +28,48 @@ const years = [...new Set(articles.map((a) => a.data.date.getUTCFullYear()))];
 <Base title={t('articles.title')} description={t('articles.intro')}>
   <div class="container-narrow page">
     <ListHeader title={t('articles.title')} intro={t('articles.intro')}>
-      <a slot="aside" href={rssPath[lang]} class="muted code rss link-underline">{t('common.rss')}</a>
+      <a slot="aside" href={rssPath[lang]} class="muted code rss link-underline">
+        {t('common.rss')}
+      </a>
     </ListHeader>
 
-    {
-      topics.length > 1 && (
-        <div class="chips filters" role="group" aria-label={t('articles.filter')} data-topic-filters hidden>
-          <button type="button" class="chip" data-topic="" aria-pressed="true">
-            {t('common.filterAll')}
+    {topics.length > 1 && (
+      <div class="chips filters" role="group" aria-label={t('articles.filter')} data-topic-filters hidden>
+        <button type="button" class="chip" data-topic="" aria-pressed="true">
+          {t('common.filterAll')}
+        </button>
+        {topics.map((topic) => (
+          <button type="button" class="chip" data-topic={topic.toLowerCase()} aria-pressed="false">
+            {topic}
           </button>
-          {topics.map((topic) => (
-            <button type="button" class="chip" data-topic={topic.toLowerCase()} aria-pressed="false">
-              {topic}
-            </button>
-          ))}
+        ))}
+      </div>
+    )}
+
+    {articles.length === 0 && (
+      <p class="muted empty">
+        <LinkedText
+          text={t('articles.empty')}
+          links={{
+            projects: { href: getPath('projects', lang), label: t('home.intro.projects') },
+            cheatsheets: { href: getPath('cheatsheets', lang), label: t('home.intro.cheatsheets') },
+          }}
+        />
+      </p>
+    )}
+
+    {years.map((year) => (
+      <section class="year" data-year>
+        <h2 class="sh code">{year}</h2>
+        <div class="rows">
+          {articles
+            .filter((a) => a.data.date.getUTCFullYear() === year)
+            .map((entry) => (
+              <ArticleRow entry={entry} detailed />
+            ))}
         </div>
-      )
-    }
-
-    {
-      articles.length === 0 && (
-        <p class="muted empty">
-          <LinkedText
-            text={t('articles.empty')}
-            links={{
-              projects: { href: getPath('projects', lang), label: t('home.intro.projects') },
-              cheatsheets: { href: getPath('cheatsheets', lang), label: t('home.intro.cheatsheets') },
-            }}
-          />
-        </p>
-      )
-    }
-
-    {
-      years.map((year) => (
-        <section class="year" data-year>
-          <h2 class="sh code">{year}</h2>
-          <div class="rows">
-            {articles
-              .filter((a) => a.data.date.getUTCFullYear() === year)
-              .map((entry) => (
-                <ArticleRow entry={entry} detailed />
-              ))}
-          </div>
-        </section>
-      ))
-    }
+      </section>
+    ))}
   </div>
 </Base>
 

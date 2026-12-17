@@ -35,33 +35,41 @@ const goKeys: { key: string; label: string }[] = [
   <dl class="keys">
     <div>
       <dd>{t('shortcuts.search')}</dd>
-      <dt><kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> {t('shortcuts.or')} <kbd>/</kbd></dt>
+      <dt>
+        <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> {t('shortcuts.or')} <kbd>/</kbd>
+      </dt>
     </div>
     <div>
       <dd>{t('shortcuts.commands')}</dd>
-      <dt><kbd>&gt;</kbd></dt>
+      <dt>
+        <kbd>&gt;</kbd>
+      </dt>
     </div>
-    {
-      goKeys.map((item) => (
-        <div>
-          <dd>{item.label}</dd>
-          <dt>
-            <kbd>g</kbd> {t('shortcuts.then')} <kbd>{item.key}</kbd>
-          </dt>
-        </div>
-      ))
-    }
+    {goKeys.map((item) => (
+      <div>
+        <dd>{item.label}</dd>
+        <dt>
+          <kbd>g</kbd> {t('shortcuts.then')} <kbd>{item.key}</kbd>
+        </dt>
+      </div>
+    ))}
     <div>
       <dd>{t('shortcuts.theme')}</dd>
-      <dt><kbd>t</kbd></dt>
+      <dt>
+        <kbd>t</kbd>
+      </dt>
     </div>
     <div>
       <dd>{t('shortcuts.help')}</dd>
-      <dt><kbd>?</kbd></dt>
+      <dt>
+        <kbd>?</kbd>
+      </dt>
     </div>
     <div>
       <dd>{t('shortcuts.escape')}</dd>
-      <dt><kbd>esc</kbd></dt>
+      <dt>
+        <kbd>esc</kbd>
+      </dt>
     </div>
   </dl>
 </dialog>

@@ -24,7 +24,6 @@ const nav: { key: RouteKey; label: UiKey }[] = [
   { key: 'cheatsheets', label: 'nav.cheatsheets' },
   { key: 'about', label: 'nav.about' },
 ];
-
 ---
 
 <header class="header">
@@ -34,48 +33,62 @@ const nav: { key: RouteKey; label: UiKey }[] = [
     </a>
 
     <nav class="nav" aria-label={t('nav.label')}>
-      {
-        nav.map((item) => (
-          <a href={getPath(item.key, lang)} aria-current={current === item.key ? 'page' : undefined}>
-            {t(item.label)}
-          </a>
-        ))
-      }
+      {nav.map((item) => (
+        <a href={getPath(item.key, lang)} aria-current={current === item.key ? 'page' : undefined}>
+          {t(item.label)}
+        </a>
+      ))}
     </nav>
 
     <div class="tools">
       <button type="button" class="hdr-btn muted search" data-search-open>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
         <span class="search-label">{t('search.open')}</span>
-        <kbd class="kbd-apple" aria-hidden="true">⌘K</kbd>
-        <kbd class="kbd-other" aria-hidden="true">Ctrl K</kbd>
+        <kbd class="kbd-apple" aria-hidden="true">
+          ⌘K
+        </kbd>
+        <kbd class="kbd-other" aria-hidden="true">
+          Ctrl K
+        </kbd>
       </button>
 
       <div class="langs" role="group" aria-label={t('lang.label')}>
-        {
-          (Object.keys(languages) as Lang[]).map((l, i) => (
-            <>
-              {i > 0 && <span class="sep" aria-hidden="true">/</span>}
-              {l === lang ? (
-                <a
-                  href={currentPath ?? getPath('home', l)}
-                  aria-current={currentPath ? 'page' : 'true'}
-                  lang={l}
-                  title={languages[l]}
-                >
-                  {l.toUpperCase()}
-                </a>
-              ) : (
-                <a href={alternatePath} hreflang={l} lang={l} title={languages[l]} class="muted">
-                  {l.toUpperCase()}
-                </a>
-              )}
-            </>
-          ))
-        }
+        {(Object.keys(languages) as Lang[]).map((l, i) => (
+          <>
+            {i > 0 && (
+              <span class="sep" aria-hidden="true">
+                /
+              </span>
+            )}
+            {l === lang ? (
+              <a
+                href={currentPath ?? getPath('home', l)}
+                aria-current={currentPath ? 'page' : 'true'}
+                lang={l}
+                title={languages[l]}
+              >
+                {l.toUpperCase()}
+              </a>
+            ) : (
+              <a href={alternatePath} hreflang={l} lang={l} title={languages[l]} class="muted">
+                {l.toUpperCase()}
+              </a>
+            )}
+          </>
+        ))}
       </div>
 
       <AppearanceMenu lang={lang} />
@@ -84,13 +97,40 @@ const nav: { key: RouteKey; label: UiKey }[] = [
     <!-- Écran étroit : loupe (recherche plein écran) et menu ☰ -->
     <div class="mobile-tools">
       <button type="button" class="icon-btn" aria-label={t('search.open')} data-search-open>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
       </button>
-      <button type="button" class="icon-btn" aria-label={t('menu.open')} aria-haspopup="dialog" aria-controls="mobile-menu" data-menu-open>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label={t('menu.open')}
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+        data-menu-open
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <path d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
       </button>

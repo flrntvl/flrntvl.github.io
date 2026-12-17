@@ -15,4 +15,6 @@ interface Props {
 const { items, continues = false } = Astro.props;
 ---
 
-{items.map((item, i) => <DotItem first={i === 0 && !continues}>{item}</DotItem>)}
+{items.map((item, i) => (
+  <DotItem first={i === 0 && !continues}>{item}</DotItem>
+))}

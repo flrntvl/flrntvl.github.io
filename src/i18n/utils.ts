@@ -39,7 +39,9 @@ export function getRouteKey(pathname: string): RouteKey | undefined {
  */
 export function getAlternatePath(pathname: string, target: Lang): string {
   const key = getRouteKey(pathname);
-  if (!key) return routes.home[target];
+  if (!key) {
+    return routes.home[target];
+  }
 
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
   const current = Object.values(routes[key]).find((prefix) => path.startsWith(prefix)) ?? '';
