@@ -10,6 +10,7 @@ export const social = {
   x: { label: 'X (Twitter)', handle: '@flrntvl', href: 'https://x.com/flrntvl' },
   codewars: { label: 'Codewars', handle: 'flrntvl', href: 'https://www.codewars.com/users/flrntvl' },
   hackerrank: { label: 'HackerRank', handle: 'flrntvl', href: 'https://www.hackerrank.com/profile/flrntvl' },
+  exercism: { label: 'Exercism', handle: 'flrntvl', href: 'https://exercism.org/profiles/flrntvl' },
 };
 
 /**
