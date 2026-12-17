@@ -3,20 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import { useTranslations } from '../../i18n/utils';
 import { getEntryPath } from '../../lib/content';
 import { fill, readingTime } from '../../lib/format';
-import WarnIcon from '../icons/Warn.astro';
 import DotItem from '../ui/DotItem.astro';
 import DotList from '../ui/DotList.astro';
 
 interface Props {
   entry: CollectionEntry<'cheatsheets'>;
-  /**
-   * Cheatsheet list: title, command, description, then the warning, systems and reading time.
-   * Otherwise: title and command on one line (no page uses it at the moment).
-   */
-  stacked?: boolean;
 }
 
-const { entry, stacked = false } = Astro.props;
+const { entry } = Astro.props;
 const { lang, title, command, description, destructive, category, tags, os } = entry.data;
 const t = useTranslations(lang);
 const search = [title, command, description, category, ...tags].filter(Boolean).join(' ');
@@ -29,63 +23,40 @@ const systems = [
   .map((s) => s.label);
 ---
 
-<a href={getEntryPath('cheatsheets', entry)} class:list={['cs-row', { stacked }]} data-search={search}>
+<a href={getEntryPath('cheatsheets', entry)} class="cs-row stacked" data-search={search}>
   <span class="cs-head">
     <span class="row-title">{title}</span>
-    {
-      /* In the list, the warning is the first item of the details line instead. */
-      destructive && !stacked && (
-        <span class="warn" title={t('cheatsheet.destructiveTitle')}>
-          <WarnIcon />
-          {t('cheatsheet.destructive')}
-        </span>
-      )
-    }
   </span>
   {command && <code class="row-cmd code">{command}</code>}
-  {stacked && <span class="cs-desc muted">{description}</span>}
-  {stacked && (
-    <span class="cs-meta muted">
-      {destructive && (
-        <DotItem first>
-          <span class="warn-text" title={t('cheatsheet.destructiveTitle')}>
-            {t('cheatsheet.destructive')}
-          </span>
-        </DotItem>
-      )}
-      {systems.length > 0 && (
-        <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
-          {systems.map((system, i) => (
-            <DotItem first={i === 0 && !destructive}>
-              {i === 0 && <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>}
-              {system}
-            </DotItem>
-          ))}
+  <span class="cs-desc muted">{description}</span>
+  <span class="cs-meta muted">
+    {destructive && (
+      <DotItem first>
+        <span class="warn-text" title={t('cheatsheet.destructiveTitle')}>
+          {t('cheatsheet.destructive')}
         </span>
-      )}
-      <DotList
-        items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]}
-        continues={destructive || systems.length > 0}
-      />
-    </span>
-  )}
+      </DotItem>
+    )}
+    {systems.length > 0 && (
+      <span title={fill(t('cheatsheet.worksOn'), { os: systems.join(', ') })}>
+        {systems.map((system, i) => (
+          <DotItem first={i === 0 && !destructive}>
+            {i === 0 && <span class="sr-only">{fill(t('cheatsheet.worksOn'), { os: '' })}</span>}
+            {system}
+          </DotItem>
+        ))}
+      </span>
+    )}
+    <DotList
+      items={[fill(t('common.readingTime'), { n: readingTime(entry.body) })]}
+      continues={destructive || systems.length > 0}
+    />
+  </span>
 </a>
 
 <style>
-  .cs-row:not(.stacked) .cs-head {
-    flex: 1 1 auto;
-  }
-
-  .cs-row:not(.stacked) .row-cmd {
-    margin-left: auto;
-  }
-
   .row-cmd {
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .stacked .row-cmd {
     color: var(--fg);
+    font-size: 13px;
   }
 </style>
