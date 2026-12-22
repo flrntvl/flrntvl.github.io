@@ -12,7 +12,8 @@ const THEME_KEY = 'theme';
 const root = document.documentElement;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-function read(key: string): string | null {
+/** Setting saved in localStorage, or null (never saved, or storage unavailable). */
+export function readSetting(key: string): string | null {
   try {
     return localStorage.getItem(key);
   } catch {
@@ -20,7 +21,7 @@ function read(key: string): string | null {
   }
 }
 
-function write(key: string, value: string): void {
+export function writeSetting(key: string, value: string): void {
   try {
     localStorage.setItem(key, value);
   } catch {
@@ -29,7 +30,7 @@ function write(key: string, value: string): void {
 }
 
 export function getThemePref(): ThemePref {
-  const value = read(THEME_KEY);
+  const value = readSetting(THEME_KEY);
   return value === 'light' || value === 'dark' ? value : 'auto';
 }
 
@@ -39,7 +40,7 @@ export function getResolvedTheme(): 'light' | 'dark' {
 }
 
 export function setThemePref(pref: ThemePref): void {
-  write(THEME_KEY, pref);
+  writeSetting(THEME_KEY, pref);
   root.dataset.theme = pref === 'auto' ? (darkQuery.matches ? 'dark' : 'light') : pref;
   notify();
 }

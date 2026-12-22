@@ -1,0 +1,161 @@
+---
+/*
+ * Christmas decor of the home page, in December only (DESIGN.md, Christmas decor). Everything
+ * is drawn by the script, so there is nothing to render here: without JavaScript, the page
+ * stays as it is the rest of the year.
+ */
+---
+
+<style is:global>
+  .christmas {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  /* The drawings go past the top of their box (holly, firs), but must not widen the page. */
+  .christmas-garland,
+  .christmas-hills {
+    overflow-x: clip;
+  }
+
+  .christmas svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    shape-rendering: crispEdges;
+  }
+
+  .christmas-garland {
+    top: 100%;
+    height: 60px;
+  }
+
+  /* Overlaps the footer by 1 px: no gap when the page height is not a whole number of pixels. */
+  .christmas-hills {
+    bottom: calc(100% - 1px);
+    height: 110px;
+  }
+
+  /* Behind the text: the body lets the background of <html>, the same color, show through. */
+  .christmas-snowfall {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    height: 100%;
+    color: var(--xmas-flake);
+    image-rendering: pixelated;
+  }
+
+  [data-christmas] body {
+    background: none;
+  }
+
+  [data-christmas] .footer {
+    position: relative;
+    border-top-color: transparent;
+    background: var(--xmas-snow);
+  }
+
+  /* --line is too close to the color of the snow. */
+  [data-christmas] .footer kbd {
+    border-color: color-mix(in srgb, var(--muted) 45%, transparent);
+  }
+
+  /* Sprite colors, by letter (christmas-decor.ts): green, red, then the lights. */
+  .christmas .px-g,
+  .christmas .px-k {
+    fill: var(--xmas-green-edge);
+  }
+
+  .christmas .px-G {
+    fill: var(--xmas-green);
+  }
+
+  .christmas .px-r {
+    fill: var(--xmas-berry);
+  }
+
+  .christmas .px-R {
+    fill: color-mix(in srgb, var(--xmas-berry) 45%, white);
+  }
+
+  .christmas .light-1 {
+    --light: var(--xmas-light-red);
+  }
+
+  .christmas .light-2 {
+    --light: var(--xmas-light-gold);
+  }
+
+  .christmas .light-3 {
+    --light: var(--xmas-light-green);
+  }
+
+  .christmas .px-b {
+    fill: var(--light);
+  }
+
+  .christmas .px-l {
+    fill: color-mix(in srgb, var(--light) 55%, white);
+  }
+
+  .christmas .px-d {
+    fill: color-mix(in srgb, var(--light) 76%, black);
+  }
+
+  .christmas .px-h {
+    fill: var(--light);
+    opacity: 0.22;
+  }
+
+  .christmas .off .glow {
+    display: none;
+  }
+
+  .christmas .off .px-b {
+    fill: color-mix(in srgb, var(--light) 34%, var(--surface));
+  }
+
+  .christmas .off .px-l {
+    fill: color-mix(in srgb, var(--light) 22%, var(--surface));
+  }
+
+  .christmas .off .px-d {
+    fill: color-mix(in srgb, var(--light) 58%, var(--surface));
+  }
+
+  .christmas .px-hill {
+    fill: var(--xmas-snow);
+  }
+
+  .christmas .px-hill-far {
+    fill: var(--xmas-snow-far);
+  }
+
+  .christmas .px-rim {
+    fill: var(--xmas-snow-rim);
+  }
+
+  .christmas .px-fir {
+    fill: var(--xmas-fir);
+  }
+
+  .christmas .px-fir-far {
+    fill: var(--xmas-fir-far);
+  }
+
+  .christmas .px-s {
+    fill: var(--xmas-star);
+  }
+
+  .christmas .px-halo {
+    fill: var(--xmas-light-gold);
+    opacity: 0.22;
+  }
+</style>
+
+<script>
+  import '../../scripts/christmas';
+</script>

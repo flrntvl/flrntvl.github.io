@@ -70,3 +70,39 @@
     --warn: #ff8a7a;
   }
 }
+
+/*
+ * Christmas decor of the home page (components/home/ChristmasDecor.astro). Drawn by a script,
+ * so data-theme is always set: no copy for the no-JavaScript case above.
+ */
+:root {
+  --xmas-snow: #edf2f7;
+  --xmas-snow-far: #dbe5ee;
+  --xmas-snow-rim: #ffffff;
+  --xmas-flake: #a9bdd1;
+  --xmas-fir: #7f9a8c;
+  --xmas-fir-far: #b3c5bd;
+  --xmas-star: #e9ab36;
+  --xmas-green: #57967a;
+  --xmas-green-edge: #2c5a46;
+  --xmas-berry: #c4362b;
+  --xmas-light-red: #d93d2e;
+  --xmas-light-gold: #e3a02a;
+  --xmas-light-green: #2f8560;
+}
+
+:root[data-theme='dark'] {
+  --xmas-snow: #232c37;
+  --xmas-snow-far: #19202a;
+  --xmas-snow-rim: #8a9db3;
+  --xmas-flake: #dce7f2;
+  --xmas-fir: #35503f;
+  --xmas-fir-far: #22332b;
+  --xmas-star: #ffe3b0;
+  --xmas-green: #5aa680;
+  --xmas-green-edge: #34664f;
+  --xmas-berry: #ee6352;
+  --xmas-light-red: #ff6a58;
+  --xmas-light-gold: #ffc968;
+  --xmas-light-green: #67cf9b;
+}
