@@ -23,7 +23,7 @@ const links = [
   <div class="container bar muted">
     <span class="group">
       <span>
-        © {year} {fullName}
+        © <span data-copyright-year>{year}</span> {fullName}
       </span>
       <span aria-hidden="true">·</span>
       <a href={getPath('legal', lang)} class="link muted">
@@ -49,6 +49,16 @@ const links = [
     </span>
   </div>
 </footer>
+
+<script>
+  // The year above is the one of the last deployment: correct it in January, until the next one.
+  // Never backwards, in case the clock of the device is wrong.
+  const element = document.querySelector('[data-copyright-year]');
+  const year = new Date().getFullYear();
+  if (element && year > Number(element.textContent)) {
+    element.textContent = String(year);
+  }
+</script>
 
 <style>
   .footer {
