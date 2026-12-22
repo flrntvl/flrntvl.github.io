@@ -1,7 +1,7 @@
 /*
  * Drawings of the Christmas decor: garland under the header, snowy hills above the footer,
- * snow falling behind the text, Santa hats on the theme button and the favicon, small drawings in
- * the home feed. Pixel art on a grid of 2 px cells (1 px for the icons). Colors: tokens.css; styles:
+ * snow falling behind the text, Santa hats on the theme button, small drawings in the home feed.
+ * Pixel art on a grid of 2 px cells (1 px for the icons). Colors: tokens.css; styles:
  * components/home/ChristmasDecor.astro.
  */
 import { CELL, cells, shape, stamp } from '../lib/pixel-art';
@@ -327,20 +327,6 @@ function themeIcons(): () => void {
   return () => trigger?.querySelectorAll('.christmas-icon').forEach((element) => element.remove());
 }
 
-/**
- * Favicon with a Santa hat. Returns the function that puts the usual one back. Browsers that keep
- * the first icon of a page (Safari) or that use favicon.ico show the usual one.
- */
-function favicon(): () => void {
-  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
-  const usual = link?.getAttribute('href');
-  if (!link || !usual) {
-    return () => {};
-  }
-  link.setAttribute('href', '/favicon-christmas.svg?v=1');
-  return () => link.setAttribute('href', usual);
-}
-
 /* ---------- Page ---------- */
 
 /** Adds the decor to the page. Returns the function that removes it. */
@@ -358,7 +344,6 @@ export function showDecor(): () => void {
   root.dataset.christmas = '';
   const removeThemeIcons = themeIcons();
   const removeFeedIcons = feedIcons();
-  const restoreFavicon = favicon();
 
   let lights: Element[] = [];
   let beat = 0;
@@ -402,7 +387,6 @@ export function showDecor(): () => void {
     stopSnow();
     removeThemeIcons();
     removeFeedIcons();
-    restoreFavicon();
     [top, ground, sky].forEach((element) => element.remove());
     delete root.dataset.christmas;
   };

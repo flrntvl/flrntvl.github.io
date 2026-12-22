@@ -1,6 +1,6 @@
 /*
- * Christmas decor: only in December (the visitor's clock), only on the home page, and can be
- * turned off.
+ * Christmas decor: only in December (the visitor's clock), only on the home page except the
+ * favicon, and can be turned off.
  */
 import type { Page } from '@playwright/test';
 
@@ -13,6 +13,9 @@ const DECEMBER = '2026-12-10T12:00:00+01:00';
 
 const decor = (page: Page) => page.locator('.christmas');
 const setting = (page: Page) => page.locator('[data-appearance-panel] [data-christmas-toggle]');
+const favicon = (page: Page) => page.locator('link[rel="icon"][type="image/svg+xml"]');
+const CHRISTMAS_FAVICON = /^\/favicon-christmas\.svg/;
+const USUAL_FAVICON = /^\/favicon\.svg/;
 const openThemeMenu = (page: Page) => page.locator('[data-appearance-trigger]').click();
 
 /** Waits until the script has decided whether to show the decor. */
@@ -80,9 +83,26 @@ test.describe('Christmas decor', () => {
     await expect(decor(page)).toHaveCount(3);
   });
 
+  test('the favicon is the same on every page, and follows the date and the setting', async ({ page }) => {
+    const pages = ['/', '/articles/', '/projets/', '/mentions-legales/', '/en/about/'];
+    for (const path of pages) {
+      await visit(page, path, '2026-11-30T23:59:59+01:00');
+      await expect(favicon(page)).toHaveAttribute('href', USUAL_FAVICON);
+      await visit(page, path, DECEMBER);
+      await expect(favicon(page)).toHaveAttribute('href', CHRISTMAS_FAVICON);
+    }
+
+    await visit(page, '/', DECEMBER);
+    await openThemeMenu(page);
+    await setting(page).click();
+    for (const path of pages) {
+      await visit(page, path, DECEMBER);
+      await expect(favicon(page)).toHaveAttribute('href', USUAL_FAVICON);
+    }
+  });
+
   test('the theme button and the favicon wear a Santa hat, until the decor is turned off', async ({ page }) => {
     const icons = page.locator('[data-appearance-trigger] svg:visible');
-    const favicon = page.locator('link[rel="icon"][type="image/svg+xml"]');
 
     await page.emulateMedia({ colorScheme: 'light' });
     await visit(page, '/', DECEMBER);
@@ -92,8 +112,8 @@ test.describe('Christmas decor', () => {
     await expect(icons).toHaveCount(1);
     await expect(icons).toHaveClass(/christmas-moon/);
 
-    await expect(favicon).toHaveAttribute('href', /^\/favicon-christmas\.svg/);
-    const address = await favicon.evaluate((link: HTMLLinkElement) => link.href);
+    await expect(favicon(page)).toHaveAttribute('href', CHRISTMAS_FAVICON);
+    const address = await favicon(page).evaluate((link: HTMLLinkElement) => link.href);
     expect((await page.request.get(address)).ok()).toBe(true);
 
     await openThemeMenu(page);
@@ -101,7 +121,7 @@ test.describe('Christmas decor', () => {
     await expect(icons).toHaveCount(1);
     await expect(icons).toHaveClass(/moon/);
     await expect(icons).not.toHaveClass(/christmas/);
-    await expect(favicon).toHaveAttribute('href', /^\/favicon\.svg/);
+    await expect(favicon(page)).toHaveAttribute('href', USUAL_FAVICON);
   });
 
   test('each item of the home feed has an icon, which does not move the list', async ({ page }) => {

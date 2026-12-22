@@ -219,7 +219,7 @@ you". Drawn on a 16-unit grid with straight edges on whole or half units, so it 
 32 px (retina tabs) and nearly so at 16 px. `public/favicon.svg` is the source;
 `favicon.ico` (16 and 32 px) and `apple-touch-icon.png` (180 px) are rendered from it.
 Browsers cache favicons for a long time, apart from the page: when the icon changes, bump the
-`?v=` of the three links in `src/layouts/Base.astro`. In December, the home page shows
+`?v=` of the three links in `src/layouts/Base.astro`. In December, every page shows
 `public/favicon-christmas.svg` instead (see [Christmas decor](#christmas-decor)): redraw it too.
 
 ### Link preview image
@@ -257,24 +257,26 @@ show, so a new title gives a new URL. After a change to the drawing itself, bump
 
 ### Christmas decor
 
-Home page only (French and English), from 1 December 00:00 to 31 December 23:59 on the
-visitor's clock, every year. `src/scripts/christmas.ts` decides when it shows,
+Home page only (French and English), except the favicon, from 1 December 00:00 to 31 December
+23:59 on the visitor's clock, every year. `src/scripts/christmas.ts` decides when it shows,
 `src/scripts/christmas-decor.ts` draws it (only downloaded when it shows), and
 `ChristmasDecor.astro` has its styles.
 
 - **Pixel art** on a 2 px grid: small square lights and holly on a garland under the header,
   snowy hills with firs and a star above the footer, square flakes falling behind the text.
 - **Icons**, on a 1 px grid at 16 px: the sun and moon of the theme button wear a Santa hat, and a
-  fir marks the "Christmas decor" setting (all month, even when the decor is off). In the home feed, each kind of content has its
-  own: a letter for an article, a gift for a project, a candy cane for a cheatsheet. The F of the
-  favicon wears the hat too (`public/favicon-christmas.svg`); Safari may keep the usual one.
+  fir marks the "Christmas decor" setting (all month, even when the decor is off). In the home
+  feed, each kind of content has its own: a letter for an article, a gift for a project, a candy
+  cane for a cheatsheet.
+- **Favicon**, on every page: the F wears a Santa hat (`public/favicon-christmas.svg`). It stands for
+  the whole site, so an icon that changed from one page to the next would look like a bug. Safari
+  may keep the usual one.
 - Its colors are the `--xmas-*` tokens, used nowhere else (the favicon, a file of its own, has
-  them written in). No blue lights: blue means "reacts
-  to you".
+  them written in). No blue lights: blue means "reacts to you".
 - The garland twinkles calmly: a light goes out for 0.7 s, at most once every 1.4 s.
 - With reduced motion, no snowfall and every light stays on.
-- "Christmas decor" in the appearance menu turns it off; the choice is saved. This is also what
-  WCAG 2.2.2 asks for: a way to stop anything that moves for more than 5 seconds.
+- "Christmas decor" in the appearance menu of the home page turns it all off, the favicon of the
+  other pages too; the choice is saved. This is also what WCAG 2.2.2 asks for: a way to stop anything that moves for more than 5 seconds.
 
 ## Motion
 
