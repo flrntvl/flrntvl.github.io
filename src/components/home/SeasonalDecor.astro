@@ -7,6 +7,10 @@
 ---
 
 <style is:global>
+  /****************************************************************************
+   * LAYOUT: garland (header), landscape (footer), sky (behind the text)
+   ****************************************************************************/
+
   .decor {
     position: absolute;
     left: 0;
@@ -48,6 +52,10 @@
     image-rendering: pixelated;
   }
 
+  /****************************************************************************
+   * PAGE: what changes around the decor
+   ****************************************************************************/
+
   [data-decor] body {
     background: none;
   }
@@ -62,6 +70,10 @@
   [data-decor] .footer kbd {
     border-color: color-mix(in srgb, var(--muted) 45%, transparent);
   }
+
+  /****************************************************************************
+   * ICONS: theme button, search, feed
+   ****************************************************************************/
 
   .decor-icon {
     flex: none;
@@ -88,73 +100,11 @@
     vertical-align: -1px;
   }
 
-  /* Sprite colors, by letter (scripts/decor/): green, red, gold, then the lights. */
-  .px-g,
-  .px-k {
-    fill: var(--decor-leaf-edge);
-  }
-
-  .px-G {
-    fill: var(--decor-leaf);
-  }
-
-  .px-r {
-    fill: var(--decor-berry);
-  }
-
-  .px-R {
-    fill: color-mix(in srgb, var(--decor-berry) 45%, white);
-  }
-
-  .px-a {
-    fill: var(--decor-gold-light);
-  }
-
-  .px-A {
-    fill: var(--decor-gold);
-  }
-
-  .px-e {
-    fill: var(--decor-gold-dark);
-  }
-
-  /* Christmas icons: shade of the gift, trunk, fur. */
-  .px-E {
-    fill: color-mix(in srgb, var(--decor-berry) 70%, black);
-  }
-
-  .px-t {
-    fill: var(--decor-trunk);
-  }
-
-  .px-W {
-    fill: var(--decor-fur);
-  }
-
-  .px-w {
-    fill: var(--decor-fur-shade);
-  }
-
-  /* New Year icons: sparks (vermilion, jade), metal, outline, stick. */
-  .px-v {
-    fill: var(--decor-red);
-  }
-
-  .px-j {
-    fill: var(--decor-green);
-  }
-
-  .px-i {
-    fill: var(--decor-silver);
-  }
-
-  .px-c {
-    fill: currentColor;
-  }
-
-  .px-m {
-    fill: var(--muted);
-  }
+  /****************************************************************************
+   * GARLAND LIGHTS
+   *
+   * b: light, l: shine, d: shade, h: glow around it.
+   ****************************************************************************/
 
   .decor .light-red {
     --light: var(--decor-red);
@@ -205,6 +155,27 @@
     fill: color-mix(in srgb, var(--light) 58%, var(--surface));
   }
 
+  /****************************************************************************
+   * COLORS SHARED BY BOTH DECORS
+   *
+   * The drawings are made of letters, one per pixel (scripts/decor/). Each letter
+   * has its color here, in .px- and the letter; the landscapes use words instead.
+   * g: wire, edge of the leaves, k: cap of a light, A: gold, m: gray.
+   ****************************************************************************/
+
+  .px-g,
+  .px-k {
+    fill: var(--decor-leaf-edge);
+  }
+
+  .px-A {
+    fill: var(--decor-gold);
+  }
+
+  .px-m {
+    fill: var(--muted);
+  }
+
   .decor .px-hill {
     fill: var(--decor-snow);
   }
@@ -217,9 +188,39 @@
     fill: var(--decor-snow-rim);
   }
 
-  /* Snow on top of the digits of the year. */
-  .decor .px-cap {
-    fill: var(--decor-snow-cap);
+  /****************************************************************************
+   * COLORS OF CHRISTMAS
+   *
+   * G: leaves, r: berries, hats, gift, R: their shine, E: shade of the gift,
+   * t: trunk, W and w: fur and its shade, s: star.
+   ****************************************************************************/
+
+  .px-G {
+    fill: var(--decor-leaf);
+  }
+
+  .px-r {
+    fill: var(--decor-berry);
+  }
+
+  .px-R {
+    fill: color-mix(in srgb, var(--decor-berry) 45%, white);
+  }
+
+  .px-E {
+    fill: color-mix(in srgb, var(--decor-berry) 70%, black);
+  }
+
+  .px-t {
+    fill: var(--decor-trunk);
+  }
+
+  .px-W {
+    fill: var(--decor-fur);
+  }
+
+  .px-w {
+    fill: var(--decor-fur-shade);
   }
 
   .decor .px-fir {
@@ -228,6 +229,51 @@
 
   .decor .px-fir-far {
     fill: var(--decor-fir-far);
+  }
+
+  .px-s {
+    fill: var(--decor-star);
+  }
+
+  .decor .px-halo {
+    fill: var(--decor-gold);
+    opacity: 0.22;
+  }
+
+  /****************************************************************************
+   * COLORS OF NEW YEAR
+   *
+   * a and e: light and dark sides of the gold, v and j: red and green sparks,
+   * i: metal and glass, c: outline of the search icon.
+   ****************************************************************************/
+
+  .px-a {
+    fill: var(--decor-gold-light);
+  }
+
+  .px-e {
+    fill: var(--decor-gold-dark);
+  }
+
+  .px-v {
+    fill: var(--decor-red);
+  }
+
+  .px-j {
+    fill: var(--decor-green);
+  }
+
+  .px-i {
+    fill: var(--decor-silver);
+  }
+
+  .px-c {
+    fill: currentColor;
+  }
+
+  /* Snow on top of the digits of the year. */
+  .decor .px-cap {
+    fill: var(--decor-snow-cap);
   }
 
   .decor .px-city-far {
@@ -268,14 +314,5 @@
 
   .decor .px-clock-hand {
     fill: var(--decor-clock-hand);
-  }
-
-  .px-s {
-    fill: var(--decor-star);
-  }
-
-  .decor .px-halo {
-    fill: var(--decor-gold);
-    opacity: 0.22;
   }
 </style>
