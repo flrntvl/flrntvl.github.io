@@ -1,11 +1,11 @@
 /*
  * Drawings of the Christmas decor: garland under the header, snowy hills above the footer,
- * snow falling behind the text. Pixel art on a grid of 2 px cells. Colors: tokens.css; styles:
+ * snow falling behind the text, Santa hats on the theme button and the favicon, small drawings in
+ * the home feed. Pixel art on a grid of 2 px cells (1 px for the icons). Colors: tokens.css; styles:
  * components/home/ChristmasDecor.astro.
  */
+import { CELL, cells, shape, stamp } from '../lib/pixel-art';
 
-/** Side of a cell, in CSS pixels. */
-const CELL = 2;
 /** Below this width, fewer and smaller elements. */
 const SMALL = 700;
 
@@ -34,29 +34,87 @@ const HOLLY = [
   '..........g..........',
 ];
 const STAR = ['...s...', '..sss..', 'sssssss', '.sssss.', '..sss..', '.ss.ss.', '.s...s.'];
+const SUN = [
+  '.......rrrr.....',
+  '......rRrrrrr...',
+  '.....rRrrrrrWW..',
+  '.....rrrrrr.WW..',
+  '....WWWWWWWW....',
+  '....wwwwwwww....',
+  '...yyyyyyyyyy...',
+  '.y.yyyyyyyyyy.y.',
+  '.y.yyyyyyyyyy.y.',
+  '...yyyyyyyyyy...',
+  '...yyyyyyyyyy...',
+  '....yyyyyyyy....',
+  '..y..yyyyyy..y..',
+  '.y............y.',
+  '.......yy.......',
+  '.......yy.......',
+];
+const MOON = [
+  '....rrrr........',
+  '...rRrrrrr......',
+  '..rRrrrrrWW.....',
+  '..rrrrrr.WW.....',
+  '.WWWWWWWW.......',
+  '.wwwwwwww.......',
+  '...yyy..........',
+  '..yyyy..........',
+  '..yyyy..........',
+  '..yyyy..........',
+  '..yyyyy.........',
+  '..yyyyyy........',
+  '..yyyyyyy.......',
+  '...yyyyyyyyyy...',
+  '....yyyyyyyy....',
+  '......yyyy......',
+];
+/** By kind of content (data-kind in FeedRow.astro): a letter, a gift, a candy cane. */
+const KINDS: Record<string, string[]> = {
+  article: [
+    'mmmmmmmmmmmmm',
+    'mmWWWWWWWWWmm',
+    'mWmWWWWWWWmWm',
+    'mWWmWWWWWmWWm',
+    'mWWWmrrrmWWWm',
+    'mWWWWrrrWWWWm',
+    'mWWWWrrrWWWWm',
+    'mWWWWWWWWWWWm',
+    'mmmmmmmmmmmmm',
+  ],
+  project: [
+    '..yy...yy..',
+    '.y..y.y..y.',
+    '..yyyyyyy..',
+    'rrrrryrrrrr',
+    'rRrrryrrrrr',
+    '.eeeeyeeee.',
+    '.rRrryrrrr.',
+    '.rRrryrrrr.',
+    '.rrrryrrrr.',
+    '.rrrryrrrr.',
+    '.rrrryrrrr.',
+  ],
+  cheatsheet: [
+    '..rWWrr..',
+    '.rWWrrrW.',
+    'rWW...WWr',
+    'WWr...Wrr',
+    '......rrr',
+    '......rrW',
+    '......rWW',
+    '......WWr',
+    '......Wrr',
+    '......rrr',
+    '......rrW',
+    '......rWW',
+  ],
+};
 
 /** Three tiers with drooping branches: base at (0, 0), 100 units tall. */
 const FIR =
   'M0-100C4-88 11-77 20-69C15-68 12-68 9-69C14-57 22-46 32-38C26-36 20-36 14-38C20-25 30-14 42-7C28-2 14-3 4-4V6H-4V-4C-14-3-28-2-42-7C-30-14-20-25-14-38C-20-36-26-36-32-38C-22-46-14-57-9-69C-12-68-15-68-20-69C-11-77-4-88 0-100Z';
-
-/** Rectangle of cells as a piece of SVG path. */
-const cells = (column: number, row: number, width = 1, height = 1) =>
-  `M${column * CELL} ${row * CELL}h${width * CELL}v${height * CELL}h${-width * CELL}z`;
-
-const shape = (name: string, d: string) => `<path class="px-${name}" d="${d}"/>`;
-
-/** One path per color of the sprite, its top left corner at the given cell. */
-function stamp(sprite: string[], column: number, row: number): string {
-  const paths = new Map<string, string>();
-  sprite.forEach((line, y) =>
-    [...line].forEach((color, x) => {
-      if (color !== '.') {
-        paths.set(color, (paths.get(color) ?? '') + cells(column + x, row + y));
-      }
-    }),
-  );
-  return [...paths].map(([color, d]) => shape(color, d)).join('');
-}
 
 /* ---------- Garland ---------- */
 
@@ -240,6 +298,49 @@ function snowfall(canvas: HTMLCanvasElement): () => void {
   };
 }
 
+/* ---------- Icons ---------- */
+
+/** Small drawing before the kind of each item of the home feed. Returns the function that removes them. */
+function feedIcons(): () => void {
+  const icons = [...document.querySelectorAll<HTMLElement>('[data-kind]')].flatMap((label) => {
+    const sprite = KINDS[label.dataset.kind ?? ''];
+    if (!sprite) {
+      return [];
+    }
+    // Same width for every kind, so that the labels line up; the drawing stands on the bottom.
+    const drawing = stamp(sprite, 0, 12 - sprite.length);
+    label.insertAdjacentHTML(
+      'afterbegin',
+      `<svg class="christmas-icon christmas-kind" width="13" height="12" viewBox="0 0 26 24" aria-hidden="true">${drawing}</svg>`,
+    );
+    return label.firstElementChild ?? [];
+  });
+  return () => icons.forEach((icon) => icon.remove());
+}
+
+/** Sun and moon with a Santa hat, in place of those of the theme button. Returns the function that removes them. */
+function themeIcons(): () => void {
+  const icon = (name: string, sprite: string[]) =>
+    `<svg class="christmas-icon christmas-${name}" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true">${stamp(sprite, 0, 0)}</svg>`;
+  const trigger = document.querySelector('[data-appearance-trigger]');
+  trigger?.insertAdjacentHTML('beforeend', icon('sun', SUN) + icon('moon', MOON));
+  return () => trigger?.querySelectorAll('.christmas-icon').forEach((element) => element.remove());
+}
+
+/**
+ * Favicon with a Santa hat. Returns the function that puts the usual one back. Browsers that keep
+ * the first icon of a page (Safari) or that use favicon.ico show the usual one.
+ */
+function favicon(): () => void {
+  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+  const usual = link?.getAttribute('href');
+  if (!link || !usual) {
+    return () => {};
+  }
+  link.setAttribute('href', '/favicon-christmas.svg?v=1');
+  return () => link.setAttribute('href', usual);
+}
+
 /* ---------- Page ---------- */
 
 /** Adds the decor to the page. Returns the function that removes it. */
@@ -255,6 +356,9 @@ export function showDecor(): () => void {
   const ground = add(document.querySelector('.footer'), document.createElement('div'), 'hills');
   const sky = add(document.body, document.createElement('canvas'), 'snowfall');
   root.dataset.christmas = '';
+  const removeThemeIcons = themeIcons();
+  const removeFeedIcons = feedIcons();
+  const restoreFavicon = favicon();
 
   let lights: Element[] = [];
   let beat = 0;
@@ -296,6 +400,9 @@ export function showDecor(): () => void {
     removeEventListener('resize', draw);
     calm.removeEventListener('change', applyMotion);
     stopSnow();
+    removeThemeIcons();
+    removeFeedIcons();
+    restoreFavicon();
     [top, ground, sky].forEach((element) => element.remove());
     delete root.dataset.christmas;
   };

@@ -89,6 +89,10 @@
   --xmas-light-red: #d93d2e;
   --xmas-light-gold: #e3a02a;
   --xmas-light-green: #2f8560;
+  --xmas-trunk: #8f5200;
+  /* Not white: it would disappear on the page background. */
+  --xmas-fur: #c9d6e3;
+  --xmas-fur-shade: #a9bdd1;
 }
 
 :root[data-theme='dark'] {
@@ -105,4 +109,7 @@
   --xmas-light-red: #ff6a58;
   --xmas-light-gold: #ffc968;
   --xmas-light-green: #67cf9b;
+  --xmas-trunk: #e8b26a;
+  --xmas-fur: #ffffff;
+  --xmas-fur-shade: #a9bdd1;
 }

@@ -63,22 +63,64 @@
     border-color: color-mix(in srgb, var(--muted) 45%, transparent);
   }
 
-  /* Sprite colors, by letter (christmas-decor.ts): green, red, then the lights. */
-  .christmas .px-g,
-  .christmas .px-k {
+  .christmas-icon {
+    shape-rendering: crispEdges;
+  }
+
+  .christmas-kind {
+    display: inline-block;
+    margin-right: 7px;
+    vertical-align: -1px;
+  }
+
+  /* The theme button keeps its usual sun and moon for when the decor is off. */
+  [data-christmas] [data-appearance-trigger] > svg:not(.christmas-icon),
+  [data-theme='dark'] .christmas-sun,
+  [data-theme='light'] .christmas-moon {
+    display: none;
+  }
+
+  /* Sprite colors, by letter (christmas-decor.ts, ChristmasFir.astro): green, red, outline of the
+     letter, gold, trunk and fur, then the lights. */
+  .px-g,
+  .px-k {
     fill: var(--xmas-green-edge);
   }
 
-  .christmas .px-G {
+  .px-G {
     fill: var(--xmas-green);
   }
 
-  .christmas .px-r {
+  .px-r {
     fill: var(--xmas-berry);
   }
 
-  .christmas .px-R {
+  .px-R {
     fill: color-mix(in srgb, var(--xmas-berry) 45%, white);
+  }
+
+  .px-e {
+    fill: color-mix(in srgb, var(--xmas-berry) 70%, black);
+  }
+
+  .px-m {
+    fill: var(--muted);
+  }
+
+  .px-y {
+    fill: var(--xmas-light-gold);
+  }
+
+  .px-t {
+    fill: var(--xmas-trunk);
+  }
+
+  .px-W {
+    fill: var(--xmas-fur);
+  }
+
+  .px-w {
+    fill: var(--xmas-fur-shade);
   }
 
   .christmas .light-1 {

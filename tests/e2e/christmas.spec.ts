@@ -80,6 +80,45 @@ test.describe('Christmas decor', () => {
     await expect(decor(page)).toHaveCount(3);
   });
 
+  test('the theme button and the favicon wear a Santa hat, until the decor is turned off', async ({ page }) => {
+    const icons = page.locator('[data-appearance-trigger] svg:visible');
+    const favicon = page.locator('link[rel="icon"][type="image/svg+xml"]');
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    await visit(page, '/', DECEMBER);
+    await expect(icons).toHaveCount(1);
+    await expect(icons).toHaveClass(/christmas-sun/);
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(icons).toHaveCount(1);
+    await expect(icons).toHaveClass(/christmas-moon/);
+
+    await expect(favicon).toHaveAttribute('href', /^\/favicon-christmas\.svg/);
+    const address = await favicon.evaluate((link: HTMLLinkElement) => link.href);
+    expect((await page.request.get(address)).ok()).toBe(true);
+
+    await openThemeMenu(page);
+    await setting(page).click();
+    await expect(icons).toHaveCount(1);
+    await expect(icons).toHaveClass(/moon/);
+    await expect(icons).not.toHaveClass(/christmas/);
+    await expect(favicon).toHaveAttribute('href', /^\/favicon\.svg/);
+  });
+
+  test('each item of the home feed has an icon, which does not move the list', async ({ page }) => {
+    const labels = page.locator('[data-kind]');
+    const heights = () => labels.evaluateAll((all) => all.map((label) => label.getBoundingClientRect().height));
+
+    await visit(page, '/', DECEMBER);
+    await expect(labels).not.toHaveCount(0);
+    await expect(labels.locator('.christmas-icon')).toHaveCount(await labels.count());
+    const withIcons = await heights();
+
+    await openThemeMenu(page);
+    await setting(page).click();
+    await expect(labels.locator('.christmas-icon')).toHaveCount(0);
+    expect(withIcons).toEqual(await heights());
+  });
+
   test('the setting is in the mobile menu too', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await visit(page, '/', DECEMBER);

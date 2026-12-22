@@ -8,6 +8,7 @@
 import type { Lang } from '../i18n/ui';
 import { getPath, useTranslations } from '../i18n/utils';
 import Check from './icons/Check.astro';
+import ChristmasFir from './icons/ChristmasFir.astro';
 
 interface Props {
   lang: Lang;
@@ -106,20 +107,7 @@ const isHome = Astro.url.pathname === getPath('home', lang);
     // Shown in December only (src/scripts/christmas.ts).
     <div class="ctl christmas-setting" data-christmas-setting hidden>
       <button type="button" class="seg" data-christmas-toggle aria-pressed="true">
-        <svg
-          class="ico"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3"></path>
-        </svg>
+        <ChristmasFir />
         <span>{t('appearance.christmas')}</span>
         <span class="check">
           <Check />

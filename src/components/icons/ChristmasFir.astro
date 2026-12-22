@@ -1,0 +1,25 @@
+---
+/*
+ * Icon of the "Christmas decor" setting. The setting is only on the home page: the colors of the
+ * sprite are in components/home/ChristmasDecor.astro.
+ */
+import { stamp } from '../../lib/pixel-art';
+
+const FIR = [
+  '......y......',
+  '.....yyy.....',
+  '......g......',
+  '.....gGg.....',
+  '....gGGGg....',
+  '...gGrGGGg...',
+  '.....gGg.....',
+  '....gGGGg....',
+  '...gGGGyGg...',
+  '..gGrGGGGGg..',
+  '.gGGGGGrGGGg.',
+  '......t......',
+  '......t......',
+];
+---
+
+<svg class="christmas-icon" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" set:html={stamp(FIR, 1, 1)} />

@@ -219,7 +219,8 @@ you". Drawn on a 16-unit grid with straight edges on whole or half units, so it 
 32 px (retina tabs) and nearly so at 16 px. `public/favicon.svg` is the source;
 `favicon.ico` (16 and 32 px) and `apple-touch-icon.png` (180 px) are rendered from it.
 Browsers cache favicons for a long time, apart from the page: when the icon changes, bump the
-`?v=` of the three links in `src/layouts/Base.astro`.
+`?v=` of the three links in `src/layouts/Base.astro`. In December, the home page shows
+`public/favicon-christmas.svg` instead (see [Christmas decor](#christmas-decor)): redraw it too.
 
 ### Link preview image
 
@@ -263,7 +264,12 @@ visitor's clock, every year. `src/scripts/christmas.ts` decides when it shows,
 
 - **Pixel art** on a 2 px grid: small square lights and holly on a garland under the header,
   snowy hills with firs and a star above the footer, square flakes falling behind the text.
-- Its colors are the `--xmas-*` tokens, used nowhere else. No blue lights: blue means "reacts
+- **Icons**, on a 1 px grid at 16 px: the sun and moon of the theme button wear a Santa hat, and a
+  fir marks the "Christmas decor" setting (all month, even when the decor is off). In the home feed, each kind of content has its
+  own: a letter for an article, a gift for a project, a candy cane for a cheatsheet. The F of the
+  favicon wears the hat too (`public/favicon-christmas.svg`); Safari may keep the usual one.
+- Its colors are the `--xmas-*` tokens, used nowhere else (the favicon, a file of its own, has
+  them written in). No blue lights: blue means "reacts
   to you".
 - The garland twinkles calmly: a light goes out for 0.7 s, at most once every 1.4 s.
 - With reduced motion, no snowfall and every light stays on.
@@ -292,6 +298,8 @@ Ideas tried as mockups and rejected, so they are not proposed again without a ne
 
 - **Other Christmas garlands**: big bulbs with a glow (too much), smooth drawings, warm white
   lights only. The small square lights fit the square style.
+- **Other Christmas icons**: a candy-cane search icon (too thin at this size, above all in the light
+  theme), a garland on the favicon (blurred at 16 px).
 - **A left-aligned grid layout**: the site keeps one centered column.
 - **A "signature" element** (terminal prompt as breadcrumb, blinking cursor, shell-style 404;
   or italic serif for every intro): judged unattractive. The site stays quiet.
