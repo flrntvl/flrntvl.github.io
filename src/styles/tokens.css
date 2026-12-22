@@ -72,44 +72,72 @@
 }
 
 /*
- * Christmas decor of the home page (components/home/ChristmasDecor.astro). Drawn by a script,
+ * Seasonal decor of the home page (components/home/SeasonalDecor.astro). Drawn by a script,
  * so data-theme is always set: no copy for the no-JavaScript case above.
  */
 :root {
-  --xmas-snow: #edf2f7;
-  --xmas-snow-far: #dbe5ee;
-  --xmas-snow-rim: #ffffff;
-  --xmas-flake: #a9bdd1;
-  --xmas-fir: #7f9a8c;
-  --xmas-fir-far: #b3c5bd;
-  --xmas-star: #e9ab36;
-  --xmas-green: #57967a;
-  --xmas-green-edge: #2c5a46;
-  --xmas-berry: #c4362b;
-  --xmas-light-red: #d93d2e;
-  --xmas-light-gold: #e3a02a;
-  --xmas-light-green: #2f8560;
-  --xmas-trunk: #8f5200;
+  --decor-snow: #edf2f7;
+  --decor-snow-far: #dbe5ee;
+  --decor-snow-rim: #ffffff;
+  --decor-snow-cap: #dbe5ee;
+  --decor-flake: #a9bdd1;
+  --decor-fir: #7f9a8c;
+  --decor-fir-far: #b3c5bd;
+  --decor-star: #e9ab36;
+  --decor-leaf: #57967a;
+  --decor-leaf-edge: #2c5a46;
+  --decor-berry: #c4362b;
+  --decor-red: #d93d2e;
+  --decor-gold: #e3a02a;
+  --decor-gold-light: #f3c25c;
+  --decor-gold-dark: #a96a10;
+  --decor-silver: #93a4b8;
+  --decor-green: #2f8560;
+  --decor-trunk: #8f5200;
   /* Not white: it would disappear on the page background. */
-  --xmas-fur: #c9d6e3;
-  --xmas-fur-shade: #a9bdd1;
+  --decor-fur: #c9d6e3;
+  --decor-fur-shade: #a9bdd1;
+  --decor-city-far: #d9dee6;
+  --decor-window-far: #f0c566;
+  --decor-wall: #8e9aab;
+  --decor-wall-shade: #7c899b;
+  --decor-roof: #5d6a7d;
+  --decor-roof-snow: #ffffff;
+  --decor-window: #74818f;
+  --decor-window-lit: #ffdc8a;
+  --decor-clock: #fff6de;
+  --decor-clock-hand: #2a3038;
 }
 
 :root[data-theme='dark'] {
-  --xmas-snow: #232c37;
-  --xmas-snow-far: #19202a;
-  --xmas-snow-rim: #8a9db3;
-  --xmas-flake: #dce7f2;
-  --xmas-fir: #35503f;
-  --xmas-fir-far: #22332b;
-  --xmas-star: #ffe3b0;
-  --xmas-green: #5aa680;
-  --xmas-green-edge: #34664f;
-  --xmas-berry: #ee6352;
-  --xmas-light-red: #ff6a58;
-  --xmas-light-gold: #ffc968;
-  --xmas-light-green: #67cf9b;
-  --xmas-trunk: #e8b26a;
-  --xmas-fur: #ffffff;
-  --xmas-fur-shade: #a9bdd1;
+  --decor-snow: #232c37;
+  --decor-snow-far: #19202a;
+  --decor-snow-rim: #8a9db3;
+  --decor-snow-cap: #8a9db3;
+  --decor-flake: #dce7f2;
+  --decor-fir: #35503f;
+  --decor-fir-far: #22332b;
+  --decor-star: #ffe3b0;
+  --decor-leaf: #5aa680;
+  --decor-leaf-edge: #34664f;
+  --decor-berry: #ee6352;
+  --decor-red: #ff6a58;
+  --decor-gold: #ffc968;
+  --decor-gold-light: #ffe9bd;
+  --decor-gold-dark: #c98a35;
+  --decor-silver: #dfe8f2;
+  --decor-green: #67cf9b;
+  --decor-trunk: #e8b26a;
+  --decor-fur: #ffffff;
+  --decor-fur-shade: #a9bdd1;
+  --decor-city-far: #171c25;
+  --decor-window-far: #7d6538;
+  --decor-wall: #2f3948;
+  --decor-wall-shade: #27303d;
+  --decor-roof: #1f2733;
+  --decor-roof-snow: #a9b9cb;
+  --decor-window: #1f2733;
+  --decor-window-lit: #ffc968;
+  --decor-clock: #ffe9bd;
+  --decor-clock-hand: #18181b;
 }

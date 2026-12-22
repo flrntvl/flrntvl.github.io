@@ -12,7 +12,7 @@ file explains it and records what was decided. Update it with any change to the 
   table of contents go beyond it.
 - **Every visual device means something.** Colors, lines and labels each have one role
   (see [Color](#color)); nothing is there only to decorate. One seasonal exception: the
-  [Christmas decor](#christmas-decor) of the home page, in December.
+  [seasonal decor](#seasonal-decor) of the home page, in December and on 1 January.
 - **Same rule on every screen.** A component looks the same on a phone and a desktop, only
   tighter; it does not switch to another layout.
 - **Readable without JavaScript.** Scripts in `src/scripts/` only enhance the page.
@@ -219,8 +219,9 @@ you". Drawn on a 16-unit grid with straight edges on whole or half units, so it 
 32 px (retina tabs) and nearly so at 16 px. `public/favicon.svg` is the source;
 `favicon.ico` (16 and 32 px) and `apple-touch-icon.png` (180 px) are rendered from it.
 Browsers cache favicons for a long time, apart from the page: when the icon changes, bump the
-`?v=` of the three links in `src/layouts/Base.astro`. In December, every page shows
-`public/favicon-christmas.svg` instead (see [Christmas decor](#christmas-decor)): redraw it too.
+`?v=` of the three links in `src/layouts/Base.astro`. In December and on
+1 January, every page shows `public/favicon-christmas.svg` or `public/favicon-new-year.svg`
+instead (see [Seasonal decor](#seasonal-decor)): redraw them too.
 
 ### Link preview image
 
@@ -255,33 +256,46 @@ These images follow the content: nothing to run by hand. Their URL holds a hash 
 show, so a new title gives a new URL. After a change to the drawing itself, bump
 `DESIGN_VERSION` in `src/lib/og-image.ts` so that networks fetch the new images.
 
-### Christmas decor
+### Seasonal decor
 
-Home page only (French and English), except the favicon, from 1 December 00:00 to 31 December
-23:59 on the visitor's clock, every year. `src/scripts/christmas.ts` decides when it shows,
-`src/scripts/christmas-decor.ts` draws it (only downloaded when it shows), and
-`ChristmasDecor.astro` has its styles.
+Home page only (French and English), except the favicon, on the visitor's clock, every year:
 
-- **Pixel art** on a 2 px grid: small square lights and holly on a garland under the header,
-  snowy hills with firs and a star above the footer, square flakes falling behind the text.
-- **Icons**, on a 1 px grid at 16 px: the sun and moon of the theme button wear a Santa hat, and a
-  fir marks the "Christmas decor" setting (all month, even when the decor is off). In the home
-  feed, each kind of content has its own: a letter for an article, a gift for a project, a candy
-  cane for a cheatsheet.
-- **Favicon**, on every page: the F wears a Santa hat (`public/favicon-christmas.svg`). It stands for
-  the whole site, so an icon that changed from one page to the next would look like a bug. Safari
-  may keep the usual one.
-- Its colors are the `--xmas-*` tokens, used nowhere else (the favicon, a file of its own, has
+| Decor | When | Garland | Behind the text | Footer |
+| --- | --- | --- | --- | --- |
+| Christmas | 1 December 00:00 to 31 December 23:59 | Red, gold and green lights, holly | Falling snow | Snowy hills, firs, a star |
+| New Year | 1 January, 00:00 to 23:59 | Gold and silver lights, stars | Fireworks | Snowy city with lit windows, a clock at midnight, the new year in golden digits |
+
+`src/lib/season.ts` has the dates, `src/scripts/seasonal-decor.ts` shows the right decor,
+`src/scripts/decor/` draws it (only downloaded when it shows), and `SeasonalDecor.astro` has
+its styles.
+
+- **Pixel art** on a 2 px grid, with small square lights and square flakes and sparks.
+- **Icons**, on a 1 px grid. They come and go with the decor, except the one of the setting:
+
+  | Decor | Theme button | Setting | Search | Project | Cheatsheet | Article |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Christmas | Sun and moon in a Santa hat | Fir | The usual one | Gift | Candy cane | Letter |
+  | New Year | Sun and moon in a party hat | Firework | Sparkler as the handle (desktop only) | Popper | Sparkler | Glass |
+
+- **Favicon**, on every page: the F wears a Santa hat (`public/favicon-christmas.svg`), then sparks
+  come out of the V (`public/favicon-new-year.svg`). It stands for the whole site, so an icon that
+  changed from one page to the next would look like a bug. Safari may keep the usual one.
+- Its colors are the `--decor-*` tokens, used nowhere else (the favicons, files of their own, have
   them written in). No blue lights: blue means "reacts to you".
+- The city is tall in the margins and low under the feed, and no window is lit behind the digits.
 - The garland twinkles calmly: a light goes out for 0.7 s, at most once every 1.4 s.
-- With reduced motion, no snowfall and every light stays on.
-- "Christmas decor" in the appearance menu of the home page turns it all off, the favicon of the
-  other pages too; the choice is saved. This is also what WCAG 2.2.2 asks for: a way to stop anything that moves for more than 5 seconds.
+- Fireworks burst mostly in the margins, one at a time (three to open), and are paler behind the
+  text column.
+- With reduced motion, nothing moves in the sky and every light stays on.
+- One setting in the appearance menu of the home page turns both off, under the name and icon of
+  the current one, and brings the usual icons back, the favicon of the other pages too; the choice
+  is saved. This is also what WCAG 2.2.2 asks for: a way to stop anything that
+  moves for more than 5 seconds.
 
 ## Motion
 
 - Short transitions only (0.15 s): underline color, arrow nudge.
-- Animations: the project sprite cover, and the Christmas decor in December.
+- Animations: the project sprite cover, and the seasonal decor.
 - `prefers-reduced-motion: reduce` stops transitions and animations globally; the sprite
   cover stands on its first frame.
 

@@ -1,0 +1,35 @@
+---
+/*
+ * Icon of the "New Year decor" setting. The setting is only on the home page: the colors of the
+ * sprite are in components/home/SeasonalDecor.astro.
+ */
+import { stamp } from '../../lib/pixel-art';
+
+const FIREWORK = [
+  '.......j........',
+  '.......j........',
+  '...v.......v....',
+  '....v..A..v.....',
+  '.....A.A.A......',
+  '................',
+  '.jj.AA.a.AA.jj..',
+  '................',
+  '.....A.A.A......',
+  '....v..A..v.....',
+  '...v.......v....',
+  '.......e........',
+  '.......e........',
+  '................',
+  '.......e........',
+  '.......e........',
+];
+---
+
+<svg
+  class="decor-icon"
+  width="16"
+  height="16"
+  viewBox="0 0 32 32"
+  aria-hidden="true"
+  set:html={stamp(FIREWORK, 0, 0)}
+/>

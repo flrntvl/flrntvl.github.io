@@ -1,20 +1,20 @@
 ---
 /*
  * Icon of the "Christmas decor" setting. The setting is only on the home page: the colors of the
- * sprite are in components/home/ChristmasDecor.astro.
+ * sprite are in components/home/SeasonalDecor.astro.
  */
 import { stamp } from '../../lib/pixel-art';
 
 const FIR = [
-  '......y......',
-  '.....yyy.....',
+  '......A......',
+  '.....AAA.....',
   '......g......',
   '.....gGg.....',
   '....gGGGg....',
   '...gGrGGGg...',
   '.....gGg.....',
   '....gGGGg....',
-  '...gGGGyGg...',
+  '...gGGGAGg...',
   '..gGrGGGGGg..',
   '.gGGGGGrGGGg.',
   '......t......',
@@ -22,4 +22,4 @@ const FIR = [
 ];
 ---
 
-<svg class="christmas-icon" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" set:html={stamp(FIR, 1, 1)} />
+<svg class="decor-icon" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" set:html={stamp(FIR, 1, 1)} />
