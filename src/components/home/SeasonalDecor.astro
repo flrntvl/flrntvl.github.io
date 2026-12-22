@@ -1,0 +1,281 @@
+---
+/*
+ * Seasonal decor of the home page: December and 1 January (DESIGN.md, Seasonal decor). Everything
+ * is drawn by the script (src/scripts/seasonal-decor.ts, loaded by Base.astro), so there is
+ * nothing to render here: without JavaScript, the page stays as it is the rest of the year.
+ */
+---
+
+<style is:global>
+  .decor {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  /* The drawings go past the top of their box (holly, firs, spire), but must not widen the page. */
+  .decor-garland,
+  .decor-ground {
+    overflow-x: clip;
+  }
+
+  .decor svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    shape-rendering: crispEdges;
+  }
+
+  .decor-garland {
+    top: 100%;
+    height: 60px;
+  }
+
+  /* Overlaps the footer by 1 px: no gap when the page height is not a whole number of pixels. */
+  .decor-ground {
+    bottom: calc(100% - 1px);
+    height: 110px;
+  }
+
+  /* Behind the text: the body lets the background of <html>, the same color, show through. */
+  .decor-sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    height: 100%;
+    color: var(--decor-flake);
+    image-rendering: pixelated;
+  }
+
+  [data-decor] body {
+    background: none;
+  }
+
+  [data-decor] .footer {
+    position: relative;
+    border-top-color: transparent;
+    background: var(--decor-snow);
+  }
+
+  /* --line is too close to the color of the snow. */
+  [data-decor] .footer kbd {
+    border-color: color-mix(in srgb, var(--muted) 45%, transparent);
+  }
+
+  .decor-icon {
+    flex: none;
+    shape-rendering: crispEdges;
+  }
+
+  /* Dressed-up icons (scripts/decor/icons.ts): the usual one is hidden, and of the sun and moon, one shows.
+     [data-decor] is there to win over the rule that shows the usual moon (AppearanceMenu.astro). */
+  [data-decor] [data-decor-icon] > svg:not(.decor-icon),
+  [data-theme='dark'] .decor-icon-sun,
+  [data-theme='light'] .decor-icon-moon {
+    display: none;
+  }
+
+  /* In the details line of the feed, before the kind of content. */
+  .decor-icon-kind {
+    display: inline-block;
+    margin-right: 7px;
+    vertical-align: -2px;
+  }
+
+  /* These drawings stand on the last row. */
+  [data-decor='christmas'] .decor-icon-kind {
+    vertical-align: -1px;
+  }
+
+  /* Sprite colors, by letter (scripts/decor/): green, red, gold, then the lights. */
+  .px-g,
+  .px-k {
+    fill: var(--decor-leaf-edge);
+  }
+
+  .px-G {
+    fill: var(--decor-leaf);
+  }
+
+  .px-r {
+    fill: var(--decor-berry);
+  }
+
+  .px-R {
+    fill: color-mix(in srgb, var(--decor-berry) 45%, white);
+  }
+
+  .px-a {
+    fill: var(--decor-gold-light);
+  }
+
+  .px-A {
+    fill: var(--decor-gold);
+  }
+
+  .px-e {
+    fill: var(--decor-gold-dark);
+  }
+
+  /* Christmas icons: shade of the gift, trunk, fur. */
+  .px-E {
+    fill: color-mix(in srgb, var(--decor-berry) 70%, black);
+  }
+
+  .px-t {
+    fill: var(--decor-trunk);
+  }
+
+  .px-W {
+    fill: var(--decor-fur);
+  }
+
+  .px-w {
+    fill: var(--decor-fur-shade);
+  }
+
+  /* New Year icons: sparks (vermilion, jade), metal, outline, stick. */
+  .px-v {
+    fill: var(--decor-red);
+  }
+
+  .px-j {
+    fill: var(--decor-green);
+  }
+
+  .px-i {
+    fill: var(--decor-silver);
+  }
+
+  .px-c {
+    fill: currentColor;
+  }
+
+  .px-m {
+    fill: var(--muted);
+  }
+
+  .decor .light-red {
+    --light: var(--decor-red);
+  }
+
+  .decor .light-gold {
+    --light: var(--decor-gold);
+  }
+
+  .decor .light-green {
+    --light: var(--decor-green);
+  }
+
+  .decor .light-silver {
+    --light: var(--decor-silver);
+  }
+
+  .px-b {
+    fill: var(--light);
+  }
+
+  .px-l {
+    fill: color-mix(in srgb, var(--light) 55%, white);
+  }
+
+  .px-d {
+    fill: color-mix(in srgb, var(--light) 76%, black);
+  }
+
+  .px-h {
+    fill: var(--light);
+    opacity: 0.22;
+  }
+
+  .decor .off .glow {
+    display: none;
+  }
+
+  .decor .off .px-b {
+    fill: color-mix(in srgb, var(--light) 34%, var(--surface));
+  }
+
+  .decor .off .px-l {
+    fill: color-mix(in srgb, var(--light) 22%, var(--surface));
+  }
+
+  .decor .off .px-d {
+    fill: color-mix(in srgb, var(--light) 58%, var(--surface));
+  }
+
+  .decor .px-hill {
+    fill: var(--decor-snow);
+  }
+
+  .decor .px-hill-far {
+    fill: var(--decor-snow-far);
+  }
+
+  .decor .px-rim {
+    fill: var(--decor-snow-rim);
+  }
+
+  /* Snow on top of the digits of the year. */
+  .decor .px-cap {
+    fill: var(--decor-snow-cap);
+  }
+
+  .decor .px-fir {
+    fill: var(--decor-fir);
+  }
+
+  .decor .px-fir-far {
+    fill: var(--decor-fir-far);
+  }
+
+  .decor .px-city-far {
+    fill: var(--decor-city-far);
+  }
+
+  .decor .px-window-far {
+    fill: var(--decor-window-far);
+  }
+
+  .decor .px-wall {
+    fill: var(--decor-wall);
+  }
+
+  .decor .px-wall-shade {
+    fill: var(--decor-wall-shade);
+  }
+
+  .decor .px-roof {
+    fill: var(--decor-roof);
+  }
+
+  .decor .px-roof-snow {
+    fill: var(--decor-roof-snow);
+  }
+
+  .decor .px-window {
+    fill: var(--decor-window);
+  }
+
+  .decor .px-window-lit {
+    fill: var(--decor-window-lit);
+  }
+
+  .decor .px-clock {
+    fill: var(--decor-clock);
+  }
+
+  .decor .px-clock-hand {
+    fill: var(--decor-clock-hand);
+  }
+
+  .px-s {
+    fill: var(--decor-star);
+  }
+
+  .decor .px-halo {
+    fill: var(--decor-gold);
+    opacity: 0.22;
+  }
+</style>

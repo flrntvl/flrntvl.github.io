@@ -7,8 +7,10 @@
  */
 import type { Lang } from '../i18n/ui';
 import { getPath, useTranslations } from '../i18n/utils';
+import type { Season } from '../lib/season';
 import Check from './icons/Check.astro';
 import ChristmasFir from './icons/ChristmasFir.astro';
+import Firework from './icons/Firework.astro';
 
 interface Props {
   lang: Lang;
@@ -22,8 +24,8 @@ interface Props {
 
 const { lang, id, large = false, menu = false } = Astro.props;
 const t = useTranslations(lang);
-// The Christmas decor is only on the home page.
-const isHome = Astro.url.pathname === getPath('home', lang);
+// The seasonal decor is only on the home page.
+const decors: Season[] = Astro.url.pathname === getPath('home', lang) ? ['christmas', 'new-year'] : [];
 ---
 
 <div class:list={['controls', { large, menu }]} data-appearance-controls>
@@ -103,18 +105,18 @@ const isHome = Astro.url.pathname === getPath('home', lang);
     </div>
   </div>
 
-  {isHome && (
-    // Shown in December only (src/scripts/christmas.ts).
-    <div class="ctl christmas-setting" data-christmas-setting hidden>
-      <button type="button" class="seg" data-christmas-toggle aria-pressed="true">
-        <ChristmasFir />
-        <span>{t('appearance.christmas')}</span>
+  {decors.map((season) => (
+    // Hidden until its season comes (src/scripts/seasonal-decor.ts).
+    <div class="ctl decor-setting" data-decor-setting={season} hidden>
+      <button type="button" class="seg" data-decor-toggle aria-pressed="true">
+        {season === 'new-year' ? <Firework /> : <ChristmasFir />}
+        <span>{t(`appearance.decor.${season}`)}</span>
         <span class="check">
           <Check />
         </span>
       </button>
     </div>
-  )}
+  ))}
 
   <slot />
 </div>
@@ -229,7 +231,7 @@ const isHome = Astro.url.pathname === getPath('home', lang);
     background: var(--surface);
   }
 
-  .menu .christmas-setting {
+  .menu .decor-setting {
     padding-top: 4px;
     border-top: 1px solid var(--line);
   }

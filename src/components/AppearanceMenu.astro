@@ -100,7 +100,9 @@ const t = useTranslations(lang);
     top: 44px;
     right: 0;
     z-index: 20;
-    width: 196px;
+    /* Grows with the longest label (seasonal decor) rather than wrapping it. */
+    width: max-content;
+    min-width: 196px;
     padding: 5px;
     background: var(--bg);
     border: 1px solid var(--line);
