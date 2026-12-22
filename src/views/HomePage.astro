@@ -1,5 +1,6 @@
 ---
 import FeedRow from '../components/content/FeedRow.astro';
+import ChristmasDecor from '../components/home/ChristmasDecor.astro';
 import Hero from '../components/home/Hero.astro';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -33,6 +34,7 @@ const recent = await getRecent(lang, 8);
       )}
     </section>
   </div>
+  <ChristmasDecor />
 </Base>
 
 <style>

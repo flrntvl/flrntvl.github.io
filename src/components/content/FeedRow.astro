@@ -28,7 +28,7 @@ const destructive = item.kind === 'cheatsheet' && item.entry.data.destructive;
   <span class="row-main">
     <span class="row-title body">{title}</span>
     <span class="row-sub body muted">{description}</span>
-    <span class="row-meta code muted">
+    <span class="row-meta code muted" data-kind={item.kind}>
       {t(`kind.${item.kind}`)}
       {
         /* What it is first, then the risk; same red text as in the cheatsheet list (.warn-text). */

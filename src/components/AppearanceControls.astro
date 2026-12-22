@@ -6,8 +6,9 @@
  * (src/scripts/appearance-controls.ts).
  */
 import type { Lang } from '../i18n/ui';
-import { useTranslations } from '../i18n/utils';
+import { getPath, useTranslations } from '../i18n/utils';
 import Check from './icons/Check.astro';
+import ChristmasFir from './icons/ChristmasFir.astro';
 
 interface Props {
   lang: Lang;
@@ -21,6 +22,8 @@ interface Props {
 
 const { lang, id, large = false, menu = false } = Astro.props;
 const t = useTranslations(lang);
+// The Christmas decor is only on the home page.
+const isHome = Astro.url.pathname === getPath('home', lang);
 ---
 
 <div class:list={['controls', { large, menu }]} data-appearance-controls>
@@ -99,6 +102,19 @@ const t = useTranslations(lang);
       </button>
     </div>
   </div>
+
+  {isHome && (
+    // Shown in December only (src/scripts/christmas.ts).
+    <div class="ctl christmas-setting" data-christmas-setting hidden>
+      <button type="button" class="seg" data-christmas-toggle aria-pressed="true">
+        <ChristmasFir />
+        <span>{t('appearance.christmas')}</span>
+        <span class="check">
+          <Check />
+        </span>
+      </button>
+    </div>
+  )}
 
   <slot />
 </div>
@@ -211,6 +227,11 @@ const t = useTranslations(lang);
 
   .menu .seg[aria-pressed='true']:hover {
     background: var(--surface);
+  }
+
+  .menu .christmas-setting {
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
   }
 
   .check {
